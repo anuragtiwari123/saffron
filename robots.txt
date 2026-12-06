@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://clipcraft-e1eee.web.app/sitemap.xml

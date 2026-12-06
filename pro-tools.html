@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Use Saffron's free browser utilities to merge clips, create GIFs, reverse video, clean audio, and record voiceovers.">
+  <title>Quick Video Utilities (Free) — Saffron</title>
+  <link rel="canonical" href="https://clipcraft-e1eee.web.app/pro-tools.html">
+  <style>
+    :root{color-scheme:light;--ink:#172033;--muted:#647086;--line:#e5e9f1;--surface:#fff;--canvas:#f7f8fc;--brand:#5b5ce2;--brand-dark:#4546c8;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    [hidden]{display:none!important}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--canvas);line-height:1.6}a{color:inherit}button,input,select,textarea{font:inherit}
+    .wrap{width:min(1000px,calc(100% - 36px));margin-inline:auto}.site-header{position:sticky;top:0;z-index:100;border-bottom:1px solid var(--line);background:rgba(255,255,255,.96);backdrop-filter:blur(12px)}.site-header-inner{width:min(1200px,calc(100% - 36px));min-height:70px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}.site-brand{display:inline-flex;flex:0 0 auto;align-items:center;gap:10px;color:var(--ink);font-size:1.12rem;font-weight:800;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}.site-brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--brand);color:#fff}.site-nav{display:flex;min-width:0;flex:1 1 auto;align-items:center;justify-content:flex-end;gap:clamp(10px,1.5vw,20px);overflow-x:auto;white-space:nowrap;scrollbar-width:thin}.site-nav>a,.tools-dropdown summary{color:#4d586b;font-size:.88rem;font-weight:600;text-decoration:none}.site-nav a:hover,.tools-dropdown summary:hover{color:var(--brand)}.tools-dropdown{position:relative;flex:0 0 auto}.tools-dropdown summary{cursor:pointer;list-style:none}.tools-dropdown summary::-webkit-details-marker{display:none}.tools-dropdown summary::after{content:" ▾"}.tools-menu{position:absolute;z-index:110;top:calc(100% + 10px);left:0;display:grid;min-width:190px;gap:4px;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 16px 42px rgba(30,42,75,.08)}.tools-dropdown:not([open])>.tools-menu{display:none}.tools-menu a{padding:8px 10px;border-radius:7px}.tools-menu a:hover{background:#f4f5fa}
+    .site-nav{overflow:visible}.tools-menu a{color:#4d586b}@media(max-width:700px){.site-nav{overflow-x:auto}}
+    main{padding:42px 0 64px}.intro{margin-bottom:24px}.eyebrow{color:var(--brand-dark);font-weight:750;font-size:.78rem;letter-spacing:.08em}.intro h1{margin:5px 0;font-size:clamp(2rem,5vw,3rem);letter-spacing:-.05em;line-height:1.15}.intro p{max-width:760px;margin:8px 0;color:var(--muted)}
+    .panel{margin-top:18px;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 6px 24px rgba(30,42,75,.04)}.panel h2{margin:0 0 5px;font-size:1.15rem}.panel>p,.hint{color:var(--muted);font-size:.88rem}.panel>p{margin:0 0 14px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.field label{display:block;margin-bottom:5px;color:var(--muted);font-size:.8rem;font-weight:650}.field input,.field select,.field textarea{width:100%;min-height:41px;padding:8px 10px;border:1px solid #d9deea;border-radius:8px;background:#fff}.field textarea{min-height:100px;resize:vertical}
+    .button{display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:9px 15px;border:1px solid transparent;border-radius:10px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;cursor:pointer}.button:hover{background:var(--brand-dark)}.button.secondary{border-color:var(--line);background:#fff;color:var(--ink)}.button:disabled{opacity:.55;cursor:not-allowed}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.file-name,.status{min-height:23px;margin:8px 0 0;color:var(--muted);font-size:.84rem;overflow-wrap:anywhere}.status[role=status]{color:#4546c8}
+    .selected-file-list{display:grid;gap:8px;margin-top:10px}.selected-file-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fafbfe}.selected-file-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.82rem}.selected-file-row button{min-height:34px;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+    .video-stage{position:relative;width:min(100%,760px);max-height:480px;aspect-ratio:16/9;margin-top:13px;background:#111;border-radius:12px;overflow:hidden}.video-stage video{width:100%;height:100%;object-fit:contain}.safe-overlay{position:absolute;inset:0;pointer-events:none;border:1px dashed rgba(255,255,255,.7)}.safe-overlay[hidden]{display:none}.zone{position:absolute;display:grid;place-items:center;padding:4px;background:rgba(238,91,72,.38);color:#fff;font-size:clamp(.58rem,1.3vw,.8rem);font-weight:750;text-align:center;text-shadow:0 1px 3px #111}.zone.top{inset:0 0 auto;height:12%}.zone.bottom{inset:auto 0 0;height:18%}.zone.actions{inset:28% 0 auto auto;width:16%;height:42%;writing-mode:vertical-rl}
+    .progress{display:none;margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fcfcfe}.progress-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.82rem}.processing-copy{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-weight:700}.processing-spinner{width:18px;height:18px;border:2px solid #dfe0ff;border-top-color:var(--brand);border-radius:50%;animation:processing-spin .8s linear infinite}@keyframes processing-spin{to{transform:rotate(360deg)}}progress{width:100%;height:10px;accent-color:var(--brand)}
+    .download{display:none;margin-top:12px}.note{padding:12px;border-radius:10px;background:#f0f0ff;color:#4546c8;font-size:.86rem}.browser-status-badge{display:inline-flex;max-width:100%;margin:0 0 16px;padding:8px 12px;border:1px solid #dfe1fb;border-radius:999px;background:#f0f0ff;color:#4546c8;font-size:.82rem;font-weight:650}.footer{padding:24px 0;border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:.86rem}
+    @media(max-width:700px){.site-header-inner{min-height:62px;flex-direction:column;align-items:flex-start;gap:8px;padding:9px 0}.site-nav{width:100%;justify-content:flex-start;gap:14px}.tools-dropdown[open]{display:flex;align-items:center;gap:12px}.tools-menu{position:static;display:flex;min-width:0;gap:12px;padding:0;border:0;box-shadow:none;background:transparent}}
+    @media(max-width:600px){.panel{padding:17px}.actions .button{flex:1 1 190px}}
+    @media(prefers-reduced-motion:reduce){.processing-spinner{animation:none}}
+    .site-nav{flex-wrap:nowrap;overflow:visible}.menu-toggle-check,.menu-toggle{display:none}
+    @media(max-width:800px){.site-header-inner{position:relative;min-height:62px;flex-direction:row;align-items:center;gap:12px;padding:8px 0}.menu-toggle-check{display:block;position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.menu-toggle{display:inline-flex;flex:0 0 auto;align-items:center;gap:7px;min-height:40px;margin-left:auto;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-weight:650;cursor:pointer}.menu-toggle-check:focus-visible+.menu-toggle{outline:3px solid #9899f5;outline-offset:3px}.site-nav{position:absolute;z-index:120;top:calc(100% + 8px);right:0;display:none;width:min(280px,calc(100vw - 36px));padding:10px;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;overflow:visible;white-space:normal;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 16px 42px rgba(30,42,75,.12)}.menu-toggle-check:checked~.site-nav{display:flex}.site-nav>a,.tools-dropdown summary{padding:9px 10px;border-radius:7px}.site-nav>.tools-dropdown{width:100%}.tools-dropdown[open]{display:block}.tools-menu{position:static;min-width:0;gap:2px;padding:0 0 0 10px;border:0;border-radius:0;box-shadow:none;background:transparent}}
+    @media(max-width:800px){.tools-menu{display:grid}}
+  </style>
+  <link rel="stylesheet" href="clipcraft-theme.css">
+  <script src="clipcraft-shared.js"></script>
+</head>
+<body>
+  <header class="site-header"><div class="site-header-inner"><a class="site-brand" href="index.html#home"><span class="site-brand-mark" aria-hidden="true">▶</span>Saffron</a><input class="menu-toggle-check" type="checkbox" id="mobileNavToggle" aria-label="Toggle navigation"><label class="menu-toggle" for="mobileNavToggle" aria-controls="siteNavigation"><span aria-hidden="true">☰</span> Menu</label><nav class="site-nav" id="siteNavigation" aria-label="Main navigation"><a href="index.html#home">Home</a><details class="tools-dropdown"><summary>Tools</summary><div class="tools-menu"><a href="index.html#video-tool">Video Editor</a><a href="index.html#speed-editor">Speed Editor</a><a href="pro-tools.html">Pro Tools</a><a href="script-studio.html">Script &amp; Voice</a></div></details><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">☾</button></nav></div></header>
+  <main class="wrap">
+    <div class="intro">
+      <span class="eyebrow">QUICK VIDEO UTILITIES</span>
+      <h1>Quick Video Utilities (Free)</h1>
+      <p>Merge clips, create a lightweight GIF, reverse a short video, boost or reduce audio noise, and record a voiceover. For scripts, text-to-speech previews, dictation, and captions, open <a href="script-studio.html">Script &amp; Voice Studio</a>. Edits run in your browser; keep clips short and download each result before starting another.</p>
+    </div>
+
+    <section class="panel" aria-labelledby="usageHeading">
+      <h2 id="usageHeading">How to use Quick Video Utilities</h2>
+      <ol>
+        <li>Choose one MP4 or WebM source video first. Video actions stay disabled until it is selected. For Merge clips, select two to six files in playback order instead.</li>
+        <li>Choose an action and review its limits: GIF uses at most 15 seconds, Reverse accepts clips up to 30 seconds and 100 MB, and audio tools need a readable audio track.</li>
+        <li>Wait for the progress indicator, then use <strong>Download result</strong>. Voiceover recording needs microphone permission; stop the recording before previewing or downloading it.</li>
+      </ol>
+    </section>
+
+    <div class="note browser-status-badge" id="browserNotice" role="status" aria-live="polite" hidden></div>
+
+    <section class="panel" aria-labelledby="sourceHeading">
+      <h2 id="sourceHeading">Source video &amp; safe-zone guide</h2>
+      <p>Choose an MP4 or WebM clip for audio/video tools. The safe-zone display is a visual guide and is not burned into your export.</p>
+      <div class="field"><label for="sourceVideo">Choose a source video</label><input id="sourceVideo" type="file" accept="video/mp4,video/webm,.mp4,.webm"></div>
+      <div class="actions"><button class="button secondary" id="removeSourceButton" type="button" hidden>Remove selected video</button></div>
+      <div class="file-name" id="sourceName">No video selected</div>
+      <div class="video-stage" id="videoStage" hidden>
+        <video id="preview" controls playsinline></video>
+        <div class="safe-overlay" id="safeOverlay" hidden aria-hidden="true">
+          <div class="zone top">Keep titles clear</div><div class="zone bottom">Keep captions above app controls</div><div class="zone actions">Avoid buttons and icons</div>
+        </div>
+      </div>
+      <label class="hint" style="display:flex;align-items:center;gap:8px;margin-top:12px"><input id="safeToggle" type="checkbox"> Show Reels / Shorts safe zones</label>
+      <div class="progress" id="progressWrap" aria-live="polite" aria-busy="false"><div class="progress-meta"><span class="processing-copy"><span class="processing-spinner" id="processingSpinner" hidden aria-hidden="true"></span>Processing your video...</span><span id="progressText">0%</span></div><progress id="progress" max="100" value="0" aria-label="Video processing progress"></progress><p class="status" id="status">Ready</p></div>
+      <p class="status" id="statusMessage" role="status">Choose a video to begin.</p>
+      <a class="button download" id="downloadLink" href="#" download>Download result</a>
+      <button class="button secondary" id="sendToStudioButton" type="button" disabled>Send to Studio</button>
+    </section>
+
+    <div class="workflow-tabs" role="tablist" aria-label="Pro creator tools">
+      <button id="mergeToolTab" type="button" role="tab" aria-controls="mergeToolPanel" aria-selected="true" data-tab-target="mergeToolPanel">Merge clips</button>
+      <button id="gifToolTab" type="button" role="tab" aria-controls="gifToolPanel" aria-selected="false" tabindex="-1" data-tab-target="gifToolPanel">Video to GIF</button>
+      <button id="reverseToolTab" type="button" role="tab" aria-controls="reverseToolPanel" aria-selected="false" tabindex="-1" data-tab-target="reverseToolPanel">Reverse video</button>
+      <button id="audioToolTab" type="button" role="tab" aria-controls="audioToolPanel" aria-selected="false" tabindex="-1" data-tab-target="audioToolPanel" data-tab-key="audio">Audio &amp; Voiceover</button>
+    </div>
+
+    <section class="panel" id="mergeToolPanel" role="tabpanel" aria-labelledby="mergeToolTab mergeHeading">
+      <h2 id="mergeHeading">Merge clips</h2>
+      <p>Select up to six clips. They are normalized to 720p landscape; silent clips receive a silent audio segment so the merged output stays in sync.</p>
+      <div class="field"><label for="mergeFiles">Choose clips in playback order</label><input id="mergeFiles" type="file" accept="video/mp4,video/webm,.mp4,.webm" multiple></div>
+      <p class="hint" id="mergeName">No clips selected.</p>
+      <div id="mergeFileList" class="selected-file-list"></div>
+      <div class="actions"><button class="button secondary" id="clearMergeButton" type="button" hidden>Clear selected clips</button></div>
+      <div class="actions"><button class="button ffmpeg-action" id="mergeButton" type="button" disabled>Merge selected clips</button></div>
+    </section>
+
+    <section class="panel" id="gifToolPanel" role="tabpanel" aria-labelledby="gifToolTab gifHeading" hidden>
+      <h2 id="gifHeading">Create a GIF</h2>
+      <p>GIF output is limited to 15 seconds and scaled to 480 pixels wide to keep file sizes manageable. The end time defaults to the first 15 seconds or the full duration for shorter videos.</p>
+      <div class="grid">
+        <div class="field"><label for="gifStart">Start (seconds)</label><input id="gifStart" type="number" min="0" step="0.1" value="0"></div>
+        <div class="field"><label for="gifEnd">End (seconds)</label><input id="gifEnd" type="number" min="0" step="0.1" placeholder="Video duration"></div>
+      </div>
+      <div class="actions"><button class="button ffmpeg-action" id="gifButton" type="button" disabled>Create GIF</button></div>
+    </section>
+
+    <section class="panel" id="reverseToolPanel" role="tabpanel" aria-labelledby="reverseToolTab reverseHeading" hidden>
+      <h2 id="reverseHeading">Reverse a short video</h2>
+      <p>Reverse buffers decoded frames in memory. For device stability, this tool accepts clips up to 30 seconds and 100 MB. Video and available audio are both reversed.</p>
+      <div class="actions"><button class="button ffmpeg-action" id="reverseButton" type="button" disabled>Reverse video</button></div>
+    </section>
+
+    <section class="panel" id="audioToolPanel" role="tabpanel" aria-labelledby="audioToolTab audioHeading" hidden>
+      <h2 id="audioHeading">Audio tools</h2>
+      <p>Volume boost is capped and uses a limiter to reduce clipping. Noise reduction may affect voice quality, so review the output.</p>
+      <div class="grid">
+        <div class="field"><label for="boostLevel">Volume boost</label><select id="boostLevel"><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></div>
+        <div class="field"><label for="noiseLevel">Noise reduction</label><select id="noiseLevel"><option value="12">Light</option><option value="24" selected>Balanced</option><option value="36">Strong</option></select></div>
+      </div>
+      <div class="actions"><button class="button ffmpeg-action" id="boostButton" type="button" disabled>Boost audio</button><button class="button secondary ffmpeg-action" id="noiseButton" type="button" disabled>Reduce background noise</button></div>
+      <h3 id="voiceHeading">Record a voiceover</h3>
+      <p>Allow microphone access when prompted. Recording stays in this page until you download it or leave.</p>
+      <div class="actions"><button class="button" id="recordButton" type="button">🎙 Start recording</button><button class="button secondary" id="stopRecordButton" type="button" disabled>Stop recording</button></div>
+      <p class="status" id="recordStatus" role="status">Microphone is off.</p>
+      <audio id="voicePreview" controls hidden style="display:block;max-width:100%;margin-top:12px"></audio>
+      <a class="button download" id="voiceDownload" href="#" download>Download voiceover</a>
+    </section>
+
+    <p class="hint">Need a script, speech preview, dictation, or captions? <a href="script-studio.html">Open Script &amp; Voice Studio</a>.</p>
+  </main>
+  <footer class="footer"><div class="wrap">© <span id="year"></span> Saffron · <a href="privacy.html">Privacy policy</a> · <a href="index.html">Main editor</a></div></footer>
+
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const sourceInput = $("sourceVideo");
+    const preview = $("preview");
+    const sendToStudioButton = $("sendToStudioButton");
+    const ffmpegButtons = [...document.querySelectorAll(".ffmpeg-action")];
+    let sourceFile = null;
+    let sourceUrl = null;
+    let outputUrl = null;
+    let ffmpeg = null;
+    let ffmpegLoadPromise = null;
+    let workerUrl = null;
+    let busy = false;
+    let voiceRecorder = null;
+    let voiceStream = null;
+    let voiceChunks = [];
+    let voiceUrl = null;
+    const ffmpegLogs = [];
+    let mergeFiles = [];
+
+    if (globalThis.crossOriginIsolated !== true) {
+      const notice = $("browserNotice");
+      notice.hidden = false;
+      notice.textContent = "Some video utilities are unavailable in this browsing session.";
+    }
+
+    $("year").textContent = new Date().getFullYear();
+    sourceInput.addEventListener("change", () => {
+      const file = sourceInput.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("video/") && !/\.(mp4|webm)$/i.test(file.name)) {
+        $("statusMessage").textContent = "Choose an MP4 or WebM video.";
+        sendToStudioButton.disabled = true;
+        return;
+      }
+      if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+      clearOutput();
+      sourceFile = file;
+      sourceUrl = URL.createObjectURL(file);
+      preview.src = sourceUrl;
+      $("videoStage").hidden = false;
+      $("sourceName").textContent = `${file.name} · ${(file.size / (1024 * 1024)).toFixed(1)} MB`;
+      $("removeSourceButton").hidden = false;
+      sendToStudioButton.disabled = false;
+      ffmpegButtons.filter((button) => button.id !== "mergeButton").forEach((button) => { button.disabled = false; });
+      $("gifEnd").value = "";
+      $("statusMessage").textContent = "Video ready. Choose a tool.";
+    });
+    preview.addEventListener("loadedmetadata", () => {
+      $("videoStage").style.aspectRatio = `${preview.videoWidth} / ${preview.videoHeight}`;
+      $("gifEnd").value = Number.isFinite(preview.duration) ? preview.duration.toFixed(1) : "";
+      if (Number.isFinite(preview.duration) && preview.duration > 0) {
+        const gifLimit = Math.min(preview.duration, 15);
+        $("gifEnd").value = gifLimit.toFixed(1);
+        $("gifEnd").max = String(gifLimit);
+        $("gifStart").max = String(gifLimit);
+      }
+    });
+    $("safeToggle").addEventListener("change", () => { $("safeOverlay").hidden = !$("safeToggle").checked; });
+    $("removeSourceButton").addEventListener("click", removeSourceVideo);
+    $("mergeFiles").addEventListener("change", () => {
+      const selected = [...$("mergeFiles").files];
+      mergeFiles = [...mergeFiles, ...selected].slice(0, 6);
+      renderMergeFiles();
+    });
+    $("clearMergeButton").addEventListener("click", () => {
+      mergeFiles = [];
+      renderMergeFiles();
+    });
+    $("mergeButton").addEventListener("click", mergeClips);
+    $("gifButton").addEventListener("click", makeGif);
+    $("reverseButton").addEventListener("click", reverseVideo);
+    $("boostButton").addEventListener("click", () => processAudio("boost"));
+    $("noiseButton").addEventListener("click", () => processAudio("noise"));
+    $("recordButton").addEventListener("click", startVoiceRecording);
+    $("stopRecordButton").addEventListener("click", stopVoiceRecording);
+    sendToStudioButton.addEventListener("click", async () => {
+      if (!sourceFile) return;
+      sendToStudioButton.disabled = true;
+      $("statusMessage").textContent = "Saving your video locally before opening Pro Editor…";
+      try {
+        await window.ClipCraftStorage.saveTransfer(sourceFile);
+        window.location.href = "pro-editor.html";
+      } catch (error) {
+        $("statusMessage").textContent = `Could not send this video: ${error.message || String(error)}`;
+        sendToStudioButton.disabled = false;
+      }
+    });
+
+    function removeSourceVideo() {
+      if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+      sourceUrl = null;
+      sourceFile = null;
+      preview.pause();
+      preview.removeAttribute("src");
+      preview.load();
+      sourceInput.value = "";
+      sendToStudioButton.disabled = true;
+      $("videoStage").hidden = true;
+      $("sourceName").textContent = "No video selected";
+      $("removeSourceButton").hidden = true;
+      ffmpegButtons.filter((button) => button.id !== "mergeButton").forEach((button) => { button.disabled = true; });
+      $("gifEnd").value = "";
+      $("statusMessage").textContent = "Video removed. Choose a video to begin.";
+      clearOutput();
+    }
+
+    function syncMergeInput() {
+      const transfer = new DataTransfer();
+      mergeFiles.forEach((file) => transfer.items.add(file));
+      $("mergeFiles").files = transfer.files;
+    }
+
+    function renderMergeFiles() {
+      syncMergeInput();
+      const list = $("mergeFileList");
+      list.replaceChildren();
+      mergeFiles.forEach((file, index) => {
+        const row = document.createElement("div");
+        row.className = "selected-file-row";
+        const name = document.createElement("span");
+        name.textContent = `${index + 1}. ${file.name}`;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Remove";
+        remove.setAttribute("aria-label", `Remove ${file.name}`);
+        remove.addEventListener("click", () => {
+          mergeFiles.splice(index, 1);
+          renderMergeFiles();
+        });
+        row.append(name, remove);
+        list.append(row);
+      });
+      $("mergeName").textContent = mergeFiles.length
+        ? `${mergeFiles.length} clip(s) selected in playback order`
+        : "No clips selected.";
+      if (mergeFiles.length > 6) $("mergeName").textContent = "Choose no more than six clips.";
+      $("mergeButton").disabled = mergeFiles.length < 2 || mergeFiles.length > 6;
+      $("clearMergeButton").hidden = mergeFiles.length === 0;
+    }
+
+    async function getFFmpeg() {
+      if (ffmpeg) return ffmpeg;
+      if (!ffmpegLoadPromise) {
+        ffmpegLoadPromise = (async () => {
+          if (globalThis.crossOriginIsolated !== true) throw new Error("Some video utilities are unavailable in this browsing session.");
+          const [{ FFmpeg }, { toBlobURL }] = await Promise.all([
+            import("https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js"),
+            import("https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js")
+          ]);
+          const instance = new FFmpeg();
+          const base = "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10";
+          workerUrl = URL.createObjectURL(new Blob([`import "${base}/dist/esm/worker.js";`], { type: "text/javascript" }));
+          instance.on("progress", ({ progress }) => {
+            const value = Math.max(0, Math.min(100, Math.round(progress * 100)));
+            $("progress").value = value;
+            $("progressText").textContent = `${value}%`;
+          });
+          instance.on("log", ({ message }) => {
+            if (message) {
+              ffmpegLogs.push(message);
+              $("status").textContent = message.slice(-100);
+            }
+          });
+          $("statusMessage").textContent = "Loading the video engine; this can take a moment…";
+          const core = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm";
+          try {
+            await instance.load({
+              classWorkerURL: workerUrl,
+              coreURL: await toBlobURL(`${core}/ffmpeg-core.js`, "text/javascript"),
+              wasmURL: await toBlobURL(`${core}/ffmpeg-core.wasm`, "application/wasm")
+            });
+          } catch (error) {
+            instance.terminate();
+            URL.revokeObjectURL(workerUrl);
+            workerUrl = null;
+            throw error;
+          }
+          ffmpeg = instance;
+          return instance;
+        })().catch((error) => {
+          ffmpegLoadPromise = null;
+          throw error;
+        });
+      }
+      return ffmpegLoadPromise;
+    }
+
+    async function withFFmpeg(label, operation) {
+      if (busy) return;
+      busy = true;
+      ffmpegButtons.forEach((button) => { button.disabled = true; });
+      clearOutput();
+      $("progressWrap").style.display = "block";
+      $("progressWrap").setAttribute("aria-busy", "true");
+      $("processingSpinner").hidden = false;
+      $("progress").value = 0;
+      $("progressText").textContent = "0%";
+      $("status").textContent = label;
+      $("statusMessage").textContent = `Preparing ${label.toLowerCase()} locally…`;
+      try {
+        const engine = await getFFmpeg();
+        await operation(engine);
+      } catch (error) {
+        console.error(`${label} failed:`, error);
+        $("status").textContent = "Export failed";
+        $("statusMessage").textContent = `Could not complete this operation (${label.toLowerCase()}): ${error.message || String(error)}`;
+      } finally {
+        busy = false;
+        $("progressWrap").setAttribute("aria-busy", "false");
+        $("processingSpinner").hidden = true;
+        ffmpegButtons.forEach((button) => {
+          button.disabled = button.id === "mergeButton"
+            ? $("mergeFiles").files.length < 2 || $("mergeFiles").files.length > 6
+            : !sourceFile;
+        });
+      }
+    }
+
+    function extension(file) {
+      const suffix = file.name.match(/\.([a-z0-9]{1,5})$/i);
+      return suffix ? suffix[1].toLowerCase() : "mp4";
+    }
+    async function writeFile(engine, file, name) {
+      const { fetchFile } = await import("https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js");
+      await engine.writeFile(name, await fetchFile(file));
+    }
+    async function probeStreams(engine, fileName, sourceFile = null) {
+      ffmpegLogs.length = 0;
+      await engine.exec(["-hide_banner", "-i", fileName]);
+      const logs = ffmpegLogs.join("\n");
+      let hasVideo = /Stream #0:\d+[^:\n]*:\s*Video:/i.test(logs);
+      const hasAudio = /Stream #0:\d+[^:\n]*:\s*Audio:/i.test(logs);
+      if (!hasVideo && sourceFile) hasVideo = true;
+      if (!hasVideo) throw new Error(`No readable video stream was found in ${fileName}.`);
+      const durationMatch = logs.match(/Duration:\s*(\d{2}):(\d{2}):(\d{2}(?:\.\d+)?)/i);
+      let duration = durationMatch
+        ? Number(durationMatch[1]) * 3600 + Number(durationMatch[2]) * 60 + Number(durationMatch[3])
+        : NaN;
+      if ((!Number.isFinite(duration) || duration <= 0) && sourceFile) {
+        duration = await new Promise((resolve) => {
+          const url = URL.createObjectURL(sourceFile);
+          const video = document.createElement("video");
+          video.preload = "metadata";
+          video.onloadedmetadata = () => {
+            const value = Number.isFinite(video.duration) ? video.duration : 1;
+            URL.revokeObjectURL(url);
+            resolve(value > 0 ? value : 1);
+          };
+          video.onerror = () => {
+            URL.revokeObjectURL(url);
+            resolve(1);
+          };
+          video.src = url;
+        });
+      }
+      if (!Number.isFinite(duration) || duration <= 0) duration = 1;
+      return { hasVideo, hasAudio, duration };
+    }
+    async function mergeClips() {
+      const files = mergeFiles.length ? [...mergeFiles] : [...$("mergeFiles").files];
+      if (files.length < 2 || files.length > 6) return;
+      if (files.reduce((sum, file) => sum + file.size, 0) > 300 * 1024 * 1024) {
+        $("statusMessage").textContent = "For device memory, keep the total size of merged clips below 300 MB.";
+        return;
+      }
+      await withFFmpeg("Merging clips", async (engine) => {
+        const names = files.map((file, index) => `merge-${index}.${extension(file)}`);
+        for (let i = 0; i < files.length; i++) await writeFile(engine, files[i], names[i]);
+        const streams = [];
+        for (let i = 0; i < names.length; i++) streams.push(await probeStreams(engine, names[i], files[i]));
+        const durations = streams.map((stream) => stream.duration);
+        const args = ["-y"];
+        names.forEach((name) => args.push("-i", name));
+        const silenceInputs = new Map();
+        for (let i = 0; i < streams.length; i++) {
+          if (!streams[i].hasAudio) {
+            const inputIndex = names.length + silenceInputs.size;
+            silenceInputs.set(i, inputIndex);
+            args.push("-f", "lavfi", "-t", String(durations[i]), "-i", "anullsrc=channel_layout=stereo:sample_rate=44100");
+          }
+        }
+        const filters = [];
+        const concatInputs = [];
+        for (let i = 0; i < files.length; i++) {
+          filters.push(`[${i}:v:0]scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p,setpts=PTS-STARTPTS[v${i}]`);
+          if (streams[i].hasAudio) {
+            filters.push(`[${i}:a:0]atrim=duration=${durations[i]},asetpts=PTS-STARTPTS,aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo[a${i}]`);
+          } else {
+            filters.push(`[${silenceInputs.get(i)}:a:0]atrim=duration=${durations[i]},asetpts=PTS-STARTPTS[a${i}]`);
+          }
+          concatInputs.push(`[v${i}][a${i}]`);
+        }
+        filters.push(`${concatInputs.join("")}concat=n=${files.length}:v=1:a=1[outv][outa]`);
+        args.push("-filter_complex", filters.join(";"), "-map", "[outv]", "-map", "[outa]", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "clipcraft-merged.mp4");
+        await finishExport(engine, args, "clipcraft-merged.mp4", "video/mp4", "Clips merged. Download the MP4 result.");
+      });
+    }
+    async function makeGif() {
+      if (!sourceFile) return;
+      await withFFmpeg("Creating GIF", async (engine) => {
+        const input = `source.${extension(sourceFile)}`;
+        await writeFile(engine, sourceFile, input);
+        const { duration } = await probeStreams(engine, input);
+        const start = Number($("gifStart").value);
+        const end = $("gifEnd").value === "" ? duration : Number($("gifEnd").value);
+        if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end <= start || end > duration || end - start > 15) {
+          throw new Error(`Choose a valid GIF range of up to 15 seconds within the ${duration.toFixed(1)} second source.`);
+        }
+        const paletteCode = await engine.exec(["-y", "-ss", String(start), "-t", String(end - start), "-i", input, "-vf", "fps=10,scale=480:-1:flags=lanczos,palettegen", "gif-palette.png"]);
+        if (paletteCode !== 0) throw new Error("FFmpeg could not generate a GIF color palette for this clip.");
+        const code = await engine.exec(["-y", "-ss", String(start), "-t", String(end - start), "-i", input, "-i", "gif-palette.png", "-filter_complex", "[0:v]fps=10,scale=480:-1:flags=lanczos[clip];[clip][1:v]paletteuse=dither=bayer:bayer_scale=3[out]", "-map", "[out]", "-loop", "0", "clipcraft-animation.gif"]);
+        if (code !== 0) throw new Error("FFmpeg could not create the GIF from this video.");
+        await finishExport(engine, [], "clipcraft-animation.gif", "image/gif", "GIF created. Download the animation.");
+      });
+    }
+    async function reverseVideo() {
+      if (!sourceFile) return;
+      if (sourceFile.size > 100 * 1024 * 1024) {
+        $("statusMessage").textContent = "Reverse supports clips up to 30 seconds and 100 MB to limit device memory use.";
+        return;
+      }
+      await withFFmpeg("Reversing video", async (engine) => {
+        const input = `source.${extension(sourceFile)}`;
+        await writeFile(engine, sourceFile, input);
+        const streams = await probeStreams(engine, input);
+        if (streams.duration > 30) throw new Error("Reverse supports clips up to 30 seconds to limit device memory use.");
+        const graph = streams.hasAudio
+          ? "[0:v]reverse,setpts=PTS-STARTPTS[v];[0:a]areverse,asetpts=PTS-STARTPTS[a]"
+          : "[0:v]reverse,setpts=PTS-STARTPTS[v]";
+        const args = ["-y", "-i", input, "-filter_complex", graph, "-map", "[v]"];
+        if (streams.hasAudio) args.push("-map", "[a]", "-c:a", "aac", "-b:a", "128k");
+        args.push("-c:v", "libx264", "-preset", "ultrafast", "-crf", "23", "-movflags", "+faststart", "clipcraft-reversed.mp4");
+        await finishExport(engine, args, "clipcraft-reversed.mp4", "video/mp4", "Video reversed. Download the MP4 result.");
+      });
+    }
+    async function processAudio(action) {
+      if (!sourceFile) return;
+      await withFFmpeg(action === "boost" ? "Boosting audio" : "Reducing background noise", async (engine) => {
+        const input = `source.${extension(sourceFile)}`;
+        await writeFile(engine, sourceFile, input);
+        const streams = await probeStreams(engine, input);
+        if (!streams.hasAudio) throw new Error("This video does not contain an audio track.");
+        const filter = action === "boost"
+          ? `volume=${Number($("boostLevel").value)},alimiter=limit=0.95`
+          : `afftdn=nr=${Number($("noiseLevel").value)}:nf=-35`;
+        const output = action === "boost" ? "clipcraft-volume-boost.mp4" : "clipcraft-noise-reduced.mp4";
+        const args = ["-y", "-i", input, "-map", "0:v:0", "-map", "0:a:0", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23", "-af", filter, "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", output];
+        await finishExport(engine, args, output, "video/mp4", action === "boost" ? "Audio boost finished with a limiter." : "Noise reduction finished. Review the result for voice quality.");
+      });
+    }
+    async function finishExport(engine, args, fileName, mimeType, message) {
+      if (args.length) {
+        ffmpegLogs.length = 0;
+        const code = await engine.exec(args);
+        if (code !== 0) {
+          const detail = [...ffmpegLogs].reverse().find((line) => /\b(error|invalid|failed|unsupported|not supported)\b/i.test(line));
+          throw new Error(detail ? detail.slice(-300) : "The video engine could not complete this export. Check the selected file and try a shorter clip.");
+        }
+      }
+      const data = await engine.readFile(fileName);
+      if (!data.length) throw new Error("The video engine produced an empty output file.");
+      clearOutput();
+      outputUrl = URL.createObjectURL(new Blob([data], { type: mimeType }));
+      $("downloadLink").href = outputUrl;
+      $("downloadLink").download = fileName;
+      $("downloadLink").style.display = "inline-flex";
+      $("status").textContent = message;
+      $("statusMessage").textContent = message;
+      $("progress").value = 100;
+      $("progressText").textContent = "100%";
+    }
+    function clearOutput() {
+      if (outputUrl) URL.revokeObjectURL(outputUrl);
+      outputUrl = null;
+      $("downloadLink").removeAttribute("href");
+      $("downloadLink").style.display = "none";
+    }
+
+    async function startVoiceRecording() {
+      clearVoiceOutput();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        $("recordStatus").textContent = "Microphone recording is not supported in this browser.";
+        return;
+      }
+      try {
+        voiceStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeType = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find((type) => MediaRecorder.isTypeSupported(type));
+        if (!mimeType) throw new Error("No supported audio recording format is available.");
+        voiceChunks = [];
+        voiceRecorder = new MediaRecorder(voiceStream, { mimeType });
+        voiceRecorder.addEventListener("dataavailable", (event) => {
+          if (event.data.size) voiceChunks.push(event.data);
+        });
+        voiceRecorder.addEventListener("stop", () => {
+          const blob = new Blob(voiceChunks, { type: mimeType });
+          if (!blob.size) {
+            $("recordStatus").textContent = "No audio was captured. Check microphone permission and try again.";
+            if (voiceStream) voiceStream.getTracks().forEach((track) => track.stop());
+            voiceStream = null;
+            $("recordButton").disabled = false;
+            $("stopRecordButton").disabled = true;
+            return;
+          }
+          if (voiceUrl) URL.revokeObjectURL(voiceUrl);
+          voiceUrl = URL.createObjectURL(blob);
+          $("voicePreview").src = voiceUrl;
+          $("voicePreview").hidden = false;
+          $("voiceDownload").href = voiceUrl;
+          $("voiceDownload").download = `clipcraft-voiceover.${mimeType.includes("mp4") ? "m4a" : "webm"}`;
+          $("voiceDownload").style.display = "inline-flex";
+          $("recordStatus").textContent = "Voiceover recording is ready to preview and download.";
+          if (voiceStream) voiceStream.getTracks().forEach((track) => track.stop());
+          voiceStream = null;
+          $("recordButton").disabled = false;
+          $("stopRecordButton").disabled = true;
+        });
+        voiceRecorder.start();
+        $("recordButton").disabled = true;
+        $("stopRecordButton").disabled = false;
+        $("recordStatus").textContent = "Recording from your microphone…";
+      } catch (error) {
+        if (voiceStream) voiceStream.getTracks().forEach((track) => track.stop());
+        voiceStream = null;
+        $("recordStatus").textContent = `Could not start recording: ${error.message || String(error)}`;
+      }
+    }
+    function stopVoiceRecording() {
+      if (voiceRecorder && voiceRecorder.state !== "inactive") voiceRecorder.stop();
+    }
+    function clearVoiceOutput() {
+      if (voiceUrl) URL.revokeObjectURL(voiceUrl);
+      voiceUrl = null;
+      $("voicePreview").pause();
+      $("voicePreview").removeAttribute("src");
+      $("voicePreview").load();
+      $("voicePreview").hidden = true;
+      $("voiceDownload").removeAttribute("href");
+      $("voiceDownload").style.display = "none";
+    }
+
+    window.addEventListener("beforeunload", () => {
+      if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+      if (outputUrl) URL.revokeObjectURL(outputUrl);
+      if (voiceUrl) URL.revokeObjectURL(voiceUrl);
+      if (workerUrl) URL.revokeObjectURL(workerUrl);
+      if (voiceRecorder && voiceRecorder.state !== "inactive") voiceRecorder.stop();
+      if (voiceStream) voiceStream.getTracks().forEach((track) => track.stop());
+    });
+  </script>
+</body>
+</html>

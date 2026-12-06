@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Write original video scripts, preview text-to-speech, dictate speech, and create captions in Saffron Script & Voice Studio.">
+  <title>Script &amp; Voice Studio — Saffron</title>
+  <link rel="canonical" href="https://clipcraft-e1eee.web.app/script-studio.html">
+  <style>
+    :root{color-scheme:light;--ink:#172033;--muted:#647086;--line:#e5e9f1;--surface:#fff;--canvas:#f7f8fc;--brand:#5b5ce2;--brand-dark:#4546c8;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--canvas);line-height:1.6}a{color:inherit}button,input,select,textarea{font:inherit}
+    .wrap{width:min(1000px,calc(100% - 36px));margin-inline:auto}.site-header{position:sticky;top:0;z-index:100;border-bottom:1px solid var(--line);background:rgba(255,255,255,.96);backdrop-filter:blur(12px)}.site-header-inner{width:min(1200px,calc(100% - 36px));min-height:70px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}.site-brand{display:inline-flex;flex:0 0 auto;align-items:center;gap:10px;color:var(--ink);font-size:1.12rem;font-weight:800;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}.site-brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--brand);color:#fff}.site-nav{display:flex;min-width:0;flex:1 1 auto;align-items:center;justify-content:flex-end;gap:clamp(10px,1.5vw,20px);overflow-x:auto;white-space:nowrap;scrollbar-width:thin}.site-nav>a,.tools-dropdown summary{color:#4d586b;font-size:.88rem;font-weight:600;text-decoration:none}.site-nav a:hover,.tools-dropdown summary:hover{color:var(--brand)}.tools-dropdown{position:relative;flex:0 0 auto}.tools-dropdown summary{cursor:pointer;list-style:none}.tools-dropdown summary::-webkit-details-marker{display:none}.tools-dropdown summary::after{content:" ▾"}.tools-menu{position:absolute;z-index:110;top:calc(100% + 10px);left:0;display:grid;min-width:190px;gap:4px;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 16px 42px rgba(30,42,75,.08)}.tools-dropdown:not([open])>.tools-menu{display:none}.tools-menu a{padding:8px 10px;border-radius:7px}.tools-menu a:hover{background:#f4f5fa}
+    .site-nav{overflow:visible}.tools-menu a{color:#4d586b}@media(max-width:700px){.site-nav{overflow-x:auto}}
+    main{padding:42px 0 64px}.intro{margin-bottom:24px}.eyebrow{color:var(--brand-dark);font-weight:750;font-size:.78rem;letter-spacing:.08em}.intro h1{margin:5px 0;font-size:clamp(2rem,5vw,3rem);letter-spacing:-.05em;line-height:1.15}.intro p{max-width:780px;margin:8px 0;color:var(--muted)}
+    .panel{margin-top:18px;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 6px 24px rgba(30,42,75,.04)}.panel h2{margin:0 0 5px;font-size:1.15rem}.panel>p,.hint{color:var(--muted);font-size:.88rem}.panel>p{margin:0 0 14px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.field label{display:block;margin-bottom:5px;color:var(--muted);font-size:.8rem;font-weight:650}.field input,.field select,.field textarea{width:100%;min-height:41px;padding:8px 10px;border:1px solid #d9deea;border-radius:8px;background:#fff}.field textarea{min-height:220px;resize:vertical}.field textarea.small{min-height:115px}
+    .button{display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:9px 15px;border:1px solid transparent;border-radius:10px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;cursor:pointer}.button:hover{background:var(--brand-dark)}.button.secondary{border-color:var(--line);background:#fff;color:var(--ink)}.button:disabled{opacity:.55;cursor:not-allowed}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.actions .button{flex:0 1 auto}.status{min-height:23px;margin:9px 0 0;color:var(--brand-dark);font-size:.84rem}.hint{margin:8px 0 0}.notice{padding:13px;border-radius:10px;background:#f0f0ff;color:#4546c8;font-size:.86rem}.subtle{font-size:.82rem!important}
+    .intro-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:14px}.intro-actions .status{margin:0}.voice-preview-panel{margin-bottom:18px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--canvas)}.voice-preview-panel h3{margin:0 0 4px;font-size:1rem}.voice-preview-panel>p{margin:0;color:var(--muted);font-size:.88rem}
+    .video-stage{display:none;width:min(100%,760px);aspect-ratio:16/9;margin-top:13px;border-radius:12px;background:#111;overflow:hidden}.video-stage video{width:100%;height:100%;object-fit:contain}
+    .footer{padding:24px 0;border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:.86rem}.footer a{color:#596579}
+    @media(max-width:700px){.site-header-inner{min-height:62px;flex-direction:column;align-items:flex-start;gap:8px;padding:9px 0}.site-nav{width:100%;justify-content:flex-start;gap:14px}.tools-dropdown[open]{display:flex;align-items:center;gap:12px}.tools-menu{position:static;display:flex;min-width:0;gap:12px;padding:0;border:0;box-shadow:none;background:transparent}}
+    @media(max-width:600px){.panel{padding:17px}.actions .button{flex:1 1 175px}}
+    .site-nav{flex-wrap:nowrap;overflow:visible}.menu-toggle-check,.menu-toggle{display:none}
+    @media(max-width:800px){.site-header-inner{position:relative;min-height:62px;flex-direction:row;align-items:center;gap:12px;padding:8px 0}.menu-toggle-check{display:block;position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.menu-toggle{display:inline-flex;flex:0 0 auto;align-items:center;gap:7px;min-height:40px;margin-left:auto;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-weight:650;cursor:pointer}.menu-toggle-check:focus-visible+.menu-toggle{outline:3px solid #9899f5;outline-offset:3px}.site-nav{position:absolute;z-index:120;top:calc(100% + 8px);right:0;display:none;width:min(280px,calc(100vw - 36px));padding:10px;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;overflow:visible;white-space:normal;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 16px 42px rgba(30,42,75,.12)}.menu-toggle-check:checked~.site-nav{display:flex}.site-nav>a,.tools-dropdown summary{padding:9px 10px;border-radius:7px}.site-nav>.tools-dropdown{width:100%}.tools-dropdown[open]{display:block}.tools-menu{position:static;min-width:0;gap:2px;padding:0 0 0 10px;border:0;border-radius:0;box-shadow:none;background:transparent}}
+    @media(max-width:800px){.tools-menu{display:grid}}
+  </style>
+  <link rel="stylesheet" href="clipcraft-theme.css">
+  <script src="clipcraft-shared.js"></script>
+</head>
+<body>
+  <header class="site-header"><div class="site-header-inner"><a class="site-brand" href="index.html#home"><span class="site-brand-mark" aria-hidden="true">▶</span>Saffron</a><input class="menu-toggle-check" type="checkbox" id="mobileNavToggle" aria-label="Toggle navigation"><label class="menu-toggle" for="mobileNavToggle" aria-controls="siteNavigation"><span aria-hidden="true">☰</span> Menu</label><nav class="site-nav" id="siteNavigation" aria-label="Main navigation"><a href="index.html#home">Home</a><details class="tools-dropdown"><summary>Tools</summary><div class="tools-menu"><a href="index.html#video-tool">Video Editor</a><a href="index.html#speed-editor">Speed Editor</a><a href="pro-tools.html">Pro Tools</a><a href="script-studio.html">Script &amp; Voice</a></div></details><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">☾</button></nav></div></header>
+  <main class="wrap">
+    <div class="intro">
+      <span class="eyebrow">SCRIPT &amp; VOICE STUDIO</span>
+      <h1>Free script writer, voice preview &amp; caption maker</h1>
+      <p>Draft a script for any video, preview it with a browser voice, dictate your own speech, and export timed captions. You can edit every draft before using it.</p>
+      <div class="intro-actions">
+        <button class="button" id="sendToStudioButton" type="button" disabled>Send to Studio</button>
+        <p class="status" id="sendStudioStatus" role="status">Choose a video in Export Captions to send it to the studio.</p>
+      </div>
+    </div>
+
+    <section class="panel" aria-labelledby="usageHeading">
+      <h2 id="usageHeading">How to use this studio</h2>
+      <ol>
+        <li>Choose a language, enter a topic to make a starter draft, or write your own script. Edit and save the text on this device.</li>
+        <li>Select an installed browser voice to preview speech. For dictation, allow microphone access, choose a recognition language, then start and stop listening. Recognition availability and internet requirements depend on your browser.</li>
+        <li>For captions, put one caption line on each script line, set the total duration, and select <strong>Create WebVTT from script</strong>. Choosing a video fills in its duration; the generated cue timings are evenly spaced and should be reviewed.</li>
+      </ol>
+    </section>
+
+    <div class="workflow-tabs" role="tablist" aria-label="Script and voice workflow">
+      <button id="scriptTab" type="button" role="tab" aria-controls="scriptPanel" aria-selected="true" data-tab-target="scriptPanel">Script Writer</button>
+      <button id="voiceTab" type="button" role="tab" aria-controls="voicePanel" aria-selected="false" tabindex="-1" data-tab-target="voicePanel">Voice &amp; Dictation</button>
+      <button id="captionsTab" type="button" role="tab" aria-controls="captionsPanel" aria-selected="false" tabindex="-1" data-tab-target="captionsPanel">Export Captions (.VTT)</button>
+    </div>
+
+    <section class="panel" id="scriptPanel" role="tabpanel" aria-labelledby="scriptTab scriptHeading">
+      <h2 id="scriptHeading">Write your video script</h2>
+      <p>Use your own words or make a starter draft from a topic. The starter writer uses original built-in templates in this browser; it does not search or copy scripts from other works. Target length is only a guide: read the script aloud and expand or trim it to match your video's pacing.</p>
+      <div class="grid">
+        <div class="field"><label for="topic">Video topic</label><input id="topic" type="text" maxlength="160" placeholder="For example: easy balcony gardening"></div>
+        <div class="field"><label for="draftLength">Target length</label><select id="draftLength"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select></div>
+        <div class="field"><label for="draftTone">Style</label><select id="draftTone"><option value="friendly">Friendly</option><option value="informative">Informative</option><option value="energetic">Energetic</option><option value="cinematic">Cinematic</option></select></div>
+        <div class="field"><label for="scriptLanguage">Draft and voice language</label><select id="scriptLanguage"><option value="en-US">English</option><option value="hi-IN">Hindi</option></select></div>
+      </div>
+      <div class="actions"><button class="button" id="generateButton" type="button">Create original starter draft</button><button class="button secondary" id="saveDraftButton" type="button">Save draft on this device</button><button class="button secondary" id="loadDraftButton" type="button">Load saved draft</button></div>
+      <div class="field" style="margin-top:15px">
+        <label for="scriptText">Your editable script (up to 5,000 characters; use separate lines for caption cues)</label>
+        <textarea id="scriptText" maxlength="5000" placeholder="Write or edit your script here."></textarea>
+      </div>
+      <div class="actions">
+        <button class="button secondary" id="copyScriptButton" type="button">Copy script</button>
+        <button class="button secondary" id="downloadScriptButton" type="button">Download script (.txt)</button>
+      </div>
+      <p class="status" id="scriptStatus" role="status">Script drafts stay in this browser when you choose to save them.</p>
+      <p class="notice" style="margin-top:13px">Starter drafts are written from generic original templates, not copied from movies, songs, books, or other scripts. This does not guarantee legal exclusivity or copyright status. Review facts, names, quotations, and rights before publishing; you are responsible for text or media you provide.</p>
+    </section>
+
+    <section class="panel" id="voicePanel" role="tabpanel" aria-labelledby="voiceTab voiceHeading" hidden>
+      <h2 id="voiceHeading">Voice &amp; Dictation</h2>
+      <div class="voice-preview-panel">
+        <h3>Text-to-speech preview</h3>
+        <p>Preview your editable script with a voice installed in your browser or operating system.</p>
+        <div class="actions">
+          <button class="button" id="speakButton" type="button">▶ Preview with text-to-speech</button>
+          <button class="button secondary" id="stopSpeakButton" type="button">Stop speech</button>
+        </div>
+        <div class="grid" style="margin-top:13px">
+          <div class="field"><label for="voiceChoice">Browser voice</label><select id="voiceChoice"></select></div>
+          <div class="field"><label for="speechRate">Speech rate</label><input id="speechRate" type="range" min="0.7" max="1.3" step="0.1" value="1"></div>
+          <div class="field"><label for="speechPitch">Speech pitch</label><input id="speechPitch" type="range" min="0.7" max="1.3" step="0.1" value="1"></div>
+        </div>
+        <p class="status" id="voiceStatus" role="status">Browser speech previews stay on this page.</p>
+        <p class="hint">The browser speech preview itself cannot be exported as an audio file. For a downloadable voiceover, record your narration with a microphone in <a href="pro-tools.html">Pro Tools</a>.</p>
+      </div>
+      <p class="notice">Speech recognition needs microphone permission and depends on your browser. The browser or its provider may process microphone audio remotely; it is not guaranteed to be local. If transcribing a video's audio, play it through speakers while the microphone listens.</p>
+      <div class="grid" style="margin-top:13px">
+        <div class="field"><label for="recognitionLanguage">Recognition language</label><select id="recognitionLanguage"><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="hi-IN">Hindi</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option></select></div>
+        <div class="field"><label for="speechText">Recognized speech</label><textarea class="small" id="speechText" readonly placeholder="Dictated or recognized words will appear here."></textarea></div>
+      </div>
+      <div class="actions"><button class="button" id="startRecognitionButton" type="button">🎙 Start speech-to-text</button><button class="button secondary" id="stopRecognitionButton" type="button" disabled>Stop listening</button><button class="button secondary" id="appendSpeechButton" type="button" disabled>Add speech to script</button><button class="button secondary" id="downloadSpeechVttButton" type="button" disabled>Download dictation captions</button><a class="button secondary" id="dictationVttDownload" href="#" download hidden>Download dictation WebVTT</a></div>
+      <p class="status" id="speechStatus" role="status">You can dictate directly or load a video below and play it through speakers.</p>
+    </section>
+
+    <section class="panel" id="captionsPanel" role="tabpanel" aria-labelledby="captionsTab captionHeading" hidden>
+      <h2 id="captionHeading">Create captions for a video</h2>
+      <p>Optionally choose the video for a preview. Captions are made from the script above; each non-empty line gets an equal share of the selected duration, so review timing before publishing.</p>
+      <div class="field"><label for="videoFile">Choose a video (optional)</label><input id="videoFile" type="file" accept="video/*"></div>
+      <div class="video-stage" id="videoStage"><video id="videoPreview" controls playsinline></video></div>
+      <div class="grid" style="margin-top:13px">
+        <div class="field"><label for="captionDuration">Caption duration (seconds)</label><input id="captionDuration" type="number" min="0.1" max="3600" step="0.1" value="30"></div>
+      </div>
+      <div class="actions"><button class="button" id="downloadVttButton" type="button">Create WebVTT from script</button><a class="button secondary" id="scriptVttDownload" href="#" download hidden>Download script WebVTT</a></div>
+      <p class="status" id="captionStatus" role="status">Select a video to fill in its duration, or enter a duration manually.</p>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap">© <span id="year"></span> Saffron · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="index.html">Home</a></div></footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let voices = [];
+    let recognition = null;
+    let recognitionRunning = false;
+    let recognitionErrorMessage = "";
+    let speechVideoUrl = null;
+    let dictationEntries = [];
+
+    $("year").textContent = new Date().getFullYear();
+    $("generateButton").addEventListener("click", generateDraft);
+    $("saveDraftButton").addEventListener("click", saveDraft);
+    $("loadDraftButton").addEventListener("click", loadDraft);
+    $("copyScriptButton").addEventListener("click", copyScript);
+    $("downloadScriptButton").addEventListener("click", downloadScript);
+    $("speakButton").addEventListener("click", speakScript);
+    $("stopSpeakButton").addEventListener("click", stopSpeech);
+    $("startRecognitionButton").addEventListener("click", startRecognition);
+    $("stopRecognitionButton").addEventListener("click", stopRecognition);
+    $("appendSpeechButton").addEventListener("click", appendSpeechToScript);
+    $("downloadSpeechVttButton").addEventListener("click", downloadDictationVtt);
+    $("downloadVttButton").addEventListener("click", downloadScriptVtt);
+    $("scriptLanguage").addEventListener("change", refreshVoices);
+    $("videoFile").addEventListener("change", () => {
+      const file = $("videoFile").files[0];
+      $("sendToStudioButton").disabled = !file;
+      $("sendStudioStatus").textContent = file
+        ? `Ready to send ${file.name} to Pro Editor.`
+        : "Choose a video in Export Captions to send it to the studio.";
+      loadVideo();
+    });
+    $("sendToStudioButton").addEventListener("click", sendVideoToStudio);
+
+    if ("speechSynthesis" in window) {
+      refreshVoices();
+      speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+    } else {
+      $("speakButton").disabled = true;
+      $("voiceStatus").textContent = "Text-to-speech is not supported by this browser.";
+    }
+
+    function generateDraft() {
+      const topic = $("topic").value.trim();
+      if (!topic) {
+        $("scriptStatus").textContent = "Enter a topic before creating a starter draft.";
+        $("topic").focus();
+        return;
+      }
+      const hindi = $("scriptLanguage").value === "hi-IN";
+      const tone = $("draftTone").value;
+      const opener = {
+        friendly: hindi ? `Kya aapne ${topic} ke baare mein socha hai? Aaj ise aasaan tarike se samajhte hain.` : `Have you ever wondered about ${topic}? Let's explore it in a simple, practical way.`,
+        informative: hindi ? `Is video mein hum ${topic} ke zaroori pehlu seedhe aur saaf tarike se dekhenge.` : `In this video, we look at the important parts of ${topic}, clearly and step by step.`,
+        energetic: hindi ? `Chaliye, ${topic} ko jaanne ka ek naya safar shuru karte hain!` : `Ready to take a fresh look at ${topic}? Let's get started!`,
+        cinematic: hindi ? `${topic} ki kahani ek chhote se sawal se shuru hoti hai.` : `Every good story starts with a question. Here is one about ${topic}.`
+      }[tone];
+      const lines = hindi
+        ? [opener, `Sabse pehle, dekhiye ki ${topic} aapke liye kyun maayne rakhta hai.`, `Ek chhota sa practical idea chun kar aaj hi aazmaiye.`, `Apna anubhav aur sawal comments mein share karein.`]
+        : [opener, `Start by noticing how ${topic} connects to your own goals.`, `Next, choose one practical idea and try it for yourself.`, `Share what you discover and what you would like to explore next.`];
+      const duration = Number($("draftLength").value);
+      if (duration >= 30) lines.splice(2, 0, hindi ? `Ek misaal ya apna anubhav jodiye, taaki baat aur saaf ho.` : `Add one example or personal observation to make the idea clearer.`);
+      if (duration >= 60) lines.splice(lines.length - 1, 0, hindi ? `Is nazariye ko apni zaroorat ke mutabik badal kar dekhiye.` : `Adapt the approach to fit your own situation and audience.`);
+      if (duration >= 90) lines.splice(lines.length - 1, 0, hindi ? `Aage badhne se pehle apne liye ek chhota agla kadam tay karein.` : `Before moving on, decide on one small next step you can take.`);
+      $("scriptText").value = lines.join("\n");
+      $("scriptStatus").textContent = "Original starter draft created. Edit it to match your video and verify any factual claims.";
+    }
+
+    function refreshVoices() {
+      if (!("speechSynthesis" in window)) return;
+      voices = speechSynthesis.getVoices();
+      const wantedLanguage = $("scriptLanguage").value.toLowerCase().split("-")[0];
+      const matching = voices.filter((voice) => voice.lang.toLowerCase().startsWith(wantedLanguage));
+      const selector = $("voiceChoice");
+      if (!selector) return;
+      const previous = selector.value;
+      selector.replaceChildren();
+      const defaultOption = document.createElement("option");
+      defaultOption.value = "-1";
+      defaultOption.textContent = "Default browser voice";
+      selector.append(defaultOption);
+      if (!voices.length) {
+        $("voiceStatus").textContent = "Loading browser voices.";
+        return;
+      }
+      const addVoiceGroup = (label, availableVoices) => {
+        if (!availableVoices.length) return;
+        const group = document.createElement("optgroup");
+        group.label = label;
+        availableVoices.forEach((voice) => {
+          const option = document.createElement("option");
+          option.value = String(voices.indexOf(voice));
+          option.textContent = `${voice.name} (${voice.lang})${voice.default ? " — system default" : ""}`;
+          group.append(option);
+        });
+        selector.append(group);
+      };
+      addVoiceGroup("Voices for selected language", matching);
+      addVoiceGroup("Other installed voices", voices.filter((voice) => !matching.includes(voice)));
+      if (previous === "-1" || voices.some((voice, index) => String(index) === previous)) selector.value = previous;
+      if ($("voiceStatus").textContent.startsWith("Loading browser voices")) {
+        $("voiceStatus").textContent = matching.length
+          ? "Browser voices loaded. Choose a voice and preview your script."
+          : "No installed voice matches this language. The browser default voice may still be available.";
+      }
+    }
+
+    function speakScript() {
+      if (!("speechSynthesis" in window)) {
+        $("voiceStatus").textContent = "Text-to-speech is not supported by this browser.";
+        return;
+      }
+      const text = $("scriptText").value.trim();
+      if (!text) {
+        $("voiceStatus").textContent = "Write or generate a script before previewing speech.";
+        return;
+      }
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      const voiceIndex = Number($("voiceChoice").value);
+      const voice = voiceIndex >= 0 ? voices[voiceIndex] : null;
+      utterance.lang = voice ? voice.lang : $("scriptLanguage").value;
+      if (voice) utterance.voice = voice;
+      utterance.rate = Number($("speechRate").value);
+      utterance.pitch = Number($("speechPitch").value);
+      utterance.onstart = () => { $("voiceStatus").textContent = "Playing browser speech preview…"; };
+      utterance.onend = () => { $("voiceStatus").textContent = "Speech preview finished."; };
+      utterance.onerror = (event) => {
+        if (event.error !== "canceled" && event.error !== "interrupted") {
+          $("voiceStatus").textContent = `Speech preview error: ${event.error}.`;
+        }
+      };
+      speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      $("voiceStatus").textContent = "Speech preview stopped.";
+    }
+
+    async function copyScript() {
+      const text = $("scriptText").value;
+      if (!text.trim()) {
+        $("scriptStatus").textContent = "There is no script to copy yet.";
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        $("scriptStatus").textContent = "Script copied to the clipboard.";
+      } catch (error) {
+        $("scriptStatus").textContent = `Could not copy the script: ${error.message || String(error)}. Select the text and copy it manually.`;
+      }
+    }
+
+    function downloadText(text, fileName, type, fallbackLinkId = null) {
+      const url = URL.createObjectURL(new Blob([text], { type }));
+      if (fallbackLinkId) {
+        const fallbackLink = $(fallbackLinkId);
+        if (fallbackLink.dataset.objectUrl) URL.revokeObjectURL(fallbackLink.dataset.objectUrl);
+        fallbackLink.dataset.objectUrl = url;
+        fallbackLink.href = url;
+        fallbackLink.download = fileName;
+        fallbackLink.hidden = false;
+      }
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileName;
+      link.click();
+      if (!fallbackLinkId) setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+
+    function downloadScript() {
+      const text = $("scriptText").value.trim();
+      if (!text) {
+        $("scriptStatus").textContent = "Write or generate a script before downloading it.";
+        return;
+      }
+      downloadText(text, "clipcraft-script.txt", "text/plain;charset=utf-8");
+      $("scriptStatus").textContent = "Script downloaded as a text file.";
+    }
+
+    function saveDraft() {
+      try {
+        localStorage.setItem("clipcraft.scriptDraft", JSON.stringify({
+          topic: $("topic").value,
+          length: $("draftLength").value,
+          tone: $("draftTone").value,
+          language: $("scriptLanguage").value,
+          script: $("scriptText").value
+        }));
+        $("scriptStatus").textContent = "Script draft saved in this browser on this device.";
+      } catch (error) {
+        $("scriptStatus").textContent = `Could not save this draft: ${error.message || String(error)}`;
+      }
+    }
+
+    function loadDraft() {
+      try {
+        const saved = localStorage.getItem("clipcraft.scriptDraft");
+        if (!saved) {
+          $("scriptStatus").textContent = "No saved script draft was found on this device.";
+          return;
+        }
+        const draft = JSON.parse(saved);
+        $("topic").value = String(draft.topic || "");
+        $("draftLength").value = String(draft.length || "30");
+        $("draftTone").value = String(draft.tone || "friendly");
+        $("scriptLanguage").value = String(draft.language || "en-US");
+        $("scriptText").value = String(draft.script || "").slice(0, 5000);
+        refreshVoices();
+        $("scriptStatus").textContent = "Saved script draft loaded.";
+      } catch (error) {
+        $("scriptStatus").textContent = `Could not load this draft: ${error.message || String(error)}`;
+      }
+    }
+
+    function loadVideo() {
+      const file = $("videoFile").files[0];
+      if (!file) return;
+      if (speechVideoUrl) URL.revokeObjectURL(speechVideoUrl);
+      speechVideoUrl = URL.createObjectURL(file);
+      $("videoPreview").src = speechVideoUrl;
+      $("videoStage").style.display = "block";
+      $("captionStatus").textContent = "Video loaded. Captions are still generated from your editable script.";
+    }
+
+    async function sendVideoToStudio() {
+      const file = $("videoFile").files[0];
+      if (!file) {
+        $("sendStudioStatus").textContent = "Choose a video in Export Captions first.";
+        $("sendToStudioButton").disabled = true;
+        return;
+      }
+      const button = $("sendToStudioButton");
+      button.disabled = true;
+      $("sendStudioStatus").textContent = `Saving ${file.name} for Pro Editor…`;
+      try {
+        await window.ClipCraftStorage.saveTransfer(file);
+        $("sendStudioStatus").textContent = "Video saved. Opening Pro Editor…";
+        window.location.href = "pro-editor.html";
+      } catch (error) {
+        $("sendStudioStatus").textContent = `Could not send this video: ${error.message || String(error)}`;
+        button.disabled = false;
+      }
+    }
+
+    $("videoPreview").addEventListener("loadedmetadata", () => {
+      if (Number.isFinite($("videoPreview").duration)) {
+        $("captionDuration").value = Math.max(0.1, $("videoPreview").duration).toFixed(1);
+        $("captionStatus").textContent = `Video duration set to ${$("captionDuration").value} seconds.`;
+      }
+    });
+    $("videoPreview").addEventListener("error", () => {
+      $("captionStatus").textContent = "This browser could not preview the video's codec. Enter its duration manually to create script captions.";
+    });
+
+    function startRecognition() {
+      if (recognitionRunning) return;
+      const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!Recognition) {
+        $("speechStatus").textContent = "Speech recognition is not supported by this browser. Try a supported browser and allow microphone access.";
+        return;
+      }
+      dictationEntries = [];
+      recognitionErrorMessage = "";
+      $("speechText").value = "";
+      recognition = new Recognition();
+      recognition.lang = $("recognitionLanguage").value;
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.onresult = (event) => {
+        let interim = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const text = event.results[i][0].transcript.trim();
+          if (!text) continue;
+          if (event.results[i].isFinal) {
+            const video = $("videoPreview");
+            const start = video.src && !video.paused && Number.isFinite(video.currentTime)
+              ? video.currentTime
+              : dictationEntries.length * 3;
+            dictationEntries.push({ start, end: start + 2.5, text });
+          } else {
+            interim += `${text} `;
+          }
+        }
+        const finalText = dictationEntries.map((item) => item.text).join("\n");
+        $("speechText").value = `${finalText}${interim ? `${finalText ? "\n" : ""}${interim.trim()} …` : ""}`;
+        $("appendSpeechButton").disabled = dictationEntries.length === 0;
+        $("downloadSpeechVttButton").disabled = dictationEntries.length === 0;
+      };
+      recognition.onerror = (event) => {
+        const messages = {
+          "not-allowed": "Microphone access was denied. Allow microphone access for this site in your browser settings, then try again.",
+          "service-not-allowed": "The browser speech service is unavailable for this site or region.",
+          network: "The browser speech service could not be reached. Check your internet connection and browser speech settings.",
+          "no-speech": "No speech was detected. Speak closer to the microphone and try again.",
+          "audio-capture": "No microphone is available. Connect one and check your device's input settings.",
+          "language-not-supported": "This browser does not support the selected recognition language."
+        };
+        recognitionErrorMessage = messages[event.error] || `Speech recognition error: ${event.error}. Check microphone access and browser support.`;
+        $("speechStatus").textContent = recognitionErrorMessage;
+      };
+      recognition.onend = () => {
+        recognitionRunning = false;
+        $("startRecognitionButton").disabled = false;
+        $("stopRecognitionButton").disabled = true;
+        if (!recognitionErrorMessage) {
+          $("speechStatus").textContent = dictationEntries.length
+            ? "Dictation stopped. Review the transcript and timing."
+            : "Recognition stopped without final transcript results.";
+        }
+      };
+      try {
+        recognition.start();
+        recognitionRunning = true;
+        $("startRecognitionButton").disabled = true;
+        $("stopRecognitionButton").disabled = false;
+        $("speechStatus").textContent = "Listening to the microphone. Browser speech services may process audio remotely.";
+        const video = $("videoPreview");
+        if (video.src && video.paused) video.play().catch(() => {
+          $("speechStatus").textContent = "Listening. Press Play on the video if you want to transcribe its audio.";
+        });
+      } catch (error) {
+        recognitionRunning = false;
+        $("speechStatus").textContent = `Could not start speech recognition: ${error.message || String(error)}`;
+      }
+    }
+
+    function stopRecognition() {
+      if (recognition && recognitionRunning) recognition.stop();
+    }
+
+    function appendSpeechToScript() {
+      const text = dictationEntries.map((item) => item.text).join("\n");
+      if (!text) return;
+      const current = $("scriptText").value.trim();
+      const combined = current ? `${current}\n${text}` : text;
+      $("scriptText").value = combined.slice(0, 5000);
+      $("voiceStatus").textContent = "Recognized speech added to the editable script.";
+    }
+
+    function formatVttTime(seconds) {
+      const millis = Math.max(0, Math.round(seconds * 1000));
+      const hours = Math.floor(millis / 3600000);
+      const minutes = Math.floor((millis % 3600000) / 60000);
+      const secs = Math.floor((millis % 60000) / 1000);
+      return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}.${String(millis % 1000).padStart(3, "0")}`;
+    }
+
+    function downloadDictationVtt() {
+      if (!dictationEntries.length) {
+        $("speechStatus").textContent = "There is no recognized speech to export.";
+        return;
+      }
+      const cues = dictationEntries.map((item, index) => `${index + 1}\n${formatVttTime(item.start)} --> ${formatVttTime(item.end)}\n${item.text}`).join("\n\n");
+      downloadText(`WEBVTT\n\n${cues}\n`, "clipcraft-dictation.vtt", "text/vtt;charset=utf-8", "dictationVttDownload");
+      $("speechStatus").textContent = "Approximate dictation WebVTT created. Use the download link if your browser does not start the download.";
+    }
+
+    function downloadScriptVtt() {
+      const lines = $("scriptText").value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+      const duration = Number($("captionDuration").value);
+      if (!lines.length) {
+        $("captionStatus").textContent = "Write a script with one caption line per row first.";
+        return;
+      }
+      if (!Number.isFinite(duration) || duration <= 0 || duration > 3600) {
+        $("captionStatus").textContent = "Enter a video duration between 0 and 3,600 seconds.";
+        return;
+      }
+      const cueDuration = duration / lines.length;
+      const cues = lines.map((line, index) => {
+        const start = index * cueDuration;
+        const end = (index + 1) * cueDuration;
+        return `${index + 1}\n${formatVttTime(start)} --> ${formatVttTime(end)}\n${line}`;
+      }).join("\n\n");
+      downloadText(`WEBVTT\n\n${cues}\n`, "clipcraft-script-captions.vtt", "text/vtt;charset=utf-8", "scriptVttDownload");
+      $("captionStatus").textContent = `${lines.length} approximate caption cues created. Use the download link if your browser does not start the download; review cue timing before publishing.`;
+    }
+
+    window.addEventListener("beforeunload", () => {
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      if (recognitionRunning && recognition) recognition.stop();
+      if (speechVideoUrl) URL.revokeObjectURL(speechVideoUrl);
+      ["dictationVttDownload", "scriptVttDownload"].forEach((id) => {
+        const url = $(id).dataset.objectUrl;
+        if (url) URL.revokeObjectURL(url);
+      });
+    });
+  </script>
+</body>
+</html>

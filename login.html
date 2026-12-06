@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Sign in or create a Saffron account to manage your Premium AI tools and credits.">
+  <title>Login or Sign Up — Saffron</title>
+  <link rel="stylesheet" href="clipcraft-theme.css">
+  <link rel="stylesheet" href="account.css">
+  <script src="clipcraft-shared.js"></script>
+</head>
+<body class="account-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html#home" aria-label="Saffron home"><span class="site-brand-mark" aria-hidden="true">▶</span>Saffron</a>
+      <input class="menu-toggle-check" type="checkbox" id="mobileNavToggle" aria-label="Toggle navigation">
+      <label class="menu-toggle" for="mobileNavToggle" aria-controls="siteNavigation"><span aria-hidden="true">☰</span> Menu</label>
+      <nav class="site-nav" id="siteNavigation" aria-label="Main navigation"></nav>
+    </div>
+  </header>
+  <main class="account-wrap" id="main-content">
+    <section class="auth-card" aria-labelledby="authHeading">
+      <span class="account-eyebrow">YOUR SAFFRON ACCOUNT</span>
+      <h1 id="authHeading">Welcome back</h1>
+      <p class="auth-intro" id="authIntro">Sign in to manage your Premium access and AI credits.</p>
+      <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+      <form id="authForm" novalidate>
+        <div class="auth-field" id="displayNameField" hidden>
+          <label for="displayName">Name</label>
+          <input id="displayName" name="displayName" autocomplete="name" maxlength="80">
+        </div>
+        <div class="auth-field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+        </div>
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6">
+        </div>
+        <button class="account-button account-button-primary" id="submitAuth" type="submit">Login</button>
+      </form>
+      <div class="auth-divider"><span>or</span></div>
+      <button class="account-button account-button-google" id="googleAuth" type="button"><span aria-hidden="true">G</span> Continue with Google</button>
+      <p class="auth-switch"><span id="authSwitchText">New to Saffron?</span> <button id="toggleAuthMode" type="button">Create an account</button></p>
+      <p class="firebase-setup-note">If sign-in is unavailable, check the Firebase web config in <code>firebase-client.js</code> and enable Email/Password and Google providers in Firebase Console.</p>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><p>© <span id="year"></span> Saffron. Simple tools, with privacy in mind.</p><nav class="footer-links" aria-label="Legal and company links"><a href="premium.html">Premium</a><a href="contact.html">Help Center</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav></div></footer>
+  <script type="module" src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Explore Saffron AI and media tools for images, video, voice, captions, and more.">
+  <link rel="canonical" href="https://clipcraft-e1eee.web.app/ai-tools.html">
+  <link rel="manifest" href="site.webmanifest">
+  <title>All AI &amp; Media Tools — Saffron</title>
+  <link rel="stylesheet" href="clipcraft-theme.css">
+  <link rel="stylesheet" href="ai-tools.css">
+  <script src="clipcraft-shared.js"></script>
+</head>
+<body class="ai-tools-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html#home" aria-label="Saffron home"><span class="site-brand-mark" aria-hidden="true">▶</span>Saffron</a>
+      <input class="menu-toggle-check" type="checkbox" id="mobileNavToggle" aria-label="Toggle navigation">
+      <label class="menu-toggle" for="mobileNavToggle" aria-controls="siteNavigation"><span aria-hidden="true">☰</span> Menu</label>
+      <nav class="site-nav" id="siteNavigation" aria-label="Main navigation"></nav>
+    </div>
+  </header>
+  <main id="main-content" class="ai-wrap">
+    <div class="ai-breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>AI &amp; Media Tools</span></div>
+    <section class="ai-hero" id="dashboard">
+      <div>
+        <span class="ai-eyebrow"><span aria-hidden="true">✦</span> SAFFRON CREATOR TOOLKIT</span>
+        <h1>All AI &amp; Media Tools</h1>
+        <p>One calm workspace for creative AI experiments and everyday image and video edits. Choose a tool to open its dedicated workspace.</p>
+        <div class="ai-hero-meta"><span><i class="status-dot"></i> Browser-first tools</span><span>13 creative tools</span><span>Fast browser-based workspace</span></div>
+      </div>
+      <div class="ai-hero-art" aria-hidden="true"><div class="ai-art-orbit"></div><div class="ai-art-card"><span>✦</span><strong>Make something<br>remarkable.</strong><small>IDEA → CREATION</small></div></div>
+    </section>
+
+    <section class="ai-category" aria-labelledby="aiCategoryHeading">
+      <div class="ai-section-heading"><div><span class="ai-kicker">CREATE WITH AI</span><h2 id="aiCategoryHeading">AI Features</h2></div><p>Explore creative concepts, generate captions, and refine images in one place.</p></div>
+      <div class="ai-tool-grid" id="aiFeatureGrid"></div>
+    </section>
+    <section class="ai-category" aria-labelledby="mediaCategoryHeading">
+      <div class="ai-section-heading"><div><span class="ai-kicker">MAKE IT MEDIA-READY</span><h2 id="mediaCategoryHeading">Image &amp; Video Tools</h2></div><p>Finish everyday image and video edits with simple, browser-friendly tools.</p></div>
+      <div class="ai-tool-grid" id="mediaToolGrid"></div>
+    </section>
+
+    <dialog class="ai-workspace-section ai-studio-dialog" id="toolWorkspace" hidden aria-labelledby="workspaceTitle">
+      <div class="workspace-heading">
+        <button class="back-link" id="closeStudioButton" type="button">← All tools</button>
+        <span class="workspace-category" id="workspaceCategory">AI FEATURE</span>
+        <h1 id="workspaceTitle">Tool workspace</h1>
+        <p id="workspaceDescription"></p>
+      </div>
+      <div class="workspace-notice" id="workspaceNotice" role="note"></div>
+      <p class="workspace-credit-note" id="workspaceCreditCost" role="note"></p>
+      <div class="workspace-grid">
+        <div class="workspace-controls panel-card">
+          <div class="panel-top"><span class="panel-label">YOUR INPUT</span><span class="step-badge">01</span></div>
+          <form id="toolForm">
+            <div id="toolFields"></div>
+            <div class="drop-area" id="dropArea" tabindex="0" role="button" aria-label="Choose or drop a file">
+              <input id="toolFile" class="visually-hidden" type="file">
+              <span class="drop-symbol" aria-hidden="true">↥</span>
+              <strong>Drop a file here</strong>
+              <span class="drop-copy">or <span>browse your device</span></span>
+              <span class="drop-file-name" id="dropFileName">File upload is optional for this tool</span>
+            </div>
+            <div id="toolExtras"></div>
+            <div class="workspace-actions">
+              <button class="ai-button" id="runTool" type="submit"><span id="runButtonLabel">Create preview</span><span aria-hidden="true">↗</span></button>
+              <button class="ai-button ai-button-quiet" id="downloadResult" type="button" disabled>Download result</button>
+              <button class="ai-button ai-button-quiet" id="sendToTimelineButton" type="button" hidden>Add to Timeline</button>
+            </div>
+            <div class="progress-panel" id="progressPanel" hidden>
+              <div class="progress-caption"><span id="progressLabel">Preparing your preview…</span><span id="progressPercent">0%</span></div>
+              <progress id="toolProgress" max="100" value="0"></progress>
+            </div>
+            <p class="tool-status" id="toolStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="workspace-preview panel-card">
+          <div class="panel-top"><span class="panel-label">LIVE PREVIEW</span><span class="preview-tag" id="previewTag">READY</span></div>
+          <div class="preview-content" id="previewContent">
+            <div class="preview-empty"><span aria-hidden="true">✳</span><strong>Your canvas is ready</strong><p>Choose an input or describe what you want to make.</p></div>
+          </div>
+          <div class="preview-footer"><span>Saffron workspace</span><span id="previewHint">Your files stay on this device unless you connect an API.</span></div>
+        </div>
+      </div>
+      <div class="workspace-guide" aria-labelledby="toolGuideHeading">
+        <div class="workspace-guide-heading">
+          <span class="ai-kicker">A SIMPLE WORKFLOW</span>
+          <h2 id="toolGuideHeading">How to use this tool</h2>
+          <p id="toolGuideDescription"></p>
+        </div>
+        <div class="workspace-guide-steps" id="toolGuideSteps"></div>
+      </div>
+      </dialog>
+  </main>
+  <dialog class="premium-upgrade-modal" id="premiumUpgradeModal" aria-labelledby="premiumModalTitle">
+    <div class="premium-modal-content">
+      <button class="premium-modal-close" id="closePremiumModal" type="button" aria-label="Close dialog">×</button>
+      <span class="premium-modal-badge">SAFFRON PREMIUM</span>
+      <h2 id="premiumModalTitle">Unlock this AI workspace</h2>
+      <p id="premiumModalMessage">Premium access is required to run this tool.</p>
+      <div class="premium-modal-actions">
+        <a class="ai-button" id="premiumModalUpgrade" href="premium.html">Explore Premium plans</a>
+        <a class="ai-button ai-button-quiet" id="premiumModalLogin" href="login.html?next=premium.html">Sign in</a>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="premium-upgrade-modal" id="geminiKeyModal" aria-labelledby="geminiKeyModalTitle">
+    <div class="premium-modal-content">
+      <button class="premium-modal-close" id="closeGeminiKeyModal" type="button" aria-label="Close dialog">×</button>
+      <span class="premium-modal-badge">GOOGLE GEMINI</span>
+      <h2 id="geminiKeyModalTitle">Add your Gemini API key</h2>
+      <p>Gemini tools send your prompt and any selected media to Google. The key is stored in this browser's localStorage and is accessible to anyone using this browser profile.</p>
+      <div class="ai-field">
+        <label for="geminiApiKeyInput">Google Gemini API Key</label>
+        <div class="gemini-key-input-row">
+          <input id="geminiApiKeyInput" type="password" autocomplete="off" spellcheck="false">
+          <button class="ai-button ai-button-quiet" id="toggleGeminiKeyVisibility" type="button" aria-controls="geminiApiKeyInput" aria-pressed="false">Show</button>
+        </div>
+      </div>
+      <div class="premium-modal-actions">
+        <button class="ai-button" id="saveGeminiKeyButton" type="button">Save Key</button>
+        <button class="ai-button ai-button-quiet" id="clearGeminiKeyButton" type="button">Clear Key</button>
+        <a class="ai-button ai-button-quiet" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Get a key</a>
+      </div>
+      <p id="geminiKeyStatus" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+  <footer class="footer"><div class="wrap footer-inner"><p>© <span id="year"></span> Saffron. Simple tools, with privacy in mind.</p><nav class="footer-links" aria-label="Legal and company links"><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav></div></footer>
+  <script type="module" src="ai-tools.js"></script>
+  <script src="clipcraft-install.js" defer></script>
+</body>
+</html>

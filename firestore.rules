@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'isPremium', 'plan', 'credits',
+          'aiCredits', 'unlockedTemplates', 'trialCreditsGranted', 'createdAt'
+        ])
+        && request.resource.data.uid == userId
+        && request.resource.data.isPremium == false
+        && request.resource.data.plan == 'free'
+        && request.resource.data.credits == 20
+        && request.resource.data.aiCredits == 20
+        && request.resource.data.unlockedTemplates == false
+        && request.resource.data.trialCreditsGranted == true;
+      allow update, delete: if false;
+    }
+
+    match /razorpayOrders/{orderId} {
+      allow read, write: if false;
+    }
+
+    match /aiCreditTransactions/{transactionId} {
+      allow read, write: if false;
+    }
+  }
+}

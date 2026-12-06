@@ -1,0 +1,2741 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F97316">
+  <meta name="description" content="Edit videos online with Saffron. Trim, compress, change speed, add music, create thumbnails, write scripts and captions—all in your browser.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Saffron">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Saffron">
+  <meta property="og:title" content="Saffron — Free Online Video Editor">
+  <meta property="og:description" content="Trim, resize, caption, and export videos privately in your browser with no watermark.">
+  <meta property="og:url" content="https://clipcraft-e1eee.web.app/">
+  <meta property="og:image" content="https://clipcraft-e1eee.web.app/icons/clipcraft-512.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Saffron — Free Online Video Editor">
+  <meta name="twitter:description" content="Free private browser-based video editing tools for creators.">
+  <meta name="twitter:image" content="https://clipcraft-e1eee.web.app/icons/clipcraft-512.png">
+  <link rel="canonical" href="https://clipcraft-e1eee.web.app/">
+  <link rel="manifest" href="site.webmanifest">
+  <title>Saffron — Free Online Video Editor</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Saffron",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web, Android",
+    "description": "Browser-based video editing, captioning, resizing, AI-assisted media tools, and export.",
+    "url": "https://clipcraft-e1eee.web.app/",
+    "image": "https://clipcraft-e1eee.web.app/icons/clipcraft-512.png",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": "Video trimming, multi-track timeline, captions, image and audio tools, canvas export"
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #111111;
+      --muted: #647086;
+      --line: #e5e9f1;
+      --surface: #fff;
+      --canvas: #f5f6f8;
+      --brand: #f97316;
+      --brand-dark: #ea580c;
+      --mint: #e7f8f2;
+      --shadow: 0 16px 42px rgba(30, 42, 75, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    .skip-link { position: fixed; left: 12px; top: -60px; z-index: 20; padding: 9px 13px; border-radius: 8px; background: var(--ink); color: white; text-decoration: none; }
+    .skip-link:focus { top: 12px; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); line-height: 1.6; }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .site-header { position: sticky; z-index: 100; top: 0; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.96); backdrop-filter: blur(12px); }
+    .site-header-inner { width: min(1200px, calc(100% - 36px)); min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-inline: auto; }
+    .site-brand { display: inline-flex; flex: 0 0 auto; gap: 10px; align-items: center; color: var(--ink); text-decoration: none; font-size: 1.12rem; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; }
+    .site-brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; color: white; background: var(--brand); }
+    .site-nav { display: flex; min-width: 0; flex: 1 1 auto; align-items: center; justify-content: flex-end; gap: clamp(10px, 1.5vw, 20px); white-space: nowrap; }
+    .menu-toggle-check, .menu-toggle { display: none; }
+    .site-nav a, .tools-dropdown summary { color: #4d586b; text-decoration: none; font-size: .88rem; font-weight: 600; }
+    .site-nav a:hover, .tools-dropdown summary:hover, .footer a:hover { color: var(--brand); }
+    .tools-dropdown { position: relative; flex: 0 0 auto; }
+    .tools-dropdown summary { cursor: pointer; list-style: none; }
+    .tools-dropdown summary::-webkit-details-marker { display: none; }
+    .tools-dropdown summary::after { content: " ▾"; }
+    .tools-menu { position: absolute; z-index: 110; top: calc(100% + 10px); left: 0; display: grid; min-width: 190px; gap: 4px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: var(--shadow); }
+    .tools-dropdown:not([open]) > .tools-menu { display: none; }
+    .tools-menu a { padding: 8px 10px; border-radius: 7px; }
+    .tools-menu a:hover { background: #f4f5fa; }
+    #speed-editor { scroll-margin-top: 100px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr); align-items: center; gap: 42px; padding: 78px 0 54px; text-align: left; }
+    .hero-copy { min-width: 0; }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border: 1px solid #dfe0ff; border-radius: 999px; background: #f0f0ff; color: var(--brand-dark); font-size: .79rem; font-weight: 700; }
+    h1 { max-width: 680px; margin: 20px 0 16px; font-size: clamp(2.6rem, 5.6vw, 4.7rem); line-height: 1.02; letter-spacing: -.065em; }
+    .hero h1 span { color: var(--brand); }
+    .hero p { max-width: 570px; margin: 0; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; justify-content: flex-start; gap: 12px; margin-top: 27px; }
+    .hero-actions .button { border-radius: 999px; }
+    .hero-actions .button.app-cta { background: #111; color: white; }
+    .hero-actions .button.app-cta:hover { background: #303030; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 45px; padding: 10px 17px; border: 1px solid transparent; border-radius: 11px; background: var(--brand); color: white; text-decoration: none; font-weight: 700; cursor: pointer; transition: background .18s, transform .18s; }
+    .button:hover { background: var(--brand-dark); transform: translateY(-1px); }
+    .button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+    .button.secondary { border-color: var(--line); background: white; color: var(--ink); }
+    .button.secondary:hover { background: #f4f5fa; }
+    .privacy-note { margin-top: 16px !important; font-size: .88rem !important; }
+    .hero-visual { position: relative; min-width: 0; padding: 24px; border: 1px solid rgba(255,255,255,.5); border-radius: 26px; background: radial-gradient(circle at 15% 10%, #8585f1, transparent 38%), linear-gradient(140deg, #343681, #20233f 65%, #353050); box-shadow: 0 28px 70px rgba(48, 48, 120, .2); }
+    .hero-editor-card { padding: 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; background: rgba(255,255,255,.96); box-shadow: 0 16px 42px rgba(12, 14, 33, .24); }
+    .hero-editor-top, .hero-editor-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .hero-editor-top { margin-bottom: 12px; color: var(--ink); font-size: .72rem; font-weight: 800; letter-spacing: .08em; }
+    .hero-local-tag { padding: 5px 8px; border-radius: 999px; background: #e7f8f2; color: #26765c; font-size: .64rem; letter-spacing: .04em; }
+    .hero-preview-art { position: relative; display: grid; min-height: 220px; place-items: center; overflow: hidden; border-radius: 12px; background: linear-gradient(145deg, #575ce2 0%, #a478df 46%, #f5ad7f 100%); transition: filter .35s ease; }
+    .hero-preview-art::before, .hero-preview-art::after { position: absolute; content: ""; border-radius: 50%; }
+    .hero-preview-art::before { width: 190px; height: 190px; top: -60px; right: -25px; background: rgba(255,255,255,.22); }
+    .hero-preview-art::after { width: 250px; height: 110px; bottom: -50px; left: -40px; background: rgba(32,35,63,.22); transform: rotate(-18deg); }
+    .hero-preview-art.is-color { filter: contrast(1.2) saturate(1.55) hue-rotate(-8deg); }
+    .hero-preview-art.is-speed .hero-play { animation-duration: .45s; }
+    .hero-preview-art.is-speed .hero-preview-indicator { animation-duration: .45s; }
+    .hero-play { z-index: 1; display: grid; width: 54px; height: 54px; place-items: center; padding-left: 3px; border: 1px solid rgba(255,255,255,.65); border-radius: 50%; background: rgba(255,255,255,.22); color: white; font-size: 1.2rem; backdrop-filter: blur(8px); }
+    .hero-preview-indicator { position: absolute; z-index: 2; right: 12px; bottom: 12px; padding: 6px 9px; border: 1px solid rgba(255,255,255,.38); border-radius: 999px; background: rgba(17,24,39,.62); color: white; font-size: .68rem; font-weight: 750; backdrop-filter: blur(8px); animation: preview-pulse 1.6s ease-in-out infinite; }
+    .hero-trim-handle { position: absolute; z-index: 2; top: 0; bottom: 0; width: 10px; border: 2px solid white; background: rgba(37,99,235,.78); opacity: 0; transition: left .35s ease, opacity .2s ease; }
+    .hero-trim-handle::after { position: absolute; top: 50%; left: 2px; width: 2px; height: 22px; border-radius: 2px; background: white; content: ""; transform: translateY(-50%); }
+    .hero-trim-handle.start { left: 18%; border-radius: 7px 0 0 7px; }
+    .hero-trim-handle.end { left: 72%; border-radius: 0 7px 7px 0; }
+    .hero-preview-art.is-trim .hero-trim-handle { opacity: 1; animation: trim-handle-enter .45s ease both; }
+    .hero-preview-art.is-trim .hero-preview-indicator { right: 50%; transform: translateX(50%); }
+    .hero-equalizer { position: absolute; z-index: 2; left: 14px; bottom: 14px; display: flex; height: 28px; align-items: end; gap: 3px; }
+    .hero-equalizer i { width: 4px; height: 35%; border-radius: 3px; background: white; animation: equalize .7s ease-in-out infinite alternate; }
+    .hero-equalizer i:nth-child(2n) { height: 75%; animation-delay: -.35s; }
+    .hero-equalizer i:nth-child(3n) { height: 55%; animation-delay: -.5s; }
+    .hero-tool-chips button { padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: white; color: #4d586b; font-size: .68rem; font-weight: 700; cursor: pointer; transition: color .16s, background .16s, border-color .16s; }
+    .hero-tool-chips button:hover, .hero-tool-chips button[aria-pressed="true"] { border-color: #c7d2fe; background: #eef2ff; color: var(--brand-dark); }
+    @keyframes preview-pulse { 50% { box-shadow: 0 0 0 5px rgba(255,255,255,.12); } }
+    @keyframes trim-handle-enter { from { opacity: 0; transform: scaleY(.78); } to { opacity: 1; transform: scaleY(1); } }
+    @keyframes equalize { to { height: 95%; } }
+    .hero-editor-bottom { margin-top: 12px; color: var(--muted); font-size: .75rem; }
+    .hero-tool-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hero-tool-chips span { padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: white; color: #4d586b; font-size: .68rem; font-weight: 700; }
+    .value-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 4px 0 54px; }
+    .value-item { display: flex; align-items: flex-start; gap: 10px; padding: 15px 17px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.72); }
+    .value-item strong { display: block; font-size: .9rem; }
+    .value-item span { display: block; color: var(--muted); font-size: .78rem; }
+    .value-icon { color: var(--brand); font-size: 1.1rem; line-height: 1.4; }
+    .section { padding: 44px 0 64px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+    .section-heading h2, .tool-intro h2 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.45rem); letter-spacing: -.05em; }
+    .section-heading p { max-width: 500px; margin: 0; color: var(--muted); }
+    .ai-difference { padding-top: 20px; }
+    .comparison-demo { position: relative; width: 100%; aspect-ratio: 16 / 7; min-height: 230px; overflow: hidden; border: 1px solid #dfe3ec; border-radius: 20px; background: linear-gradient(160deg, #1d2341 0%, #595f88 48%, #f0ad84 100%); box-shadow: var(--shadow); --comparison-position: 50%; }
+    .comparison-scene, .comparison-after { position: absolute; inset: 0; overflow: hidden; }
+    .comparison-scene { background: linear-gradient(180deg, transparent 0 55%, rgba(18,30,51,.72) 56% 100%), radial-gradient(ellipse at 70% 37%, #ffd293 0 8%, transparent 8.5%), linear-gradient(155deg, transparent 0 42%, #303952 42.5% 61%, transparent 61.5%), linear-gradient(25deg, transparent 0 47%, #63758b 47.5% 68%, transparent 68.5%); }
+    .comparison-scene::before, .comparison-scene::after { position: absolute; content: ""; }
+    .comparison-scene::before { right: 14%; bottom: 16%; width: 22%; height: 34%; border-radius: 48% 48% 0 0; background: linear-gradient(90deg, #1d2941, #45526b); clip-path: polygon(0 100%, 12% 25%, 25% 35%, 38% 0, 52% 38%, 66% 20%, 100% 100%); }
+    .comparison-scene::after { left: 9%; right: 7%; bottom: 13%; height: 2px; background: rgba(255,255,255,.58); box-shadow: 0 9px 22px rgba(255,255,255,.38); }
+    .comparison-after { clip-path: inset(0 0 0 var(--comparison-position)); }
+    .comparison-after .comparison-scene { filter: contrast(1.25) saturate(1.45) brightness(1.08); }
+    .comparison-label { position: absolute; z-index: 2; top: 16px; max-width: calc(50% - 24px); padding: 7px 10px; border: 1px solid rgba(255,255,255,.3); border-radius: 8px; background: rgba(17,24,39,.65); color: white; font-size: .75rem; font-weight: 750; backdrop-filter: blur(8px); }
+    .comparison-label.before { left: 16px; }
+    .comparison-label.after { right: 16px; text-align: right; }
+    .comparison-divider { position: absolute; z-index: 3; top: 0; bottom: 0; left: var(--comparison-position); width: 2px; background: white; box-shadow: 0 0 12px rgba(15,23,42,.35); pointer-events: none; }
+    .comparison-divider::after { position: absolute; top: 50%; left: 50%; display: grid; width: 42px; height: 42px; place-items: center; border: 2px solid white; border-radius: 50%; background: rgba(37,99,235,.95); color: white; content: "↔"; font-size: 1.2rem; transform: translate(-50%,-50%); }
+    .comparison-demo input[type="range"] { position: absolute; z-index: 4; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+    .comparison-demo input[type="range"]:focus-visible { opacity: .01; outline: 3px solid #9899f5; outline-offset: -3px; }
+    .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .tool-card { position: relative; display: flex; min-height: 215px; flex-direction: column; align-items: flex-start; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 4px 16px rgba(30,42,75,.025); }
+    .tool-icon { display: grid; width: 45px; height: 45px; place-items: center; margin-bottom: 18px; border-radius: 13px; background: var(--mint); font-size: 1.25rem; }
+    .tool-card h3 { margin: 0 0 7px; font-size: 1.05rem; letter-spacing: -.02em; }
+    .tool-free-badge { position: absolute; top: 13px; right: 13px; display: inline-flex; align-items: center; padding: 3px 7px; border: 1px solid #bbf7d0; border-radius: 999px; background: #dcfce7; color: #15803d; font-size: .58rem; font-weight: 850; letter-spacing: .05em; line-height: 1.2; }
+    .tool-card p { margin: 0 0 19px; color: var(--muted); font-size: .91rem; }
+    .tool-card .button { min-height: 38px; margin-top: auto; padding: 7px 12px; font-size: .86rem; }
+    .tool-area { padding: 30px; border: 1px solid var(--line); border-radius: 20px; background: white; box-shadow: var(--shadow); }
+    .tool-intro { margin-bottom: 23px; }
+    .tool-intro p { margin: 8px 0 0; color: var(--muted); }
+    .workspace { display: grid; min-width: 0; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); gap: 24px; }
+    .workspace > *, .controls, .controls .control-card, .time-fields, .time-fields .field { min-width: 0; }
+    .field input, .field select { min-width: 0; }
+    .drop-zone { display: grid; min-height: 265px; place-items: center; padding: 24px; border: 2px dashed #cbd1e0; border-radius: 16px; background: #fafbfe; text-align: center; transition: border-color .2s, background .2s; }
+    .drop-zone.dragover { border-color: var(--brand); background: #f3f3ff; }
+    .drop-icon { font-size: 2rem; }
+    .drop-zone strong { display: block; margin-top: 7px; }
+    .drop-zone p { margin: 4px 0 14px; color: var(--muted); font-size: .9rem; }
+    .file-input { display: none; }
+    .file-name { max-width: 100%; margin-top: 10px; overflow-wrap: anywhere; color: var(--muted); font-size: .84rem; }
+    .video-preview { display: none; width: 100%; max-height: 340px; margin-top: 16px; border-radius: 12px; background: #111; }
+    .preview-stage { position: relative; }
+    .preview-placeholder { display: grid; width: 100%; min-height: 160px; aspect-ratio: 16 / 9; place-content: center; gap: 8px; border: 2px dashed #cbd1e0; border-radius: 12px; background: #fafbfe; color: var(--muted); text-align: center; }
+    .preview-placeholder[hidden] { display: none; }
+    .preview-placeholder-icon { font-size: 2rem; }
+    .tool-card:last-child { grid-column: 2; }
+    .comparison-layer { position: absolute; inset: 16px 0 0; overflow: hidden; border-radius: 12px; pointer-events: none; }
+    .comparison-layer[hidden] { display: none; }
+    .comparison-layer video { width: 100%; height: 100%; object-fit: contain; background: #111; }
+    .comparison-label { position: absolute; top: 10px; padding: 3px 8px; border-radius: 6px; background: rgba(15,20,30,.7); color: white; font-size: .72rem; font-weight: 700; }
+    .comparison-label.before { left: 10px; }
+    .comparison-label.after { right: 10px; }
+    #comparisonLayer[hidden] + .comparison-label.after { display: none; }
+    .waveform { display: block; width: 100%; height: 74px; margin-top: 10px; border: 1px solid var(--line); border-radius: 9px; background: #f7f8ff; }
+    .waveform[hidden] { display: none; }
+    .canvas-frame { display: grid; place-items: center; padding: 14px; border-radius: 14px; background: #11131a; }
+    .canvas-frame { position: relative; }
+    .canvas-preview { display: block; width: 100%; max-height: 520px; object-fit: contain; border-radius: 10px; background: #000; }
+    .canvas-safe-overlay { position: absolute; inset: 14px; pointer-events: none; overflow: hidden; border: 1px dashed rgba(255,255,255,.55); border-radius: 10px; }
+    .canvas-safe-overlay[hidden] { display: none; }
+    .safe-zone-top, .safe-zone-bottom, .safe-zone-actions { position: absolute; display: grid; place-items: center; padding: 4px; background: rgba(238,91,72,.38); color: white; font-size: clamp(.55rem,1.3vw,.78rem); font-weight: 750; text-align: center; text-shadow: 0 1px 3px #111; }
+    .safe-zone-top { inset: 0 0 auto; height: 12%; }
+    .safe-zone-bottom { inset: auto 0 0; height: 18%; }
+    .safe-zone-actions { inset: 28% 0 auto auto; width: 16%; height: 42%; writing-mode: vertical-rl; }
+    .canvas-timeline { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; margin: 14px 0 20px; }
+    .canvas-timeline input { width: 100%; }
+    .controls { display: flex; flex-direction: column; gap: 14px; }
+    .control-card { padding: 17px; border: 1px solid var(--line); border-radius: 14px; background: #fcfcfe; }
+    .control-card h3 { margin: 0 0 12px; font-size: .96rem; }
+    .time-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field label { display: block; margin-bottom: 5px; color: var(--muted); font-size: .78rem; font-weight: 650; }
+    .field input { width: 100%; min-height: 40px; padding: 7px 9px; border: 1px solid #d9deea; border-radius: 8px; background: white; }
+    .action-buttons { display: grid; gap: 9px; }
+    .action-buttons .button { width: 100%; min-height: 42px; }
+    .progress-wrap { display: none; }
+    .progress-meta { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; color: var(--muted); font-size: .8rem; }
+    .processing-copy { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-size: .9rem; font-weight: 700; }
+    .processing-spinner { width: 18px; height: 18px; border: 2px solid #dfe0ff; border-top-color: var(--brand); border-radius: 50%; animation: processing-spin .8s linear infinite; }
+    @keyframes processing-spin { to { transform: rotate(360deg); } }
+    .canvas-export-progress { margin-bottom: 18px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fcfcfe; }
+    .canvas-export-progress[hidden] { display: none; }
+    .guide-faq { max-width: 900px; margin-inline: auto; }
+    .guide-faq h2 { margin: 0 0 12px; font-size: clamp(1.6rem, 3.5vw, 2.2rem); letter-spacing: -.04em; }
+    .guide-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 20px 0 44px; }
+    .guide-step { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+    .guide-step h3 { margin: 0 0 7px; font-size: 1rem; }
+    .guide-step p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .faq-list { display: grid; gap: 10px; margin-top: 18px; }
+    .faq-list details { padding: 15px 18px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+    .faq-list summary { color: var(--ink); font-weight: 700; cursor: pointer; }
+    .faq-list p { margin: 10px 0 0; color: #596579; }
+    progress { width: 100%; height: 9px; accent-color: var(--brand); }
+    .status { min-height: 22px; margin: 0; color: var(--muted); font-size: .84rem; }
+    .download-link { display: none; }
+    .content-section { max-width: 820px; margin-inline: auto; }
+    .content-section h2 { margin: 0 0 12px; font-size: 1.65rem; letter-spacing: -.04em; }
+    .content-section h3 { margin: 24px 0 6px; font-size: 1.05rem; }
+    .content-section p, .content-section li { color: #596579; }
+    .content-section ul { padding-left: 22px; }
+    .footer { margin-top: 25px; padding: 32px 0; border-top: 1px solid var(--line); background: white; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 24px; align-items: center; }
+    .footer p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 17px; }
+    .footer a { color: #596579; text-decoration: none; font-size: .86rem; }
+    .recent-projects { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-block: 0 24px; }
+    .recent-projects h2 { margin: 0; font-size: 1.05rem; }
+    .recent-projects-status { margin: 3px 0 0; color: var(--muted); font-size: .82rem; }
+    .recent-project-list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+    .recent-project-card { display: grid; min-width: 210px; gap: 5px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--ink); text-decoration: none; }
+    .recent-project-card:hover { border-color: var(--brand); }
+    .recent-project-card span { color: var(--muted); font-size: .78rem; }
+    .recent-project-thumbnail { display: block; width: 100%; aspect-ratio: 16 / 9; margin-bottom: 4px; border-radius: 7px; background: #11131a; object-fit: contain; }
+    .recent-project-thumbnail[role="img"] { display: grid; place-items: center; background: radial-gradient(ellipse at 70% 30%, #54416f, transparent 42%), linear-gradient(135deg, #24263c, #161920 68%); color: #b7a4e8; font-size: 1.8rem; }
+    .recent-project-empty { display: grid; grid-column: 1 / -1; min-height: 150px; place-content: center; justify-items: center; gap: 5px; padding: 22px; border: 1px dashed var(--line); border-radius: 13px; background: linear-gradient(135deg, rgba(91,92,226,.07), transparent 70%); color: var(--muted); text-align: center; }
+    .recent-project-empty-icon { display: grid; width: 48px; height: 48px; place-items: center; margin-bottom: 4px; border-radius: 15px; background: linear-gradient(145deg, #eee9ff, #dcd4ff); color: #5138a2; font-size: 1.4rem; }
+    .recent-project-empty strong { color: var(--ink); font-size: .92rem; }
+    .recent-project-empty p { max-width: 340px; margin: 0; font-size: .8rem; }
+    .studio-button { background: linear-gradient(110deg, #6d4ad8, #8b5cf6); }
+    .quick-preview-actions { margin-top: 9px; }
+    .home-ai-tools { --ai-line: #2b2e38; --ai-ink: #f1f0f7; --ai-muted: #9c9eac; margin-top: 8px; padding: 26px; border: 1px solid #34313e; border-radius: 20px; background: linear-gradient(115deg, #1d1b25, #211d2e); color: #f1f0f7; }
+    .home-ai-tools .ai-section-heading { align-items: center; }
+    .home-ai-tools .ai-section-heading h2 { color: #f1f0f7; }
+    .home-ai-tools .ai-section-heading p { color: #b7b3c2; }
+    .home-ai-tools .ai-tool-card { min-height: 165px; }
+    .home-ai-tools .ai-tool-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .home-ai-tools .ai-tool-badge { align-self: flex-start; padding: 4px 8px; border: 1px solid #6f5a8b; border-radius: 999px; background: linear-gradient(110deg, #423241, #352c4e); color: #f1d996; }
+    .home-ai-tools-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 19px; padding: 8px 13px; border: 1px solid #574c6b; border-radius: 9px; color: #e2d4ff; font-size: .85rem; font-weight: 750; text-decoration: none; }
+    .home-ai-tools-cta:hover { background: #30283c; }
+    :focus-visible { outline: 3px solid #9899f5; outline-offset: 3px; }
+    @media (max-width: 800px) {
+      .tool-grid { grid-template-columns: repeat(2, 1fr); }
+      .home-ai-tools .ai-tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tool-card:last-child { grid-column: auto; }
+      .workspace { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: 1fr; gap: 28px; padding: 58px 0 42px; }
+      .hero-visual { width: 100%; max-width: 620px; margin-inline: auto; }
+    }
+    @media (max-width: 800px) {
+      .site-header-inner { position: relative; min-height: 62px; gap: 12px; padding-block: 8px; }
+      .menu-toggle-check { display: block; position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+      .menu-toggle { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 7px; min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--ink); font: inherit; font-weight: 650; cursor: pointer; }
+      .menu-toggle-check:focus-visible + .menu-toggle { outline: 3px solid #9899f5; outline-offset: 3px; }
+      .menu-toggle-check:checked + .menu-toggle { background: #f0f0ff; }
+      .site-nav { position: absolute; z-index: 120; top: calc(100% + 8px); right: 0; display: none; width: min(280px, calc(100vw - 36px)); padding: 10px; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 2px; overflow: visible; white-space: normal; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 16px 42px rgba(30, 42, 75, .12); }
+      .menu-toggle-check:checked ~ .site-nav { display: flex; }
+      .site-nav > a, .tools-dropdown summary { padding: 9px 10px; border-radius: 7px; }
+      .site-nav > .tools-dropdown { width: 100%; }
+      .tools-menu { position: static; min-width: 0; padding: 0 0 0 10px; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+      .guide-steps { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .processing-spinner, .hero-preview-indicator, .hero-equalizer i, .hero-trim-handle { animation: none; }
+      .hero-trim-handle { transition: none; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .hero { padding: 58px 0 38px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-visual { padding: 14px; }
+      .hero-preview-art { min-height: 180px; }
+      .hero-editor-bottom { align-items: flex-start; flex-direction: column; }
+      .comparison-demo { aspect-ratio: 4 / 3; min-height: 220px; }
+      .comparison-label { top: 10px; padding: 6px 7px; font-size: .65rem; }
+      .comparison-label.before { left: 9px; }
+      .comparison-label.after { right: 9px; }
+      .value-strip { grid-template-columns: 1fr; gap: 8px; padding-bottom: 34px; }
+      .section { padding: 32px 0 45px; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .tool-grid { grid-template-columns: 1fr; }
+      .home-ai-tools { padding: 18px; }
+      .home-ai-tools .ai-tool-grid { grid-template-columns: 1fr; }
+      .tool-card { min-height: 190px; }
+      .tool-area { padding: 19px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .recent-projects { align-items: flex-start; flex-direction: column; }
+      .recent-project-list { width: 100%; justify-content: flex-start; }
+      .recent-project-card { width: 100%; }
+    }
+    .creator-dashboard { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; padding-block: 22px 44px; }
+    .dashboard-sidebar { display: grid; align-content: start; gap: 7px; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .dashboard-sidebar a { padding: 9px 11px; border-radius: 8px; color: var(--muted); font-size: .86rem; font-weight: 650; text-decoration: none; }
+    .dashboard-sidebar a:first-child, .dashboard-sidebar a:hover { background: #f0edff; color: #5b35bd; }
+    .dashboard-content { min-width: 0; }
+    .dashboard-heading, .recent-project-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    .dashboard-heading h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.04em; }
+    .dashboard-heading p { margin: 4px 0 0; color: var(--muted); }
+    .dashboard-action-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+    .dashboard-action { display: grid; min-height: 105px; align-content: space-between; gap: 12px; padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; transition: transform .18s, border-color .18s; }
+    .dashboard-action:hover { transform: translateY(-2px); border-color: #9c7bea; }
+    .dashboard-action span { color: #744bd1; font-size: 1.25rem; }
+    .dashboard-action strong { display: block; font-size: .88rem; line-height: 1.35; }
+    .dashboard-action small { display: block; margin-top: 5px; font-size: .78rem; line-height: 1.45; }
+    .dashboard-template-row { display: flex; gap: 10px; overflow-x: auto; padding: 5px 0 8px; }
+    .dashboard-template { min-width: 150px; flex: 0 0 150px; padding: 8px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--ink); text-decoration: none; }
+    .dashboard-template-art { display: grid; min-height: 82px; place-items: center; margin-bottom: 7px; border-radius: 7px; background: linear-gradient(135deg,#24273a,#6f50b5 58%,#ed9a62); color: white; font-size: 1.2rem; }
+    .dashboard-template:nth-child(2) .dashboard-template-art { background: linear-gradient(135deg,#1d3b53,#62b3a7,#e9b872); }
+    .dashboard-template:nth-child(3) .dashboard-template-art { background: linear-gradient(135deg,#252938,#8d6fbb,#5e96b7); }
+    .dashboard-template:nth-child(4) .dashboard-template-art { background: linear-gradient(135deg,#183046,#2866a0,#7a4eb0); }
+    .dashboard-template:nth-child(5) .dashboard-template-art { background: linear-gradient(135deg,#4b243a,#c04478,#f1a44d); }
+    .dashboard-template strong, .dashboard-template small { display: block; }
+    .dashboard-template strong { font-size: .8rem; }
+    .dashboard-template small { color: #475569; font-size: .68rem; line-height: 1.4; overflow-wrap: anywhere; }
+    .dashboard-template strong { line-height: 1.35; overflow-wrap: anywhere; }
+    .recent-projects { display: block; padding-block: 8px 26px; }
+    .recent-project-heading { align-items: center; margin-bottom: 12px; }
+    .recent-project-controls { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .recent-project-controls input, .recent-project-controls select, .recent-project-controls button { min-height: 36px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: .8rem; }
+    .recent-project-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: stretch; }
+    .recent-project-card { min-width: 0; }
+    .recent-project-card[hidden] { display: none; }
+    #recentProjectImport { display: none; }
+    @media (max-width: 800px) {
+      .creator-dashboard { grid-template-columns: 1fr; gap: 12px; }
+      .dashboard-sidebar { grid-template-columns: repeat(3, 1fr); }
+      .dashboard-sidebar a { text-align: center; }
+      .dashboard-action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .recent-project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .recent-project-list { grid-template-columns: 1fr; }
+      .dashboard-heading, .recent-project-heading { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+    .hero { display: none; }
+    .creator-dashboard { grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: 24px; padding-block: 22px 18px; }
+    .dashboard-sidebar { position: sticky; top: 82px; min-height: min(660px, calc(100vh - 104px)); grid-template-rows: auto auto 1fr auto; border-radius: 14px; }
+    .dashboard-sidebar-top { display: flex; align-items: center; justify-content: space-between; padding: 3px 4px 12px; }
+    .dashboard-brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 800; text-decoration: none; }
+    .dashboard-brand-mark { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 9px; background: #713bea; color: white; }
+    .dashboard-sidebar-top button { width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 1.15rem; cursor: pointer; }
+    .dashboard-sidebar-top button:hover { background: #f0edff; color: #5b35bd; }
+    .dashboard-nav-links { display: grid; align-content: start; gap: 5px; }
+    .dashboard-nav-links a { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+    .dashboard-storage { align-self: end; padding: 12px 10px 7px; border-top: 1px solid var(--line); }
+    .dashboard-storage-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .dashboard-storage-heading strong { font-size: .79rem; }
+    .dashboard-storage small { display: block; margin-top: 4px; color: var(--muted); font-size: .72rem; }
+    .dashboard-storage #dashboardCacheStatus { color: #6337cc; }
+    .dashboard-storage progress { height: 6px; margin-top: 10px; }
+    .dashboard-storage button { margin-top: 9px; padding: 0; border: 0; background: transparent; color: #6337cc; font: inherit; font-size: .75rem; font-weight: 700; cursor: pointer; }
+    .dashboard-collapsed { grid-template-columns: 66px minmax(0, 1fr); }
+    .dashboard-collapsed .dashboard-sidebar { padding-inline: 7px; }
+    .dashboard-collapsed .dashboard-brand-name, .dashboard-collapsed .dashboard-nav-label, .dashboard-collapsed .dashboard-storage { display: none; }
+    .dashboard-collapsed .dashboard-sidebar-top { justify-content: center; padding-inline: 0; }
+    .dashboard-collapsed .dashboard-sidebar-top button { position: absolute; top: 56px; left: 16px; }
+    .dashboard-collapsed .dashboard-nav-links a { justify-content: center; padding-inline: 0; font-size: 1.1rem; }
+    .dashboard-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .dashboard-search-actions { display: flex; align-items: center; gap: 9px; }
+    .dashboard-search-actions input { width: min(310px, 30vw); min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
+    .dashboard-utility-link, .dashboard-account { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; min-height: 38px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font-weight: 750; text-decoration: none; }
+    .dashboard-account { width: 38px; height: 38px; border-radius: 50%; background: #eee8ff; color: #623cea; }
+    .dashboard-account svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
+    .dashboard-action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .dashboard-action { min-height: 148px; padding: 20px; border: 0; border-radius: 16px; box-shadow: 0 8px 24px rgba(37, 27, 73, .1); }
+    .dashboard-action span { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: rgba(255,255,255,.18); color: white; font-size: 1.45rem; }
+    .dashboard-action strong { font-size: 1.05rem; }
+    .dashboard-action small { margin-top: 6px; color: inherit; opacity: .88; font-size: .82rem; }
+    .dashboard-action-primary { background: linear-gradient(120deg, #623cea, #8555f6); color: white; }
+    .dashboard-action-ai { background: linear-gradient(120deg, #332083, #5641b8); color: white; }
+    .dashboard-quick-edits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+    .dashboard-quick-edit { display: flex; align-items: center; gap: 13px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; }
+    .dashboard-quick-edit:hover { border-color: #9c7bea; }
+    .dashboard-quick-edit-icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: 11px; background: #f0edff; color: #623cea; font-size: 1.15rem; }
+    .dashboard-quick-edit strong, .dashboard-quick-edit small { display: block; }
+    .dashboard-quick-edit strong { font-size: .86rem; }
+    .dashboard-quick-edit small { margin-top: 3px; color: var(--muted); font-size: .74rem; }
+    .dashboard-template-row { gap: 12px; }
+    .dashboard-template { min-width: 158px; flex-basis: 158px; padding: 9px; }
+    .dashboard-template-art { min-height: 98px; }
+    .dashboard-template:last-child { display: grid; align-content: center; text-align: center; }
+    .recent-projects { margin-top: 12px; padding-block: 16px 25px; }
+    .recent-project-heading { align-items: flex-end; }
+    .recent-project-card { position: relative; display: grid; align-content: start; gap: 7px; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+    .recent-project-card:hover { border-color: #9c7bea; box-shadow: 0 7px 20px rgba(37,27,73,.08); }
+    .recent-project-open { display: grid; gap: 6px; color: var(--ink); text-decoration: none; }
+    .recent-project-open strong { padding-right: 32px; font-size: .9rem; }
+    .recent-project-open span { color: var(--muted); font-size: .76rem; }
+    .recent-project-thumbnail { margin: 0 0 3px; }
+    .recent-project-menu { position: absolute; top: 16px; right: 16px; z-index: 3; }
+    .recent-project-menu summary { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 8px; background: rgba(255,255,255,.94); color: #353445; font-size: 1.2rem; cursor: pointer; list-style: none; }
+    .recent-project-menu summary::-webkit-details-marker { display: none; }
+    .recent-project-menu[open] summary, .recent-project-menu summary:hover { background: #eee8ff; color: #623cea; }
+    .recent-project-menu-actions { position: absolute; top: 34px; right: 0; display: grid; min-width: 150px; padding: 5px; border: 1px solid var(--line); border-radius: 10px; background: white; box-shadow: 0 12px 30px rgba(27,25,40,.16); }
+    .recent-project-menu-actions button { padding: 8px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; font-size: .8rem; text-align: left; cursor: pointer; }
+    .recent-project-menu-actions button:hover { background: #f1edff; }
+    @media (max-width: 800px) {
+      .creator-dashboard, .dashboard-collapsed { grid-template-columns: 1fr; }
+      .dashboard-sidebar { position: static; min-height: auto; grid-template-columns: 1fr; }
+      .dashboard-nav-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .dashboard-sidebar .dashboard-nav-links a { justify-content: center; text-align: center; }
+      .dashboard-storage { display: none; }
+      .dashboard-sidebar-top { padding-bottom: 5px; }
+      .dashboard-collapsed .dashboard-brand-name, .dashboard-collapsed .dashboard-nav-label { display: inline; }
+      .dashboard-collapsed .dashboard-sidebar-top button { position: static; }
+    }
+    @media (max-width: 620px) {
+      .dashboard-topbar, .recent-project-heading { align-items: stretch; flex-direction: column; }
+      .dashboard-search-actions input { width: 100%; flex: 1 1 auto; }
+      .dashboard-action-grid, .dashboard-quick-edits { grid-template-columns: 1fr; }
+      .dashboard-action { min-height: 128px; }
+      .recent-project-list { grid-template-columns: 1fr; }
+    }
+    .dashboard-sidebar .dashboard-brand { padding: 0; color: var(--ink); }
+    .dashboard-sidebar .dashboard-brand:hover { background: transparent; color: var(--ink); }
+    .dashboard-sidebar .dashboard-nav-links a { gap: 10px; }
+    .dashboard-sidebar .dashboard-nav-links a[aria-current="page"] { background: #f0edff; color: #5b35bd; }
+    .dashboard-quick-edit b { margin-left: auto; color: #623cea; font-size: .76rem; white-space: nowrap; }
+    .dashboard-account { padding: 0; font: inherit; cursor: pointer; }
+    .dashboard-modal { width: min(460px, calc(100% - 32px)); max-width: 100%; padding: 0; border: 1px solid #e4e7ef; border-radius: 20px; color: #172033; box-shadow: 0 24px 80px rgba(20,30,55,.24); }
+    .dashboard-modal [hidden] { display: none !important; }
+    .dashboard-modal::backdrop { background: rgba(15,23,42,.58); backdrop-filter: blur(4px); }
+    .dashboard-modal-card { position: relative; padding: 30px; }
+    .dashboard-modal-close { position: absolute; top: 14px; right: 14px; display: grid; width: 34px; height: 34px; place-items: center; border: 0; border-radius: 9px; background: #f2f4f8; color: #596579; font-size: 1.35rem; cursor: pointer; }
+    .dashboard-modal-icon { display: grid; width: 46px; height: 46px; place-items: center; margin-bottom: 18px; border-radius: 14px; background: #eee8ff; color: #6337cc; font-size: 1.3rem; }
+    .dashboard-modal-card h2 { margin: 10px 0 8px; font-size: 1.5rem; letter-spacing: -.04em; line-height: 1.2; }
+    .dashboard-modal-card > p:not(.dashboard-auth-status) { margin: 0; color: #647086; font-size: .9rem; line-height: 1.6; }
+    .dashboard-modal-primary { width: 100%; margin-top: 20px; border: 0; background: linear-gradient(120deg,#623cea,#8555f6); color: #fff; }
+    .dashboard-login-card form { display: grid; gap: 7px; margin-top: 18px; }
+    .dashboard-login-card form label { margin-top: 5px; color: #465166; font-size: .8rem; font-weight: 700; }
+    .dashboard-login-card form input { width: 100%; min-height: 43px; padding: 9px 11px; border: 1px solid #dce1ea; border-radius: 9px; background: #fff; color: #172033; font: inherit; }
+    .dashboard-login-card form .dashboard-modal-primary { margin-top: 8px; }
+    .dashboard-auth-status { min-height: 1.25em; margin: 10px 0 0; color: #667085; font-size: .78rem; }
+    .dashboard-auth-status[data-error="true"] { color: #b42318; }
+    .dashboard-auth-divider { display: flex; align-items: center; gap: 10px; margin: 16px 0; color: #8490a2; font-size: .75rem; }
+    .dashboard-auth-divider::before, .dashboard-auth-divider::after { height: 1px; flex: 1; background: #e6e9ef; content: ""; }
+    .dashboard-google-button { width: 100%; border-color: #dce1ea; background: #fff; color: #243047; }
+    .dashboard-auth-switch { margin: 16px 0 0; color: #667085; font-size: .82rem; text-align: center; }
+    .dashboard-auth-switch button { padding: 0; border: 0; background: none; color: #5b35bd; font: inherit; font-weight: 750; cursor: pointer; }
+    .dashboard-account-link { display: block; padding: 10px 14px; text-align: center; text-decoration: none; }
+    .app-coming-soon-art { width: min(230px, 100%); min-height: 150px; align-content: center; justify-self: center; padding: 20px; border: 1px solid rgba(126,91,209,.2); border-radius: 18px; background: radial-gradient(circle at 75% 20%,#c9b8ff 0 8%,transparent 9%),linear-gradient(140deg,#eee9ff,#faf8ff 55%,#e6ddff); color: #5633a7; text-align: center; }
+    .app-coming-soon-art span { font-size: 1.5rem; }
+    .app-coming-soon-art strong { font-size: 1.05rem; }
+    .app-coming-soon-art small { color: #475569; font-size: .62rem; font-weight: 750; letter-spacing: .13em; }
+    .app-download-actions #bannerJoinWaitlistButton { border: 1px solid #4338ca; background: #4338ca; color: #fff; font-weight: 750; box-shadow: 0 7px 18px rgba(67,56,202,.22); }
+    .app-download-actions #bannerJoinWaitlistButton:hover { border-color: #312e81; background: #312e81; color: #fff; }
+    :root[data-theme="dark"] .dashboard-modal { border-color: #343845; background: #191b22; color: #eef0f6; }
+    :root[data-theme="dark"] .dashboard-modal-card > p:not(.dashboard-auth-status), :root[data-theme="dark"] .dashboard-auth-status { color: #abb2c0; }
+    :root[data-theme="dark"] .dashboard-modal-close, :root[data-theme="dark"] .dashboard-google-button { border-color: #3a3e48; background: #252831; color: #e7eaf2; }
+    :root[data-theme="dark"] .dashboard-login-card form label { color: #c4cad5; }
+    :root[data-theme="dark"] .dashboard-login-card form input { border-color: #3a3e48; background: #22252d; color: #eef0f6; }
+    :root[data-theme="dark"] .dashboard-auth-divider::before, :root[data-theme="dark"] .dashboard-auth-divider::after { background: #3a3e48; }
+    :root[data-theme="dark"] .app-coming-soon-art { border-color: #46396a; background: radial-gradient(circle at 75% 20%,#8069b5 0 8%,transparent 9%),linear-gradient(140deg,#30273f,#211d2b 55%,#37294f); color: #ded1ff; }
+    :root[data-theme="dark"] .app-coming-soon-art small { color: #c4cad5; }
+    @media (max-width: 560px) { .dashboard-modal-card { padding: 26px 21px; } }
+    /* Saffron unified SaaS dark workspace */
+    :root {
+      color-scheme: dark;
+      --ink: #eef0f6;
+      --muted: #9aa3b2;
+      --line: #242936;
+      --surface: #151823;
+      --canvas: #0b0d14;
+      --brand: #6366f1;
+      --brand-dark: #4f46e5;
+      --mint: #182a27;
+      --shadow: 0 18px 48px rgba(0,0,0,.28);
+    }
+    body { background: #0b0d14; color: #eef0f6; }
+    .site-header { border-bottom-color: #242936; background: rgba(11,13,20,.96); }
+    .site-nav a, .tools-dropdown summary { color: #b6bdc9; }
+    .tools-menu { border-color: #242936; background: #151823; }
+    .tools-menu a:hover { background: #20242f; }
+    .hero { display: none; }
+    .creator-dashboard { grid-template-columns: 190px minmax(0,1fr); max-width: 1120px; margin-inline: auto; }
+    .dashboard-sidebar, .dashboard-action, .dashboard-quick-edit, .dashboard-template,
+    .recent-project-card, .value-item, .tool-card, .control-card, .faq-list details,
+    .guide-step, .footer { border-color: #242936; background: #151823; color: #eef0f6; }
+    .dashboard-sidebar a, .dashboard-sidebar .dashboard-nav-links a { color: #9aa3b2; }
+    .dashboard-sidebar .dashboard-nav-links a[aria-current="page"],
+    .dashboard-sidebar a:first-child, .dashboard-sidebar a:hover {
+      background: #23243f; color: #c9c8ff;
+    }
+    .dashboard-brand, .dashboard-brand:hover { color: #eef0f6 !important; }
+    .dashboard-brand-mark { background: #6366f1; }
+    .dashboard-topbar h2 { color: #f4f5f9; }
+    .dashboard-search-actions input,
+    .recent-project-controls input, .recent-project-controls select, .recent-project-controls button,
+    .dashboard-utility-link { border-color: #303544; background: #1b1f2b; color: #eef0f6; }
+    .dashboard-account { border-color: #424669; background: #272941; color: #bfc1ff; }
+    .dashboard-action-primary { background: linear-gradient(120deg,#6366f1,#7c62dd); }
+    .dashboard-action-ai { background: linear-gradient(120deg,#28247a,#5546a3); }
+    .dashboard-quick-edits { display:none !important; }
+    .dashboard-template-art {
+      position: relative;
+      overflow: hidden;
+      min-height: 105px;
+      background:
+        linear-gradient(180deg,transparent 58%,rgba(8,10,18,.78)),
+        radial-gradient(circle at 68% 34%,#f3a879 0 8%,transparent 9%),
+        linear-gradient(135deg,#252940,#4f4e80 55%,#b36d63);
+      background-size: 140% 140%;
+      transition: transform .25s ease;
+    }
+    .dashboard-template-art > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .dashboard-template:nth-child(2) .dashboard-template-art {
+      background: linear-gradient(180deg,transparent 55%,rgba(8,10,18,.8)),linear-gradient(135deg,#2f5d74,#78a6a1 55%,#d2a45d);
+    }
+    .dashboard-template:nth-child(3) .dashboard-template-art,
+    .dashboard-template:nth-child(4) .dashboard-template-art,
+    .dashboard-template:nth-child(5) .dashboard-template-art {
+      background: linear-gradient(180deg,transparent 55%,rgba(8,10,18,.82)),linear-gradient(135deg,#1f2742,#5f638f 55%,#9d6c92);
+    }
+    @keyframes template-preview-motion {
+      from { background-position: 0% 40%; transform: scale(1); }
+      to { background-position: 100% 60%; transform: scale(1.05); }
+    }
+    .dashboard-template-art::after { content:"▶"; display:grid; place-items:center; width:34px;height:34px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(0,0,0,.28);opacity:0;transition:.2s; }
+    .dashboard-template:hover .dashboard-template-art::after { opacity:1; }
+    .dashboard-template:hover .dashboard-template-art { animation: template-preview-motion 2s ease-in-out infinite alternate; }
+    @media (prefers-reduced-motion: reduce) { .dashboard-template:hover .dashboard-template-art { animation: none; } }
+    .dashboard-template small, .recent-project-open span, .recent-projects-status { color: #9aa3b2; }
+    .recent-project-menu summary { background: rgba(21,24,35,.92); color: #eef0f6; }
+    .recent-project-menu-actions { border-color: #303544; background: #151823; box-shadow: 0 12px 30px rgba(0,0,0,.38); }
+    .recent-project-menu-actions button { color: #eef0f6; }
+    .recent-project-menu-actions button:hover { background: #272942; }
+    .comparison-demo {
+      background:
+        linear-gradient(180deg,transparent 58%,rgba(7,9,17,.78)),
+        linear-gradient(145deg,#20283e 0 35%,#6d718a 36% 62%,#d69b72 63%);
+    }
+    .comparison-scene { background: linear-gradient(180deg,transparent 52%,rgba(12,18,32,.72)),linear-gradient(135deg,#252e48,#777d99 58%,#bd805f); filter:saturate(.72) contrast(.88); }
+    .comparison-after .comparison-scene { filter:contrast(1.18) saturate(1.3) brightness(1.06); }
+    .tool-area, .drop-zone, .control-card, .preview-placeholder, .field input,
+    .field select, .canvas-export-progress, .faq-list details, .guide-step { border-color:#242936; background:#151823; color:#eef0f6; }
+    .field input, .field select { border-color:#303544; background:#1b1f2b; color:#eef0f6; }
+    .footer { border-top:1px solid #242936; margin-top:0; background:#0b0d14; }
+    .footer p, .footer a, .content-section p, .content-section li, .faq-list p { color:#9aa3b2; }
+    .footer-links a { color:#adb4c1; }
+    .app-download-banner { border:1px solid #242936; background:#151823; }
+    #video-tool, #tools, #faq, #canvas-tool, #how-to, #how-to-edit, .guide-faq,
+    .home-ai-tools, .ai-difference, .value-strip { display:none !important; }
+    #download-app { order:3; }
+    #recentProjects { order:1; }
+    #inspiration { order:2; }
+    .creator-dashboard { order:0; }
+    #main-content { display:flex; flex-direction:column; }
+    .dashboard-sidebar { background:#151823; }
+    .dashboard-storage { border-top-color:#242936; }
+    .dashboard-modal, .dashboard-modal-card { background:#151823; color:#eef0f6; }
+    .dashboard-modal { border-color:#303544; }
+    .dashboard-modal-card > p:not(.dashboard-auth-status), .dashboard-login-card form label { color:#aab2c0; }
+    .dashboard-modal-close, .dashboard-login-card form input, .dashboard-google-button { border-color:#303544;background:#1b1f2b;color:#eef0f6; }
+    .dashboard-modal-primary { background:linear-gradient(120deg,#6366f1,#7c62dd); }
+    #recentProjectSearch { display:none; }
+    @media (max-width:800px) {
+      .creator-dashboard { grid-template-columns:1fr; }
+      .dashboard-sidebar { border-color:#242936;background:#151823; }
+      .dashboard-topbar { flex-wrap:wrap; }
+      .dashboard-search-actions { width:100%; }
+      .dashboard-search-actions input { width:100%; }
+    }
+  </style>
+  <link rel="stylesheet" href="clipcraft-theme.css">
+  <link rel="stylesheet" href="ai-tools.css">
+  <script src="clipcraft-shared.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="#home" aria-label="Saffron home"><span class="site-brand-mark" aria-hidden="true">▶</span>Saffron</a>
+      <input class="menu-toggle-check" type="checkbox" id="mobileNavToggle" aria-label="Toggle navigation">
+      <label class="menu-toggle" for="mobileNavToggle" aria-controls="siteNavigation"><span aria-hidden="true">☰</span> Menu</label>
+      <nav class="site-nav" id="siteNavigation" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <details class="tools-dropdown">
+          <summary>Tools</summary>
+          <div class="tools-menu">
+            <a href="#video-tool">Video Editor</a>
+            <a href="pro-editor.html">Pro Editor</a>
+            <a href="#speed-editor">Speed Editor</a>
+            <a href="pro-tools.html">Pro Tools</a>
+            <a href="script-studio.html">Script &amp; Voice</a>
+          </div>
+        </details>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <span class="eyebrow"><span aria-hidden="true">✦</span> A simpler way to edit video</span>
+        <h1>Make more of every <span>video.</span></h1>
+        <p>Trim, style, reframe, and soundtrack your clips with practical browser-based tools. No account needed, and your video stays on your device while you edit.</p>
+        <div class="hero-actions">
+          <a class="button app-cta" href="#download-app"><span aria-hidden="true">↓</span> Download Saffron App</a>
+          <a class="button secondary" href="pro-editor.html">Try Pro Editor <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="privacy-note">🔒 Your selected media is processed locally in your browser.</p>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-editor-card">
+          <div class="hero-editor-top"><span>SAFFRON / PRO EDITOR</span><span class="hero-local-tag">LOCAL PREVIEW</span></div>
+          <div class="hero-preview-art is-trim" id="heroPreviewArt">
+            <span class="hero-play" aria-hidden="true">▶</span>
+            <span class="hero-trim-handle start" aria-hidden="true"></span><span class="hero-trim-handle end" aria-hidden="true"></span>
+            <span class="hero-preview-indicator" id="heroPreviewIndicator" aria-live="polite">00:05 - 00:15</span>
+            <span class="hero-equalizer" id="heroEqualizer" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="hero-editor-bottom"><span>Quick controls</span><div class="hero-tool-chips" role="group" aria-label="Local preview effects">
+            <button type="button" data-preview-mode="trim" aria-pressed="true">Trim</button>
+            <button type="button" data-preview-mode="color" aria-pressed="false">Color</button>
+            <button type="button" data-preview-mode="speed" aria-pressed="false">Speed</button>
+            <button type="button" data-preview-mode="music" aria-pressed="false">Music</button>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="creator-dashboard wrap" id="home" aria-labelledby="dashboardHeading">
+      <nav class="dashboard-sidebar" aria-label="Workspace navigation">
+        <div class="dashboard-sidebar-top">
+          <a class="dashboard-brand" href="#home"><span class="dashboard-brand-mark" aria-hidden="true">▶</span><span class="dashboard-brand-name">Saffron</span></a>
+          <button type="button" id="dashboardSidebarToggle" aria-label="Collapse workspace sidebar" aria-expanded="true">☰</button>
+        </div>
+        <div class="dashboard-nav-links">
+          <a href="#home" aria-current="page"><span aria-hidden="true">⌂</span><span class="dashboard-nav-label">Home</span></a>
+          <a href="pro-editor.html#settings"><span aria-hidden="true">⚙</span><span class="dashboard-nav-label">Settings</span></a>
+        </div>
+        <div class="dashboard-storage">
+          <div class="dashboard-storage-heading"><strong>Local storage</strong><span aria-hidden="true">▣</span></div>
+          <progress id="dashboardStorageProgress" max="100" value="0" aria-label="Local storage usage"></progress>
+          <small id="dashboardStorageStatus" role="status">Checking browser storage…</small>
+          <button type="button" id="dashboardClearCache">Clear cached files</button>
+          <small id="dashboardCacheStatus" role="status" aria-live="polite"></small>
+        </div>
+      </nav>
+      <div class="dashboard-content">
+        <div class="dashboard-topbar">
+          <div class="dashboard-heading">
+            <div><h2 id="dashboardHeading">Turn your next idea into a video</h2><p>Start from a blank timeline, make a quick edit, or build from a template.</p></div>
+          </div>
+          <div class="dashboard-search-actions">
+            <input id="dashboardGlobalSearch" type="search" placeholder="Search templates & projects" aria-label="Search templates and projects">
+            <button class="dashboard-account" id="dashboardAccountButton" type="button" aria-label="Account and sign in" title="Account">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20c.7-3.4 3.4-5.3 7.5-5.3s6.8 1.9 7.5 5.3"></path></svg>
+            </button>
+          </div>
+        </div>
+        <div class="dashboard-action-grid">
+          <a class="dashboard-action dashboard-action-primary" href="pro-editor.html"><span aria-hidden="true">＋</span><strong>Create a new video<small>Start from scratch</small></strong></a>
+          <a class="dashboard-action dashboard-action-ai" href="pro-editor.html"><span aria-hidden="true">▶</span><strong>Open Pro Editor<small>Continue in the multi-track workspace</small></strong></a>
+        </div>
+        <div class="dashboard-quick-edits" aria-label="Easy edits">
+          <a class="dashboard-quick-edit" href="pro-editor.html#tool=record"><span class="dashboard-quick-edit-icon" aria-hidden="true">◉</span><span><strong>Record yourself</strong><small>Use your microphone, screen, or webcam</small></span><b aria-hidden="true">Try it →</b></a>
+          <a class="dashboard-quick-edit" href="pro-editor.html#tool=tts"><span class="dashboard-quick-edit-icon" aria-hidden="true">◖</span><span><strong>Text to Speech</strong><small>Explore voices in multiple languages</small></span><b aria-hidden="true">Try it →</b></a>
+        </div>
+        <div class="section-heading" id="inspiration" style="margin:28px 0 8px">
+          <div><span class="eyebrow">GET INSPIRED</span><h2 style="margin-top:5px;font-size:1.3rem">Get inspired with a template</h2></div>
+          <a href="templates.html">Explore templates →</a>
+        </div>
+        <div class="dashboard-template-row" aria-label="Video templates">
+          <a class="dashboard-template" href="pro-editor.html?template=shorts"><span class="dashboard-template-art" data-preview-scene="shorts"></span><strong>YouTube</strong><small>Vertical creator template</small></a>
+          <a class="dashboard-template" href="pro-editor.html?template=reel-launch"><span class="dashboard-template-art" data-preview-scene="reel"></span><strong>Instagram Reel</strong><small>Vertical · 0:15</small></a>
+          <a class="dashboard-template" href="pro-editor.html?template=channel-intro"><span class="dashboard-template-art" data-preview-scene="intro"></span><strong>Intro / Outro</strong><small>Wide · 0:30</small></a>
+          <a class="dashboard-template" href="pro-editor.html?template=gaming-intro"><span class="dashboard-template-art" data-preview-scene="gaming"></span><strong>Gaming</strong><small>Wide · 0:10</small></a>
+          <a class="dashboard-template" href="pro-editor.html?template=product-promo"><span class="dashboard-template-art" data-preview-scene="product"></span><strong>Corporate</strong><small>Product promo · 16:9</small></a>
+          <a class="dashboard-template" href="pro-editor.html?template=slideshow"><span class="dashboard-template-art" data-preview-scene="travel"></span><strong>Slideshows</strong><small>Story · 16:9</small></a>
+          <a class="dashboard-template" href="pro-editor.html?template=celebration"><span class="dashboard-template-art" data-preview-scene="party"></span><strong>Celebrations</strong><small>Party highlight · 9:16</small></a>
+          <a class="dashboard-template" href="templates.html"><span class="dashboard-template-art" data-preview-scene="browse"></span><strong>See all</strong><small>Browse every template</small></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="recent-projects wrap" id="recentProjects" aria-labelledby="recentProjectsHeading">
+      <div class="recent-project-heading">
+        <div>
+          <h2 id="recentProjectsHeading">Recent Projects</h2>
+          <p class="recent-projects-status" id="recentProjectsStatus" role="status">Looking for locally saved projects…</p>
+        </div>
+        <div class="recent-project-controls">
+          <input id="recentProjectSearch" type="search" placeholder="Search videos" aria-label="Search recent projects">
+          <select id="recentProjectSort" aria-label="Sort recent projects"><option value="recent">Last modified</option><option value="name">Name</option></select>
+          <a class="button secondary" href="pro-editor.html#tool=media">Import media</a>
+          <button type="button" id="importProjectButton">Open Project (.zip / .clipcraft)</button>
+          <input type="file" id="recentProjectImport" accept=".zip,.clipcraft,.json,application/json">
+        </div>
+      </div>
+      <div class="recent-project-list" id="recentProjectList"></div>
+    </section>
+
+    <section class="section wrap" id="download-app" aria-labelledby="downloadAppHeading">
+      <div class="app-download-banner">
+        <div class="app-download-copy">
+          <span class="eyebrow">COMING SOON</span>
+          <h2 id="downloadAppHeading">Coming Soon on Android &amp; Desktop</h2>
+          <p>We’re preparing Saffron for your favorite devices. In the meantime, you can create and edit videos right here in your browser.</p>
+          <div class="app-download-actions">
+            <button class="button secondary" id="bannerJoinWaitlistButton" type="button">Join the waitlist</button>
+          </div>
+        </div>
+        <div class="app-qr-wrap app-coming-soon-art" aria-hidden="true"><span>✦</span><strong>Saffron</strong><small>ANDROID · DESKTOP</small></div>
+      </div>
+    </section>
+
+    <section class="section wrap ai-difference" aria-labelledby="aiDifferenceHeading">
+      <div class="section-heading">
+        <div><span class="eyebrow">AI UPSCALING</span><h2 id="aiDifferenceHeading" style="margin-top:12px">See the AI Difference</h2></div>
+        <p>Drag the slider to compare the original look with a sharper, richer 4K-inspired finish.</p>
+      </div>
+      <div class="comparison-demo" id="aiComparison" style="--comparison-position:50%">
+        <div class="comparison-scene" aria-hidden="true"></div>
+        <div class="comparison-after" aria-hidden="true"><div class="comparison-scene"></div></div>
+        <span class="comparison-label before">Original (720p)</span>
+        <span class="comparison-label after">4K AI Upscaled &amp; Color Graded</span>
+        <span class="comparison-divider" aria-hidden="true"></span>
+        <input id="aiComparisonSlider" type="range" min="0" max="100" value="50" aria-label="Compare original and AI upscaled preview">
+      </div>
+    </section>
+
+    <div class="wrap value-strip" aria-label="Saffron highlights">
+      <div class="value-item"><span class="value-icon" aria-hidden="true">◉</span><div><strong>Private by design</strong><span>Video processing runs in your browser.</span></div></div>
+      <div class="value-item"><span class="value-icon" aria-hidden="true">↗</span><div><strong>Start without an account</strong><span>Open a tool and work with your own clip.</span></div></div>
+      <div class="value-item"><span class="value-icon" aria-hidden="true">✦</span><div><strong>Tools for the whole edit</strong><span>Video, audio, scripts, captions, and thumbnails.</span></div></div>
+    </div>
+
+    <section class="section wrap" id="tools">
+      <div class="section-heading">
+        <div><span class="eyebrow">TOOLS</span><h2 style="margin-top:12px">Everything you need for a quick edit</h2></div>
+        <p>Pick a tool and get straight to work. Processing runs in your browser, so your original file stays private.</p>
+      </div>
+      <div class="tool-grid">
+        <article class="tool-card"><span class="tool-icon" aria-hidden="true">✂️</span><h3>Video Trimmer</h3><p>Cut a clip down to the exact section you want to keep.</p><a class="button quick-tool" href="pro-editor.html#tool=trim">Open tool <span aria-hidden="true">→</span></a></article>
+        <article class="tool-card"><span class="tool-icon" aria-hidden="true">📦</span><h3>Video Compressor</h3><p>Create a smaller MP4 that is easier to share and store.</p><a class="button quick-tool" href="pro-editor.html#tool=compress">Open tool <span aria-hidden="true">→</span></a></article>
+        <article class="tool-card"><span class="tool-icon" aria-hidden="true">🎵</span><h3>Video to MP3</h3><p>Extract an audio track and save it as an MP3 file.</p><a class="button quick-tool" href="pro-editor.html#tool=mp3">Open tool <span aria-hidden="true">→</span></a></article>
+        <article class="tool-card"><span class="tool-icon" aria-hidden="true">⏩</span><h3>Speed Editor</h3><p>Make a faster or slower copy of a video clip.</p><a class="button" href="pro-editor.html#tool=speed">Open tool <span aria-hidden="true">→</span></a></article>
+        <article class="tool-card"><span class="tool-icon" aria-hidden="true">✨</span><h3>Creative edits</h3><p>Apply color looks, rotate a clip, mute its audio, and trim in one export.</p><a class="button quick-tool" href="pro-editor.html#tool=edit">Open tool <span aria-hidden="true">→</span></a></article>
+        <article class="tool-card"><span class="tool-icon" aria-hidden="true">📱</span><h3>Social canvas</h3><p>Fit clips to Reels, Shorts, landscape, or square frames with a blurred background.</p><a class="button quick-tool" href="pro-editor.html#tool=social">Open tool <span aria-hidden="true">→</span></a></article>
+        <article class="tool-card"><span class="tool-icon" aria-hidden="true">🎼</span><h3>Music mixer</h3><p>Add a music track, balance its volume, and mix or replace the original audio.</p><a class="button quick-tool" href="pro-editor.html#tool=music">Open tool <span aria-hidden="true">→</span></a></article>
+        <article class="tool-card"><span class="tool-icon" aria-hidden="true">🖼️</span><h3>Canvas Studio</h3><p>Add live text, emoji stickers, and a watermark, then export a thumbnail or video.</p><a class="button" href="#video-tool">Choose a video to open Canvas Studio <span aria-hidden="true">→</span></a></article>
+        <article class="tool-card"><span class="tool-icon" aria-hidden="true">🧰</span><h3>Pro creator tools</h3><p>Merge clips, make GIFs, reverse video, record voiceovers, and create captions.</p><a class="button" href="pro-tools.html">Explore tools <span aria-hidden="true">→</span></a></article>
+        <article class="tool-card"><span class="tool-icon" aria-hidden="true">🗣️</span><h3>Script &amp; Voice Studio</h3><p>Write a video script, hear a browser voice preview, dictate speech, and export timed captions.</p><a class="button" href="script-studio.html">Open studio <span aria-hidden="true">→</span></a></article>
+        <article class="tool-card"><span class="tool-icon" aria-hidden="true">🎞️</span><h3>Pro Editor</h3><p>Split and layer videos, add titles and music, arrange clips on a full timeline, and export one finished edit.</p><a class="button" href="pro-editor.html">Open Pro Editor <span aria-hidden="true">→</span></a></article>
+      </div>
+    </section>
+
+    <section class="section wrap home-ai-tools" aria-labelledby="homeAiToolsHeading">
+      <div class="ai-section-heading">
+        <div><span class="ai-kicker">SAFFRON PRO</span><h2 id="homeAiToolsHeading">Premium AI Tools</h2></div>
+        <p>AI creation and enhancement workspaces are reserved for Pro. Everyday editing stays free in your browser.</p>
+      </div>
+      <div class="ai-tool-grid">
+        <a class="ai-tool-card" href="ai-tools.html?tool=ai-image-generator"><div class="ai-card-top"><span class="ai-tool-icon" aria-hidden="true">✧</span><span class="ai-card-arrow" aria-hidden="true">↗</span></div><h3>AI Image Generator</h3><p>Explore a prompt-led image concept workspace.</p><span class="ai-tool-badge">PRO AI</span></a>
+        <a class="ai-tool-card" href="ai-tools.html?tool=ai-video-generator"><div class="ai-card-top"><span class="ai-tool-icon" aria-hidden="true">▶</span><span class="ai-card-arrow" aria-hidden="true">↗</span></div><h3>AI Video Generator</h3><p>Build a visual concept from a text or image prompt.</p><span class="ai-tool-badge">PRO AI</span></a>
+        <a class="ai-tool-card" href="ai-tools.html?tool=remove-background"><div class="ai-card-top"><span class="ai-tool-icon" aria-hidden="true">▧</span><span class="ai-card-arrow" aria-hidden="true">↗</span></div><h3>AI Background Remover</h3><p>Create a transparent image background preview.</p><span class="ai-tool-badge">PRO AI</span></a>
+        <a class="ai-tool-card" href="ai-tools.html?tool=auto-caption-generator"><div class="ai-card-top"><span class="ai-tool-icon" aria-hidden="true">≋</span><span class="ai-card-arrow" aria-hidden="true">↗</span></div><h3>AI Auto Captions</h3><p>Transcribe media and export timed captions.</p><span class="ai-tool-badge">PRO AI</span></a>
+      </div>
+      <a class="home-ai-tools-cta" href="premium.html">Explore Saffron Pro AI <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="section wrap guide-faq" id="how-to-edit">
+      <h2>How to Edit Videos Online</h2>
+      <p>Edit a video online in three simple steps. Saffron processes your selected video in your browser, so you can make quick edits without creating an account.</p>
+      <div class="guide-steps">
+        <article class="guide-step"><h3>1. Choose a video</h3><p>Select an MP4 or WebM file from your device. The video loads into the editor for a local preview.</p></article>
+        <article class="guide-step"><h3>2. Make your edits</h3><p>Set a trim range, adjust compression quality or playback speed, and preview creative changes before exporting.</p></article>
+        <article class="guide-step"><h3>3. Export and download</h3><p>Start the processing action and keep this page open. When the export is ready, download the result to your device.</p></article>
+      </div>
+      <a class="button" href="#video-tool">Start editing a video <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="section wrap" id="video-tool">
+      <div class="tool-area">
+        <div class="tool-intro">
+          <span class="eyebrow">BROWSER VIDEO STUDIO</span>
+          <h2 style="margin-top:12px">Edit your video right in the browser</h2>
+          <p>Trim, compress, change speed, add cinematic color looks, rotate, blur social frames, or add music. Choose an MP4 or WebM file to get started.</p>
+        </div>
+        <div class="workspace">
+          <div>
+            <div class="drop-zone" id="dropZone">
+              <div>
+                <div class="drop-icon" aria-hidden="true">⬆️</div>
+                <strong>Drop a video here</strong>
+                <p>or select a file from your device (MP4 or WebM)</p>
+                <button class="button secondary" id="chooseFile" type="button">Choose video</button>
+                <button class="button secondary" id="removeFile" type="button" hidden>Remove selected video</button>
+                <div class="file-name" id="fileName">No file selected</div>
+              </div>
+            </div>
+            <input class="file-input" id="fileInput" type="file" accept="video/mp4,video/webm,.mp4,.webm">
+            <div class="preview-stage">
+              <div class="preview-placeholder" id="previewPlaceholder" role="status">
+                <span class="preview-placeholder-icon" aria-hidden="true">🎬</span>
+                <strong>No video selected</strong>
+                <span>Choose or drop a video to preview it here.</span>
+              </div>
+              <video class="video-preview" id="preview" controls playsinline></video>
+              <div class="comparison-layer" id="comparisonLayer" hidden>
+                <video id="comparisonVideo" muted playsinline aria-hidden="true"></video>
+                <span class="comparison-label before">BEFORE</span>
+              </div>
+              <span class="comparison-label after">AFTER</span>
+            </div>
+            <div class="field" id="comparisonControl" style="display:none;margin-top:8px">
+              <label for="comparisonSplit">Before / after split: <output id="comparisonSplitValue">50%</output></label>
+              <input id="comparisonSplit" type="range" min="10" max="90" step="1" value="50">
+            </div>
+            <div class="action-buttons quick-preview-actions">
+              <button class="button secondary" id="saveFrameButton" type="button" disabled>Save Frame as Thumbnail</button>
+            </div>
+            <canvas id="quickThumbnailCanvas" hidden></canvas>
+          </div>
+          <aside class="controls" aria-label="Video processing controls">
+            <div class="control-card">
+              <h3>Trim range</h3>
+              <div class="time-fields">
+                <div class="field"><label for="startTime">Start (seconds)</label><input id="startTime" type="number" min="0" step="0.1" value="0" inputmode="decimal"></div>
+                <div class="field"><label for="endTime">End (seconds)</label><input id="endTime" type="number" min="0" step="0.1" placeholder="Video duration" inputmode="decimal"></div>
+              </div>
+            </div>
+            <div class="control-card">
+              <h3>Compression quality</h3>
+              <div class="field"><label for="compressQuality">Choose a balance</label>
+                <select id="compressQuality" style="width:100%;min-height:40px;padding:7px 9px;border:1px solid #d9deea;border-radius:8px;background:white">
+                  <option value="28">Smaller file</option>
+                  <option value="23">Higher quality</option>
+                </select>
+              </div>
+            </div>
+            <div class="control-card" id="speed-editor">
+              <h3>Playback speed</h3>
+              <div class="field"><label for="videoSpeed">Choose a speed</label>
+                <select id="videoSpeed" style="width:100%;min-height:40px;padding:7px 9px;border:1px solid #d9deea;border-radius:8px;background:white">
+                  <option value="0.5">0.5× — Slow motion</option>
+                  <option value="1.5">1.5× — Faster</option>
+                  <option value="2">2× — Double speed</option>
+                </select>
+              </div>
+              <p style="margin:9px 0 0;color:var(--muted);font-size:.8rem">Speed exports contain video only; the original audio is not included.</p>
+            </div>
+            <div class="control-card">
+              <h3>Creative edits</h3>
+              <div class="field">
+                <label for="videoFilter">Cinematic color look</label>
+                <select id="videoFilter" style="width:100%;min-height:40px;padding:7px 9px;border:1px solid #d9deea;border-radius:8px;background:white">
+                  <option value="none">Original</option>
+                  <option value="vibrant">Vibrant vlog</option>
+                  <option value="moody">Moody cinema</option>
+                  <option value="grayscale">Classic black &amp; white</option>
+                  <option value="sunset">Golden sunset</option>
+                  <option value="teal">Cool teal</option>
+                  <option value="sepia">Vintage</option>
+                </select>
+              </div>
+              <div class="field" style="margin-top:11px">
+                <label for="videoRotation">Rotate or flip</label>
+                <select id="videoRotation" style="width:100%;min-height:40px;padding:7px 9px;border:1px solid #d9deea;border-radius:8px;background:white">
+                  <option value="0">Original orientation</option>
+                  <option value="90">90° clockwise</option>
+                  <option value="270">90° counter-clockwise</option>
+                  <option value="180">180°</option>
+                  <option value="hflip">Flip horizontally</option>
+                  <option value="vflip">Flip vertically</option>
+                </select>
+              </div>
+              <label style="display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--muted);font-size:.84rem">
+                <input id="muteVideo" type="checkbox"> Mute original audio
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--muted);font-size:.84rem">
+                <input id="compareEffect" type="checkbox"> Show before / after split
+              </label>
+              <p style="margin:9px 0 0;color:var(--muted);font-size:.8rem">Combine these edits with your trim range and preview the changes before exporting.</p>
+            </div>
+            <div class="control-card">
+              <h3>Reels &amp; social canvas</h3>
+              <div class="field">
+                <label for="aspectRatio">Output frame</label>
+                <select id="aspectRatio" style="width:100%;min-height:40px;padding:7px 9px;border:1px solid #d9deea;border-radius:8px;background:white">
+                  <option value="720:1280">9:16 — Reels / Shorts</option>
+                  <option value="1280:720">16:9 — YouTube</option>
+                  <option value="1080:1080">1:1 — Square post</option>
+                </select>
+              </div>
+              <div class="field" style="margin-top:11px">
+                <label for="blurStrength">Background blur</label>
+                <select id="blurStrength" style="width:100%;min-height:40px;padding:7px 9px;border:1px solid #d9deea;border-radius:8px;background:white">
+                  <option value="10">Soft</option>
+                  <option value="20" selected>Medium</option>
+                  <option value="40">Strong</option>
+                </select>
+              </div>
+              <p style="margin:9px 0 0;color:var(--muted);font-size:.8rem">Fit the full clip over a blurred, cropped background in a social-ready frame.</p>
+            </div>
+            <div class="control-card">
+              <h3>Background music mixer</h3>
+              <div class="field">
+                <label for="musicFile">Choose an audio track</label>
+                <input id="musicFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac" style="width:100%;min-height:40px;padding:7px 0">
+              </div>
+              <div class="field" style="margin-top:11px">
+                <label for="audioMixMode">Original video audio</label>
+                <select id="audioMixMode" style="width:100%;min-height:40px;padding:7px 9px;border:1px solid #d9deea;border-radius:8px;background:white">
+                  <option value="replace">Replace with music</option>
+                  <option value="mix">Mix with music</option>
+                </select>
+              </div>
+              <div class="field" style="margin-top:11px">
+                <label for="originalVolume">Original audio volume: <output id="originalVolumeValue">50%</output></label>
+                <input id="originalVolume" type="range" min="0" max="1" step="0.05" value="0.5">
+              </div>
+              <div class="field" style="margin-top:11px">
+                <label for="musicVolume">Music volume: <output id="musicVolumeValue">35%</output></label>
+                <input id="musicVolume" type="range" min="0" max="1.5" step="0.05" value="0.35">
+              </div>
+              <div class="time-fields" style="margin-top:11px">
+                <div class="field"><label for="musicFadeIn">Fade in (seconds)</label><input id="musicFadeIn" type="number" min="0" max="10" step="0.1" value="0"></div>
+                <div class="field"><label for="musicFadeOut">Fade out (seconds)</label><input id="musicFadeOut" type="number" min="0" max="10" step="0.1" value="0"></div>
+              </div>
+              <canvas class="waveform" id="musicWaveform" width="640" height="74" hidden aria-label="Audio waveform guide"></canvas>
+              <p class="status" id="waveformStatus">Choose music to preview its waveform.</p>
+              <p style="margin:9px 0 0;color:var(--muted);font-size:.8rem">The music loops to cover the video. Mixing requires an original audio track.</p>
+            </div>
+            <div class="action-buttons">
+              <button class="button" id="trimButton" type="button" disabled>✂️ Trim video</button>
+              <button class="button secondary" id="compressButton" type="button" disabled>📦 Compress video</button>
+              <button class="button secondary" id="audioButton" type="button" disabled>🎵 Extract MP3 audio</button>
+              <button class="button secondary" id="speedButton" type="button" disabled>⏩ Change video speed</button>
+              <button class="button secondary" id="editButton" type="button" disabled>✨ Export creative edits</button>
+              <button class="button secondary" id="blurButton" type="button" disabled>📱 Export social canvas</button>
+              <button class="button secondary" id="musicButton" type="button" disabled>🎼 Add background music</button>
+              <button class="button studio-button" id="openMultiTrackButton" type="button" disabled>Open in Pro Editor</button>
+            </div>
+            <div class="control-card progress-wrap" id="progressWrap" aria-live="polite">
+              <div class="progress-meta">
+                <span class="processing-copy"><span class="processing-spinner" id="processingSpinner" hidden aria-hidden="true"></span>Processing your video...</span>
+                <span id="progressText">0%</span>
+              </div>
+              <progress id="progress" max="100" value="0" aria-label="Video processing progress">0%</progress>
+              <p class="status" id="status">Preparing video…</p>
+            </div>
+            <p class="status" id="statusMessage" role="status">Select a video to enable processing.</p>
+            <a class="button download-link" id="downloadLink" href="#" download>Download processed file</a>
+            <button class="button secondary" id="shareOutputButton" type="button" hidden>Share processed file</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap guide-faq" id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details><summary>Are my video files uploaded to Saffron?</summary><p>No. Media stays on your device. Pro Editor autosaves each project's JSON timeline and media files in this browser's IndexedDB, and Recent Projects can reopen them on this device. Nothing is uploaded to Saffron's server. The page downloads FFmpeg software from a content delivery network when needed.</p></details>
+        <details><summary>Which video formats does the online editor support?</summary><p>The editors accept MP4 and WebM video files. Supported codecs can vary by browser and source file. Quick edits export as MP4; Pro Editor exports in the video format supported by your browser, usually WebM. Extracted audio exports as MP3, and the music mixer accepts browser-supported audio files.</p></details>
+        <details><summary>Can I edit several clips together?</summary><p>Open Pro Editor to split and arrange clips across video, title, and audio layers. Use snapping, frame stepping, crop/rotate controls, fades, brightness and contrast, then export the full timeline. Pro Editor exports in real time and can take as long as your edit.</p></details>
+        <details><summary>Can I add a watermark to my video?</summary><p>Yes. Choose a video and open Canvas Studio, then add a text or image watermark and export the canvas recording. Canvas overlays are separate from regular trim, compression, and speed exports.</p></details>
+        <details><summary>Why can music mixing fail?</summary><p>Mix mode requires an audio track in the original video. Choose “Replace with music” for a silent clip, or select a video that contains audio.</p></details>
+        <details><summary>Does Canvas Studio use FFmpeg?</summary><p>No. Canvas overlays and thumbnail capture use the browser's Canvas API. Video recording runs in real time through MediaRecorder and can take as long as the video itself.</p></details>
+        <details><summary>Why is my first video edit slower?</summary><p>The video engine must be downloaded and initialized the first time you process a file. Later actions in the same page can reuse it. Processing speed depends on your device, file length, resolution, and codec.</p></details>
+        <details><summary>Will video compression always make my file smaller?</summary><p>Not necessarily. The result depends on the original bitrate and chosen encoding settings. Re-encoding can also reduce visual quality, so keep your original file if you may need it.</p></details>
+        <details><summary>What happens if I close the page during processing?</summary><p>Processing stops and temporary browser memory is released. Download the finished file before closing or refreshing the tab.</p></details>
+      </div>
+    </section>
+
+    <section class="section wrap" id="canvas-tool" hidden>
+      <div class="tool-area">
+        <div class="tool-intro">
+          <span class="eyebrow">CANVAS STUDIO</span>
+          <h2 style="margin-top:12px">Text, watermark &amp; thumbnail maker</h2>
+          <p>Preview text, emojis, and a logo live on your video. Scrub to a frame to save a thumbnail, or record the canvas as an MP4 or WebM video.</p>
+        </div>
+        <video id="canvasSource" playsinline aria-hidden="true" tabindex="-1" style="position:fixed;left:-10000px;width:1px;height:1px;opacity:0;pointer-events:none"></video>
+        <div class="canvas-frame">
+          <canvas class="canvas-preview" id="overlayCanvas" aria-label="Live video preview with canvas overlays"></canvas>
+          <div class="canvas-safe-overlay" id="canvasSafeOverlay" hidden aria-hidden="true">
+            <div class="safe-zone-top">Keep titles clear</div>
+            <div class="safe-zone-bottom">Keep captions above app controls</div>
+            <div class="safe-zone-actions">Avoid buttons and icons</div>
+          </div>
+        </div>
+        <div class="canvas-timeline">
+          <input id="canvasSeek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek canvas preview">
+          <output id="canvasTime" for="canvasSeek">0:00 / 0:00</output>
+        </div>
+        <div class="action-buttons" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:18px">
+          <button class="button secondary" id="canvasPlayButton" type="button">▶ Play preview</button>
+          <button class="button secondary" id="thumbnailButton" type="button">📸 Save current frame as JPG</button>
+          <button class="button" id="exportCanvasButton" type="button">🎥 Export overlay video</button>
+        </div>
+        <div class="canvas-export-progress" id="canvasExportProgress" hidden aria-live="polite" aria-busy="false">
+          <div class="progress-meta">
+            <span class="processing-copy"><span class="processing-spinner" id="canvasProcessingSpinner" hidden aria-hidden="true"></span>Processing your video...</span>
+            <span id="canvasProgressText">0%</span>
+          </div>
+          <progress id="canvasProgress" max="100" value="0" aria-label="Canvas video export progress">0%</progress>
+          <p class="status" id="canvasProgressStatus">Preparing video…</p>
+        </div>
+        <div class="control-grid">
+          <div class="field">
+            <label for="overlayText">Overlay text</label>
+            <input id="overlayText" type="text" maxlength="120" placeholder="Add a title or channel handle">
+          </div>
+          <div class="field">
+            <label for="textColor">Text color</label>
+            <input id="textColor" type="color" value="#ffffff">
+          </div>
+          <div class="field">
+            <label for="textSize">Text size</label>
+            <input id="textSize" type="range" min="24" max="120" step="2" value="56">
+            <output id="textSizeValue" for="textSize">56 px</output>
+          </div>
+          <div class="field">
+            <label for="textX">Text horizontal position <output id="textXValue">50%</output></label>
+            <input id="textX" type="range" min="0" max="100" step="1" value="50">
+          </div>
+          <div class="field">
+            <label for="textY">Text vertical position <output id="textYValue">88%</output></label>
+            <input id="textY" type="range" min="5" max="95" step="1" value="88">
+          </div>
+          <div class="field">
+            <label for="stickerSelect">Sticker / emoji</label>
+            <select id="stickerSelect" style="width:100%;min-height:40px;padding:7px 9px;border:1px solid #d9deea;border-radius:8px;background:white">
+              <option value="">None</option>
+              <option value="🔥">🔥 Fire</option>
+              <option value="🎬">🎬 Clapper</option>
+              <option value="❤️">❤️ Heart</option>
+              <option value="⭐">⭐ Star</option>
+              <option value="🚀">🚀 Rocket</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="logoFile">Watermark logo</label>
+            <input id="logoFile" type="file" accept="image/*">
+          </div>
+          <div class="field">
+            <label for="logoSize">Logo width</label>
+            <input id="logoSize" type="range" min="5" max="30" step="1" value="14">
+            <output id="logoSizeValue" for="logoSize">14%</output>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.84rem">
+            <input id="showSafeZones" type="checkbox"> Show Reels / Shorts safe zones
+          </label>
+        </div>
+        <div class="action-buttons" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:10px">
+          <button class="button secondary" id="saveCanvasPreset" type="button">💾 Save overlay preset</button>
+          <button class="button secondary" id="loadCanvasPreset" type="button">↩ Load saved preset</button>
+        </div>
+        <p class="status" id="canvasStatus" role="status">Choose a video to open Canvas Studio.</p>
+        <a class="button download-link" id="canvasDownloadLink" href="#" download>Download overlay video</a>
+        <button class="button secondary" id="shareCanvasButton" type="button" hidden>Share overlay video</button>
+      </div>
+    </section>
+
+    <section class="section wrap content-section" id="how-to">
+      <h2>How to use the online video tools</h2>
+      <p>Saffron brings common video tasks into one straightforward workspace. Start by choosing an MP4 or WebM video from your device, or drag the file into the upload area. A preview appears so you can check that you have selected the right clip. Set the start and end times in seconds if you want to trim; leave the start at zero and the end blank to use the full duration. Then choose the action that matches your goal.</p>
+      <p>For a trimmed video, enter the portion you want to keep and select <strong>Trim video</strong>. The output is saved as an MP4 file. For a smaller shareable file, choose <strong>Compress video</strong>; this re-encodes the video at a lower resolution and bitrate, so the resulting size and visual quality depend on the source. Choose <strong>Extract MP3 audio</strong> to create an audio-only file; the source must contain a readable audio track. When processing finishes, download the result or use <strong>Share processed file</strong> where your browser supports file sharing.</p>
+      <p>For a more polished clip, choose a color filter and rotation in <strong>Creative edits</strong>. The preview updates as you make changes, and you can mute the original audio. Set the trim range first if needed, then select <strong>Export creative edits</strong> to combine the selected changes in one MP4 export.</p>
+      <p>To make a social-ready frame, choose 9:16 for Reels or Shorts, 16:9 for landscape video, or 1:1 for square posts, set the blur strength, then select <strong>Export social canvas</strong>. The editor fills the frame with a blurred background and keeps the full original clip centered on top.</p>
+      <p>To add a soundtrack, choose an audio file and select <strong>Replace with music</strong> or <strong>Mix with music</strong>. The music track loops to the video length. In mix mode, adjust both volume sliders; the source video must contain audio to mix. Set optional fade-in and fade-out lengths, or view the locally decoded waveform guide. The new soundtrack is exported as AAC audio in an MP4.</p>
+      <p>After the video preview loads, <strong>Canvas Studio</strong> lets you add movable text, emoji stickers, and an image watermark. Scrub to the frame you want and save it as a JPG thumbnail, or record the full canvas in real time. Canvas recording uses your browser's MediaRecorder and includes the source audio when the browser can capture it; the video format depends on browser support.</p>
+      <p>Canvas Studio also includes a social-platform safe-zone guide and saves overlay settings locally in your browser. The guide is visual only, and saved presets do not include the watermark image; reselect that image when you return. The main preview's before/after split compares the source frame with the selected preview look.</p>
+      <p>Open <a href="pro-tools.html">Pro Creator Tools</a> to merge up to six clips, make short GIFs, reverse short videos, boost or reduce audio noise, record a microphone voiceover, and draft WebVTT captions. The speech-to-text tool depends on browser support and may send microphone audio to its recognition provider; see the <a href="privacy.html">Privacy Policy</a> before using it.</p>
+      <p>Use <a href="script-studio.html">Script &amp; Voice Studio</a> to write your own video script, make an original starter draft from a topic, preview it with a browser voice, dictate speech, or create approximate WebVTT captions from script lines. Drafts are editable; generated starter text uses generic original templates and is not copied from movies, songs, or books. No tool can guarantee legal exclusivity or copyright status.</p>
+      <p>The first operation loads the FFmpeg WebAssembly engine into your browser, which can take a little time and uses device memory. Keep this page open while it works, and avoid selecting very large files on devices with limited memory. A progress indicator and status text show what is happening. Your video is processed locally by this page; it is not uploaded to a Saffron server. Closing or refreshing the tab clears the in-memory working data, so download any result you want to keep before leaving.</p>
+      <p>To make a silent slow-motion or faster clip, select a playback speed and choose <strong>Change video speed</strong>. The speed tool changes the video track and exports a silent MP4; keep the original file if you need its soundtrack. Processing a longer or high-resolution video takes more time, and some older phones may run out of available memory. For the smoothest experience, close other intensive tabs and try a shorter clip first. Always review the preview and downloaded result before sharing it, since different devices may support different codecs.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year"></span> Saffron. Simple tools, with privacy in mind.</p>
+      <nav class="footer-links" aria-label="Legal and company links">
+        <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="contact.html">Help Center</a>
+      </nav>
+      <nav class="footer-social" aria-label="Share Saffron">
+        <a data-social-share="facebook" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Share Saffron on Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8z"/></svg>
+        </a>
+        <a data-social-share="x" href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="Share Saffron on X">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.4l7.3-8.5L1.8 2h6.5l4.4 6.9zm-1.1 18h1.7L7.3 3.9H5.5z"/></svg>
+        </a>
+        <a data-social-share="linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="Share Saffron on LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.3a2 2 0 1 0 0-4 2 2 0 0 0 0 4M3.5 9.8h3.4V21H3.5zm5.5 0h3.2v1.5h.1a3.5 3.5 0 0 1 3.2-1.8c3.4 0 4 2.2 4 5.1V21h-3.4v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>
+        </a>
+        <a data-social-share="whatsapp" href="https://www.whatsapp.com/" target="_blank" rel="noopener noreferrer" aria-label="Share Saffron on WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.7 9.7 0 0 0-8.3 14.8L2.4 22l5.3-1.4A9.8 9.8 0 1 0 12 2m0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 19.8m4.4-6c-.2-.1-1.4-.7-1.6-.7s-.4-.1-.5.1-.6.7-.7.9-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.1 7.1 0 0 1-1.3-1.6c-.1-.2 0-.3.1-.4l.4-.5.2-.4c.1-.2 0-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3s-.9.9-.9 2.1.9 2.4 1 2.6a9.3 9.3 0 0 0 3.6 3.2c.5.2.9.4 1.2.5.5.2.9.2 1.3.1.4-.1 1.4-.6 1.6-1.1s.2-1 .2-1.1-.2-.2-.4-.3"/></svg>
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="dashboard-modal" id="appComingSoonModal" aria-labelledby="appComingSoonHeading">
+    <div class="dashboard-modal-card">
+      <button class="dashboard-modal-close" type="button" data-close-dashboard-modal aria-label="Close dialog">×</button>
+      <span class="dashboard-modal-icon" aria-hidden="true">✦</span>
+      <span class="eyebrow">SAFFRON APP</span>
+      <h2 id="appComingSoonHeading">Coming Soon on Android &amp; Desktop</h2>
+      <p>We’re working on a dedicated app experience. Until then, the Saffron web editor is ready to use in your browser.</p>
+      <button class="button dashboard-modal-primary" type="button" data-close-dashboard-modal>Keep creating on the web</button>
+    </div>
+  </dialog>
+  <dialog class="dashboard-modal" id="dashboardLoginModal" aria-labelledby="dashboardLoginHeading">
+    <div class="dashboard-modal-card dashboard-login-card">
+      <button class="dashboard-modal-close" type="button" data-close-dashboard-modal aria-label="Close dialog">×</button>
+      <span class="eyebrow">YOUR SAFFRON ACCOUNT</span>
+      <h2 id="dashboardLoginHeading">Sign in to Saffron</h2>
+      <p id="dashboardLoginIntro">Sign in or create an account to manage your profile and AI credits.</p>
+      <p class="dashboard-auth-status" id="dashboardAuthStatus" role="status" aria-live="polite"></p>
+      <form id="dashboardAuthForm" novalidate>
+        <label for="dashboardAuthName" id="dashboardAuthNameLabel" hidden>Name</label>
+        <input id="dashboardAuthName" name="name" autocomplete="name" maxlength="80" placeholder="Your name" hidden>
+        <label for="dashboardAuthEmail">Email</label>
+        <input id="dashboardAuthEmail" name="email" type="email" autocomplete="email" required maxlength="254">
+        <label for="dashboardAuthPassword">Password</label>
+        <input id="dashboardAuthPassword" name="password" type="password" autocomplete="current-password" required minlength="6">
+        <button class="button dashboard-modal-primary" id="dashboardAuthSubmit" type="submit">Login with email</button>
+      </form>
+      <div class="dashboard-auth-divider"><span>or</span></div>
+      <button class="button dashboard-google-button" id="dashboardGoogleAuth" type="button"><span aria-hidden="true">G</span> Continue with Google</button>
+      <p class="dashboard-auth-switch"><span id="dashboardAuthSwitchText">New to Saffron?</span> <button id="dashboardAuthModeToggle" type="button">Create an account</button></p>
+      <a class="button dashboard-modal-primary dashboard-account-link" id="dashboardPremiumLink" href="premium.html" hidden>View plans &amp; credits</a>
+    </div>
+  </dialog>
+
+  <script src="clipcraft-install.js" defer></script>
+  <script type="module" src="dashboard-auth-modal.js"></script>
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const fileInput = $("fileInput");
+    const dropZone = $("dropZone");
+    const preview = $("preview");
+    const fileName = $("fileName");
+    const startTime = $("startTime");
+    const endTime = $("endTime");
+    const buttons = [$("trimButton"), $("compressButton"), $("audioButton"), $("speedButton"), $("editButton")];
+    buttons.push($("blurButton"), $("musicButton"), $("openMultiTrackButton"));
+    const musicFile = $("musicFile");
+    const canvasSource = $("canvasSource");
+    const overlayCanvas = $("overlayCanvas");
+    const overlayContext = overlayCanvas.getContext("2d");
+    const canvasSeek = $("canvasSeek");
+    const canvasDownloadLink = $("canvasDownloadLink");
+    const comparisonVideo = $("comparisonVideo");
+    let selectedFile = null;
+    let inputUrl = null;
+    let outputUrl = null;
+    let outputBlob = null;
+    let logoUrl = null;
+    let canvasVideoUrl = null;
+    let canvasOutputBlob = null;
+    let logoImage = null;
+    let canvasAnimationId = null;
+    let canvasRecorder = null;
+    let canvasRecording = false;
+    let waveformRequest = 0;
+    let ffmpegWorkerUrl = null;
+    let ffmpeg = null;
+    let ffmpegLoadPromise = null;
+    const ffmpegMessages = [];
+    let activeOperation = false;
+    let pendingAction = null;
+    let pendingActionStarted = false;
+
+    if (location.protocol === "file:" || globalThis.crossOriginIsolated !== true) {
+      $("statusMessage").textContent = location.protocol === "file:"
+        ? "Video utilities are unavailable in direct-file mode. Open Saffron from a secure web host with COOP/COEP headers."
+        : "Some video utilities need Cross-Origin Isolation. Use a host configured with COOP/COEP headers; Pro Editor also supports WebM export.";
+    }
+
+    $("year").textContent = new Date().getFullYear();
+    const heroPreviewArt = $("heroPreviewArt");
+    const heroPreviewIndicator = $("heroPreviewIndicator");
+    const heroEqualizer = $("heroEqualizer");
+    document.querySelectorAll("[data-preview-mode]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const mode = button.dataset.previewMode;
+        heroPreviewArt.classList.remove("is-trim", "is-color", "is-speed");
+        heroEqualizer.hidden = mode !== "music";
+        document.querySelectorAll("[data-preview-mode]").forEach((tab) => {
+          tab.setAttribute("aria-pressed", String(tab === button));
+        });
+        if (mode === "trim") {
+          heroPreviewArt.classList.add("is-trim");
+          heroPreviewIndicator.textContent = "00:05 - 00:15";
+        } else if (mode === "color") {
+          heroPreviewArt.classList.add("is-color");
+          heroPreviewIndicator.textContent = "Cinematic LUT";
+        } else if (mode === "speed") {
+          heroPreviewArt.classList.add("is-speed");
+          heroPreviewIndicator.textContent = "2.0x Fast Motion";
+        } else {
+          heroPreviewIndicator.textContent = "Lo-Fi Beat Added";
+        }
+      });
+    });
+    const aiComparison = $("aiComparison");
+    $("aiComparisonSlider").addEventListener("input", (event) => {
+      aiComparison.style.setProperty("--comparison-position", `${event.currentTarget.value}%`);
+    });
+    document.querySelectorAll(".site-nav a").forEach((link) => {
+      link.addEventListener("click", () => {
+        $("mobileNavToggle").checked = false;
+        document.querySelector(".tools-dropdown").open = false;
+      });
+    });
+    document.querySelectorAll(".quick-tool").forEach((link) => {
+      link.addEventListener("click", () => {
+        pendingAction = link.dataset.action || null;
+        pendingActionStarted = false;
+        if (pendingAction) {
+          const actionNames = {
+            trim: "Trim video",
+            compress: "Compress video",
+            audio: "Extract MP3 audio",
+            edit: "Export creative edits",
+            blur: "Export social canvas",
+            music: "Add background music"
+          };
+          $("statusMessage").textContent = `Choose a video; ${actionNames[pendingAction]} will start after the file loads.`;
+        }
+      });
+    });
+    $("chooseFile").addEventListener("click", () => fileInput.click());
+    $("removeFile").addEventListener("click", (event) => {
+      event.stopPropagation();
+      removeSelectedFile();
+    });
+    dropZone.addEventListener("click", (event) => {
+      if (event.target.closest("button")) return;
+      fileInput.click();
+    });
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length) setFile(fileInput.files[0]);
+    });
+    ["dragenter", "dragover"].forEach((type) => dropZone.addEventListener(type, (event) => {
+      event.preventDefault();
+      dropZone.classList.add("dragover");
+    }));
+    ["dragleave", "drop"].forEach((type) => dropZone.addEventListener(type, (event) => {
+      event.preventDefault();
+      dropZone.classList.remove("dragover");
+    }));
+    dropZone.addEventListener("drop", (event) => {
+      const file = event.dataTransfer.files[0];
+      if (file) setFile(file);
+    });
+    preview.addEventListener("loadedmetadata", () => {
+      endTime.value = preview.duration.toFixed(1);
+      endTime.max = preview.duration;
+      if (pendingAction && !pendingActionStarted && selectedFile) {
+        pendingActionStarted = true;
+        const action = pendingAction;
+        pendingAction = null;
+        setTimeout(() => processVideo(action), 100);
+      }
+    });
+    preview.addEventListener("play", syncComparisonPlayback);
+    preview.addEventListener("pause", () => comparisonVideo.pause());
+    preview.addEventListener("timeupdate", syncComparisonTime);
+    preview.addEventListener("seeked", syncComparisonTime);
+    $("compareEffect").addEventListener("change", updateComparisonPreview);
+    $("comparisonSplit").addEventListener("input", updateComparisonPreview);
+    canvasSource.addEventListener("loadedmetadata", initializeCanvasStudio);
+    canvasSource.addEventListener("loadeddata", refreshCanvasFrame);
+    canvasSource.addEventListener("play", refreshCanvasFrame);
+    canvasSource.addEventListener("pause", refreshCanvasFrame);
+    canvasSource.addEventListener("seeked", () => {
+      updateCanvasTimeline();
+      refreshCanvasFrame();
+    });
+    canvasSource.addEventListener("timeupdate", () => {
+      updateCanvasTimeline();
+      updateCanvasExportProgress();
+    });
+    canvasSource.addEventListener("error", () => {
+      $("canvasStatus").textContent = "Canvas preview could not read this video's codec.";
+    });
+    canvasSeek.addEventListener("input", () => {
+      if (!Number.isFinite(canvasSource.duration)) return;
+      canvasSource.currentTime = Math.min(Number(canvasSeek.value), canvasSource.duration);
+      refreshCanvasFrame();
+      updateCanvasTimeline();
+    });
+    $("canvasPlayButton").addEventListener("click", toggleCanvasPlayback);
+    $("thumbnailButton").addEventListener("click", captureCanvasThumbnail);
+    $("exportCanvasButton").addEventListener("click", exportCanvasVideo);
+    $("shareOutputButton").addEventListener("click", () => shareBlob(outputBlob, $("downloadLink").download, $("statusMessage")));
+    $("shareCanvasButton").addEventListener("click", () => shareBlob(canvasOutputBlob, $("canvasDownloadLink").download, $("canvasStatus")));
+    $("saveCanvasPreset").addEventListener("click", saveCanvasPreset);
+    $("loadCanvasPreset").addEventListener("click", loadCanvasPreset);
+    $("logoFile").addEventListener("change", loadCanvasLogo);
+    $("showSafeZones").addEventListener("change", updateCanvasTimeline);
+    ["overlayText", "textColor", "textSize", "textX", "textY", "stickerSelect", "logoSize"].forEach((id) => {
+      $(id).addEventListener("input", refreshCanvasFrame);
+      $(id).addEventListener("change", refreshCanvasFrame);
+    });
+    $("trimButton").addEventListener("click", () => processVideo("trim"));
+    $("compressButton").addEventListener("click", () => processVideo("compress"));
+    $("audioButton").addEventListener("click", () => processVideo("audio"));
+    $("speedButton").addEventListener("click", () => processVideo("speed"));
+    $("editButton").addEventListener("click", () => processVideo("edit"));
+    $("blurButton").addEventListener("click", () => processVideo("blur"));
+    $("musicButton").addEventListener("click", () => processVideo("music"));
+    $("openMultiTrackButton").addEventListener("click", transferVideoToStudio);
+    $("saveFrameButton").addEventListener("click", saveQuickPreviewFrame);
+    $("recentProjectSearch").addEventListener("input", filterRecentProjects);
+    $("dashboardGlobalSearch").addEventListener("input", filterDashboardContent);
+    const openWaitlistModal = () => {
+      const modal = $("appComingSoonModal");
+      if (modal && !modal.open) modal.showModal();
+    };
+    $("bannerJoinWaitlistButton")?.addEventListener("click", openWaitlistModal);
+    document.addEventListener("click", (event) => {
+      const trigger = event.target instanceof Element ? event.target.closest("[data-open-waitlist]") : null;
+      if (trigger) openWaitlistModal();
+    });
+    $("recentProjectSort").addEventListener("change", filterRecentProjects);
+    $("dashboardSidebarToggle").addEventListener("click", (event) => {
+      const collapsed = document.querySelector(".creator-dashboard").classList.toggle("dashboard-collapsed");
+      event.currentTarget.setAttribute("aria-expanded", String(!collapsed));
+      event.currentTarget.setAttribute("aria-label", collapsed ? "Expand workspace sidebar" : "Collapse workspace sidebar");
+    });
+    $("dashboardClearCache").addEventListener("click", clearDashboardCache);
+    $("recentProjectList").addEventListener("click", async (event) => {
+      const actionButton = event.target instanceof Element ? event.target.closest("[data-project-action]") : null;
+      if (!actionButton) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const menu = actionButton.closest("details");
+      if (menu) menu.open = false;
+      try {
+        await runRecentProjectAction(actionButton.dataset.projectAction, actionButton.dataset.projectId);
+      } catch (error) {
+        $("recentProjectsStatus").textContent = `Could not ${actionButton.dataset.projectAction} project: ${error.message || String(error)}`;
+      }
+    });
+    $("importProjectButton").addEventListener("click", () => $("recentProjectImport").click());
+    $("recentProjectImport").addEventListener("change", async () => {
+      const file = $("recentProjectImport").files[0];
+      $("recentProjectImport").value = "";
+      if (!file) return;
+      try {
+        await importRecentProject(file);
+        await loadRecentProjects();
+      } catch (error) {
+        $("recentProjectsStatus").textContent = `Could not import project: ${error.message || String(error)}`;
+      }
+    });
+    initializeTemplatePreviews();
+    void loadRecentProjects();
+    void updateDashboardStorage();
+    musicFile.addEventListener("change", () => {
+      $("musicButton").disabled = !selectedFile || !musicFile.files.length;
+      if (musicFile.files.length) $("statusMessage").textContent = "Music track ready. Choose Add background music to export.";
+      renderMusicWaveform();
+    });
+    ["videoFilter", "videoRotation", "muteVideo"].forEach((id) => {
+      $(id).addEventListener("input", updatePreviewEffects);
+      $(id).addEventListener("change", updatePreviewEffects);
+    });
+    ["originalVolume", "musicVolume"].forEach((id) => $(id).addEventListener("input", updateVolumeLabels));
+    $("audioMixMode").addEventListener("change", updateAudioMixControls);
+    updateVolumeLabels();
+    updateAudioMixControls();
+
+    function setFile(file) {
+      if (canvasRecording) {
+        $("canvasStatus").textContent = "Wait for the canvas video export to finish before changing the source.";
+        return;
+      }
+      if (!file.type.startsWith("video/") && !/\.(mp4|webm)$/i.test(file.name)) {
+        $("statusMessage").textContent = "Please choose an MP4 or WebM video file.";
+        return;
+      }
+      clearOutput();
+      clearCanvasOutput();
+      if (inputUrl) URL.revokeObjectURL(inputUrl);
+      selectedFile = file;
+      inputUrl = URL.createObjectURL(file);
+      preview.src = inputUrl;
+      comparisonVideo.src = inputUrl;
+      comparisonVideo.load();
+      canvasSource.pause();
+      canvasSource.src = inputUrl;
+      canvasSource.load();
+      $("canvas-tool").hidden = true;
+      preview.style.display = "block";
+      $("previewPlaceholder").hidden = true;
+      updatePreviewEffects();
+      updateComparisonPreview();
+      fileName.textContent = `${file.name} · ${(file.size / (1024 * 1024)).toFixed(1)} MB`;
+      $("removeFile").hidden = false;
+      $("saveFrameButton").disabled = false;
+      buttons.forEach((button) => { button.disabled = false; });
+      $("musicButton").disabled = !musicFile.files.length;
+      startTime.value = "0";
+      endTime.value = "";
+      $("statusMessage").textContent = "Ready. Choose an action to process this video.";
+    }
+
+    function removeSelectedFile() {
+      if (canvasRecording) {
+        $("canvasStatus").textContent = "Wait for the canvas export to finish before removing the video.";
+        return;
+      }
+      preview.pause();
+      canvasSource.pause();
+      preview.removeAttribute("src");
+      preview.load();
+      preview.style.display = "none";
+      comparisonVideo.removeAttribute("src");
+      comparisonVideo.load();
+      canvasSource.removeAttribute("src");
+      canvasSource.load();
+      if (inputUrl) URL.revokeObjectURL(inputUrl);
+      inputUrl = null;
+      selectedFile = null;
+      pendingAction = null;
+      pendingActionStarted = false;
+      fileInput.value = "";
+      fileName.textContent = "No file selected";
+      $("removeFile").hidden = true;
+      $("saveFrameButton").disabled = true;
+      $("canvas-tool").hidden = true;
+      $("previewPlaceholder").hidden = false;
+      $("comparisonLayer").hidden = true;
+      buttons.forEach((button) => { button.disabled = true; });
+      startTime.value = "0";
+      endTime.value = "";
+      $("statusMessage").textContent = "Video removed. Select a video to enable processing.";
+    }
+
+    async function transferVideoToStudio() {
+      if (!selectedFile) return;
+      const button = $("openMultiTrackButton");
+      button.disabled = true;
+      $("statusMessage").textContent = "Saving your video locally before opening Pro Editor…";
+      try {
+        await window.ClipCraftStorage.saveTransfer(selectedFile);
+        window.location.href = "pro-editor.html";
+      } catch (error) {
+        $("statusMessage").textContent = `Could not transfer this video: ${error.message || String(error)}`;
+        button.disabled = false;
+      }
+    }
+
+    async function saveQuickPreviewFrame() {
+      if (!selectedFile || preview.readyState < HTMLMediaElement.HAVE_CURRENT_DATA ||
+          !preview.videoWidth || !preview.videoHeight) {
+        $("statusMessage").textContent = "Wait for a video frame to load before saving a thumbnail.";
+        return;
+      }
+      const canvas = $("quickThumbnailCanvas");
+      canvas.width = preview.videoWidth;
+      canvas.height = preview.videoHeight;
+      const context = canvas.getContext("2d");
+      if (!context) {
+        $("statusMessage").textContent = "This browser could not create a thumbnail canvas.";
+        return;
+      }
+      try {
+        context.drawImage(preview, 0, 0, canvas.width, canvas.height);
+        const blob = await new Promise((resolve, reject) => {
+          canvas.toBlob((result) => {
+            if (result) resolve(result);
+            else reject(new Error("The current frame could not be encoded as PNG."));
+          }, "image/png");
+        });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${selectedFile.name.replace(/\.[^.]+$/, "") || "clipcraft"}-thumbnail.png`;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        $("statusMessage").textContent = "Thumbnail saved as a full-resolution PNG.";
+      } catch (error) {
+        $("statusMessage").textContent = `Could not save the thumbnail: ${error.message || String(error)}`;
+      }
+    }
+
+    function waitForDashboardMedia(media, eventName) {
+      return new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => finish(new Error("Project thumbnail generation timed out.")), 15000);
+        const loaded = () => finish();
+        const failed = () => finish(new Error("The browser could not decode the project's first frame."));
+        const finish = (error) => {
+          clearTimeout(timeout);
+          media.removeEventListener(eventName, loaded);
+          media.removeEventListener("error", failed);
+          if (error) reject(error);
+          else resolve();
+        };
+        media.addEventListener(eventName, loaded, { once: true });
+        media.addEventListener("error", failed, { once: true });
+      });
+    }
+
+    async function createDashboardProjectThumbnail(snapshot, blobs) {
+      const clip = (snapshot.tracks || [])
+        .filter((track) => track.kind === "video")
+        .flatMap((track) => track.clips || [])
+        .filter((item) => item.type === "video" || item.type === "image" || item.kind === "image")
+        .sort((left, right) => Number(left.startTime ?? left.start) - Number(right.startTime ?? right.start))[0];
+      if (!clip) return "";
+      const blob = blobs && blobs[clip.id];
+      if (!(blob instanceof Blob)) return "";
+      const canvas = document.createElement("canvas");
+      canvas.width = 480;
+      canvas.height = 270;
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("Could not create a project thumbnail canvas.");
+      context.fillStyle = "#11131a";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      const isImage = clip.type === "image" || clip.kind === "image" || blob.type.startsWith("image/");
+      const url = URL.createObjectURL(blob);
+      let media;
+      try {
+        if (isImage) {
+          media = new Image();
+          media.src = url;
+          await waitForDashboardMedia(media, "load");
+        } else {
+          media = document.createElement("video");
+          media.preload = "auto";
+          media.muted = true;
+          media.playsInline = true;
+          media.src = url;
+          media.load();
+          await waitForDashboardMedia(media, "loadeddata");
+          const sourceTime = clip.reverse ? Number(clip.outPoint) : Number(clip.inPoint);
+          if (Number.isFinite(sourceTime) && sourceTime > 0.025) {
+            const seeked = waitForDashboardMedia(media, "seeked");
+            media.currentTime = Math.max(0, Math.min(media.duration - 0.01, sourceTime));
+            await seeked;
+          }
+        }
+        const width = isImage ? media.naturalWidth : media.videoWidth;
+        const height = isImage ? media.naturalHeight : media.videoHeight;
+        if (!width || !height) throw new Error("The project's first video frame is not available.");
+        const scale = Math.min(canvas.width / width, canvas.height / height);
+        const drawWidth = width * scale;
+        const drawHeight = height * scale;
+        const exposureBrightness = Math.pow(2, Number(clip.filter?.exposure) || 0) * 100;
+        context.filter = `brightness(${clip.filter?.brightness ?? 100}%) brightness(${exposureBrightness}%) contrast(${clip.filter?.contrast ?? 100}%) saturate(${clip.filter?.saturation ?? 100}%) blur(${clip.filter?.blur ?? 0}px)`;
+        context.drawImage(media, (canvas.width - drawWidth) / 2, (canvas.height - drawHeight) / 2, drawWidth, drawHeight);
+        return canvas.toDataURL("image/jpeg", 0.7);
+      } finally {
+        if (media instanceof HTMLVideoElement) {
+          media.pause();
+          media.removeAttribute("src");
+          media.load();
+        }
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    async function loadRecentProjects() {
+      const status = $("recentProjectsStatus");
+      const list = $("recentProjectList");
+      let projects = [];
+      const thumbnails = new Map();
+      try {
+        projects = window.ClipCraftStorage.getRecentProjects();
+      } catch (error) {
+        status.textContent = `Could not read recent projects: ${error.message || String(error)}`;
+      }
+      try {
+        const savedProjects = await window.ClipCraftStorage.readAllRecords("projects");
+        savedProjects.sort((a, b) => Number(a.savedAt || 0) - Number(b.savedAt || 0));
+        const savedIds = new Set();
+        for (const saved of savedProjects) {
+          if (!saved || typeof saved.id !== "string" || !saved.snapshot) continue;
+          savedIds.add(saved.id);
+          if (typeof saved.thumbnail === "string" && saved.thumbnail) {
+            thumbnails.set(saved.id, saved.thumbnail);
+          } else {
+            try {
+              const thumbnail = await createDashboardProjectThumbnail(saved.snapshot, saved.blobs);
+              if (thumbnail) {
+                saved.thumbnail = thumbnail;
+                await window.ClipCraftStorage.writeRecord("projects", saved);
+                thumbnails.set(saved.id, thumbnail);
+              }
+            } catch (error) {
+              console.error(`Could not create a thumbnail for ${saved.id}:`, error);
+            }
+          }
+          try {
+            window.ClipCraftStorage.saveRecentProject(
+              saved.snapshot,
+              saved.savedAt || Date.now(),
+              saved.id,
+              saved.name || saved.snapshot.name || "Pro Editor"
+            );
+          } catch (error) {
+            console.error(`Could not refresh recent project metadata for ${saved.id}:`, error);
+          }
+        }
+        projects = window.ClipCraftStorage.getRecentProjects().filter((project) => savedIds.has(project.id));
+      } catch (error) {
+        if (!projects.length) status.textContent = `Could not check saved projects: ${error.message || String(error)}`;
+      }
+      list.replaceChildren();
+      if (!projects.length) {
+        if (!status.textContent.startsWith("Could not")) {
+          status.textContent = "No projects saved on this device yet.";
+          const empty = document.createElement("div");
+          empty.className = "recent-project-empty";
+          const icon = document.createElement("span");
+          icon.className = "recent-project-empty-icon";
+          icon.setAttribute("aria-hidden", "true");
+          icon.textContent = "🎬";
+          const heading = document.createElement("strong");
+          heading.textContent = "Your next edit starts here";
+          const message = document.createElement("p");
+          message.textContent = "Create a video in Pro Editor and your saved projects will appear in this space.";
+          empty.append(icon, heading, message);
+          list.append(empty);
+        }
+        return;
+      }
+      status.textContent = `${projects.length} project${projects.length === 1 ? "" : "s"} saved on this device.`;
+      projects.sort((a, b) => Number(b.updatedAt) - Number(a.updatedAt)).forEach((project) => {
+        const card = document.createElement("article");
+        card.className = "recent-project-card";
+        card.dataset.name = (project.name || "Pro Editor").toLowerCase();
+        card.dataset.updatedAt = String(Number(project.updatedAt) || 0);
+        const thumbnail = thumbnails.get(project.id);
+        if (thumbnail) {
+          const image = document.createElement("img");
+          image.className = "recent-project-thumbnail";
+          image.src = thumbnail;
+          image.alt = `${project.name || "Pro Editor"} preview`;
+          image.loading = "lazy";
+          image.decoding = "async";
+          card.append(image);
+        } else {
+          const placeholder = document.createElement("div");
+          placeholder.className = "recent-project-thumbnail";
+          placeholder.setAttribute("role", "img");
+          placeholder.setAttribute("aria-label", `${project.name || "Pro Editor"} thumbnail unavailable`);
+          placeholder.textContent = "🎬";
+          card.append(placeholder);
+        }
+        const open = document.createElement("a");
+        open.className = "recent-project-open";
+        open.href = `pro-editor.html?project=${encodeURIComponent(project.id)}`;
+        open.setAttribute("aria-label", `Resume ${project.name || "Pro Editor project"}`);
+        const title = document.createElement("strong");
+        title.textContent = project.name || "Pro Editor";
+        const details = document.createElement("span");
+        details.textContent = `${project.clipCount || 0} clips · Edited ${relativeProjectTime(project.updatedAt)}`;
+        const resume = document.createElement("span");
+        resume.textContent = "Resume editing →";
+        open.append(title, details, resume);
+        card.append(open);
+
+        const menu = document.createElement("details");
+        menu.className = "recent-project-menu";
+        const menuButton = document.createElement("summary");
+        menuButton.textContent = "⋯";
+        menuButton.setAttribute("aria-label", `Actions for ${project.name || "project"}`);
+        menuButton.title = "Project actions";
+        const actions = document.createElement("div");
+        actions.className = "recent-project-menu-actions";
+        [
+          ["rename", "Rename"],
+          ["duplicate", "Duplicate"],
+          ["export", "Export JSON"],
+          ["delete", "Delete"]
+        ].forEach(([action, label]) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.dataset.projectAction = action;
+          button.dataset.projectId = project.id;
+          button.textContent = label;
+          actions.append(button);
+        });
+        menu.append(menuButton, actions);
+        card.append(menu);
+        list.append(card);
+      });
+      filterRecentProjects();
+    }
+
+    function relativeProjectTime(timestamp) {
+      const elapsedMinutes = Math.max(0, Math.floor((Date.now() - Number(timestamp)) / 60000));
+      if (elapsedMinutes < 1) return "just now";
+      if (elapsedMinutes < 60) return `${elapsedMinutes} min${elapsedMinutes === 1 ? "" : "s"} ago`;
+      const elapsedHours = Math.floor(elapsedMinutes / 60);
+      if (elapsedHours < 24) return `${elapsedHours} hr${elapsedHours === 1 ? "" : "s"} ago`;
+      const elapsedDays = Math.floor(elapsedHours / 24);
+      if (elapsedDays < 7) return `${elapsedDays} day${elapsedDays === 1 ? "" : "s"} ago`;
+      const date = new Date(Number(timestamp));
+      return Number.isNaN(date.getTime()) ? "recently" : date.toLocaleDateString();
+    }
+
+    function filterRecentProjects() {
+      const list = $("recentProjectList");
+      const query = $("recentProjectSearch").value.trim().toLowerCase();
+      const cards = [...list.children];
+      cards.sort((left, right) => $("recentProjectSort").value === "name"
+        ? left.dataset.name.localeCompare(right.dataset.name)
+        : Number(right.dataset.updatedAt) - Number(left.dataset.updatedAt));
+      cards.forEach((card) => {
+        card.hidden = !card.dataset.name.includes(query);
+        list.append(card);
+      });
+      const visibleCount = cards.filter((card) => !card.hidden).length;
+      if (cards.length && !visibleCount) $("recentProjectsStatus").textContent = "No projects match your search.";
+      else if (cards.length) $("recentProjectsStatus").textContent = `${visibleCount} of ${cards.length} saved project${cards.length === 1 ? "" : "s"} shown on this device.`;
+    }
+
+    async function readDashboardProject(projectId) {
+      const record = await window.ClipCraftStorage.readRecord("projects", projectId);
+      if (!record || !record.snapshot || !Array.isArray(record.snapshot.tracks)) {
+        throw new Error("That saved project could not be found on this device.");
+      }
+      return record;
+    }
+
+    async function runRecentProjectAction(action, projectId) {
+      if (action === "rename") {
+        const record = await readDashboardProject(projectId);
+        const requestedName = window.prompt("Rename project", record.name || record.snapshot.name || "Pro Editor");
+        if (requestedName === null) return;
+        const name = requestedName.trim().slice(0, 64);
+        if (!name) throw new Error("Project names cannot be empty.");
+        record.name = name;
+        record.snapshot = { ...record.snapshot, name };
+        record.savedAt = Date.now();
+        await window.ClipCraftStorage.writeRecord("projects", record);
+        window.ClipCraftStorage.saveRecentProject(record.snapshot, record.savedAt, record.id, name);
+        $("recentProjectsStatus").textContent = `Renamed project to “${name}”.`;
+      } else if (action === "duplicate") {
+        const record = await readDashboardProject(projectId);
+        const id = `project-${globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`}`;
+        const name = `${record.name || record.snapshot.name || "Pro Editor"} copy`.slice(0, 64);
+        const snapshot = { ...record.snapshot, id, name };
+        const duplicate = {
+          ...record,
+          id,
+          name,
+          savedAt: Date.now(),
+          snapshot,
+          blobs: { ...(record.blobs || {}) }
+        };
+        await window.ClipCraftStorage.writeRecord("projects", duplicate);
+        window.ClipCraftStorage.saveRecentProject(snapshot, duplicate.savedAt, id, name);
+        $("recentProjectsStatus").textContent = `Created “${name}”.`;
+      } else if (action === "export") {
+        const record = await readDashboardProject(projectId);
+        const assets = [];
+        const customFonts = [];
+        for (const [clipId, blob] of Object.entries(record.blobs || {})) {
+          if (!(blob instanceof Blob)) throw new Error(`The media for clip ${clipId} is unavailable.`);
+          const dataUrl = await dashboardBlobAsDataUrl(blob);
+          if (clipId.startsWith("font:")) {
+            const family = clipId.slice(5);
+            customFonts.push({ family, fileName: blob.name || `${family}.ttf`, type: blob.type || "font/ttf", dataUrl });
+            continue;
+          }
+          assets.push({
+            clipId: Number(clipId),
+            name: blob.name || `clip-${clipId}`,
+            type: blob.type || "application/octet-stream",
+            dataUrl
+          });
+        }
+        const payload = {
+          format: "clipcraft-project",
+          version: 1,
+          project: record.snapshot,
+          assets,
+          customFonts
+        };
+        const safeName = (record.name || "Saffron").replace(/[<>:"/\\|?*\u0000-\u001f]/g, "-").trim() || "Saffron";
+        const url = URL.createObjectURL(new Blob([JSON.stringify(payload)], { type: "application/vnd.clipcraft.project+json" }));
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${safeName}.clipcraft`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        $("recentProjectsStatus").textContent = `Exported “${safeName}” with ${assets.length} media file${assets.length === 1 ? "" : "s"}.`;
+      } else if (action === "delete") {
+        const record = await readDashboardProject(projectId);
+        if (!window.confirm(`Delete “${record.name || "this project"}” from this device? This cannot be undone.`)) return;
+        await window.ClipCraftStorage.deleteRecord("projects", projectId);
+        window.ClipCraftStorage.removeRecentProject(projectId);
+        $("recentProjectsStatus").textContent = `Deleted “${record.name || "project"}”.`;
+      } else {
+        throw new Error("That project action is not supported.");
+      }
+      await loadRecentProjects();
+    }
+
+    function dashboardBlobAsDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.addEventListener("load", () => resolve(String(reader.result)), { once: true });
+        reader.addEventListener("error", () => reject(new Error("Could not read a project media file.")), { once: true });
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function updateDashboardStorage() {
+      const status = $("dashboardStorageStatus");
+      try {
+        if (!navigator.storage || !navigator.storage.estimate) {
+          status.textContent = "Storage usage is not available in this browser.";
+          return;
+        }
+        const estimate = await navigator.storage.estimate();
+        const usage = Number(estimate.usage) || 0;
+        const quota = Number(estimate.quota) || 0;
+        const percentage = quota ? Math.min(100, Math.round(usage / quota * 100)) : 0;
+        $("dashboardStorageProgress").value = percentage;
+        status.textContent = quota
+          ? `${(usage / 1048576).toFixed(1)} MB used · ${percentage}% of available`
+          : `${(usage / 1048576).toFixed(1)} MB used on this device`;
+      } catch (error) {
+        status.textContent = `Could not read browser storage: ${error.message || String(error)}`;
+      }
+    }
+
+    async function clearDashboardCache() {
+      const button = $("dashboardClearCache");
+      button.disabled = true;
+      try {
+        if (!("caches" in window)) throw new Error("Cache Storage is not supported in this browser.");
+        const names = await caches.keys();
+        const appCaches = names.filter((name) => name.startsWith("clipcraft-shell-"));
+        const results = await Promise.all(appCaches.map((name) => caches.delete(name)));
+        const cleared = results.filter(Boolean).length;
+        await updateDashboardStorage();
+        $("dashboardCacheStatus").textContent = `Cleared ${cleared} cached file set${cleared === 1 ? "" : "s"}. Projects and media are unchanged.`;
+      } catch (error) {
+        $("dashboardCacheStatus").textContent = `Could not clear cached files: ${error.message || String(error)}`;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function filterDashboardContent() {
+      const query = $("dashboardGlobalSearch").value.trim().toLowerCase();
+      $("recentProjectSearch").value = query;
+      document.querySelectorAll(".dashboard-template").forEach((template) => {
+        template.hidden = !template.textContent.toLowerCase().includes(query);
+      });
+      filterRecentProjects();
+    }
+
+    function initializeTemplatePreviews() {
+      const palettes = [
+        ["#27314d", "#8d647d", "#e7a46e", "#304052"],
+        ["#153b4a", "#4d9b91", "#f0bf77", "#1a4850"],
+        ["#272b4d", "#6f719e", "#e5ad8a", "#313b59"],
+        ["#101b38", "#5a3f8d", "#ec577f", "#22234c"],
+        ["#28374a", "#618b89", "#f4c078", "#3c5861"],
+        ["#263951", "#75a7a5", "#f0c27b", "#29495a"],
+        ["#422a50", "#bb5b84", "#ffc470", "#56364a"],
+        ["#282a46", "#6371a5", "#a9b5ff", "#35395b"]
+      ];
+      document.querySelectorAll(".dashboard-template-art[data-preview-scene]").forEach((art, index) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 480;
+        canvas.height = 270;
+        canvas.setAttribute("aria-hidden", "true");
+        art.replaceChildren(canvas);
+        const context = canvas.getContext("2d");
+        if (!context) return;
+        const [skyTop, skyBottom, sunColor, foreground] = palettes[index % palettes.length];
+        const scene = art.dataset.previewScene;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let frame = 0;
+        let playing = false;
+        const paint = (time = 0) => {
+          const width = canvas.width;
+          const height = canvas.height;
+          const drift = time * 0.000035;
+          const sky = context.createLinearGradient(0, 0, width, height);
+          sky.addColorStop(0, skyTop);
+          sky.addColorStop(1, skyBottom);
+          context.fillStyle = sky;
+          context.fillRect(0, 0, width, height);
+          const sunX = width * (0.73 + Math.sin(drift) * 0.08);
+          const sunY = height * (0.35 + Math.cos(drift * 0.7) * 0.04);
+          const glow = context.createRadialGradient(sunX, sunY, 2, sunX, sunY, 95);
+          glow.addColorStop(0, `${sunColor}dd`);
+          glow.addColorStop(1, `${sunColor}00`);
+          context.fillStyle = glow;
+          context.fillRect(sunX - 100, sunY - 100, 200, 200);
+          context.fillStyle = sunColor;
+          context.beginPath();
+          context.arc(sunX, sunY, 22, 0, Math.PI * 2);
+          context.fill();
+          context.fillStyle = `${foreground}bb`;
+          context.beginPath();
+          context.moveTo(0, height * 0.69);
+          for (let x = 0; x <= width; x += 16) {
+            context.lineTo(x, height * (0.57 + Math.sin(x * 0.018 + drift * 2) * 0.08));
+          }
+          context.lineTo(width, height);
+          context.lineTo(0, height);
+          context.closePath();
+          context.fill();
+          context.fillStyle = foreground;
+          context.beginPath();
+          context.moveTo(0, height * 0.82);
+          for (let x = 0; x <= width; x += 14) {
+            context.lineTo(x, height * (0.72 + Math.sin(x * 0.022 - drift * 1.5) * 0.06));
+          }
+          context.lineTo(width, height);
+          context.lineTo(0, height);
+          context.closePath();
+          context.fill();
+          if (scene === "gaming" || scene === "intro" || scene === "browse") {
+            context.fillStyle = "rgba(12,15,29,.46)";
+            for (let i = 0; i < 9; i += 1) {
+              const x = i * 58 - (drift * 180 % 58);
+              const buildingHeight = 24 + ((i * 19) % 46);
+              context.fillRect(x, height * 0.78 - buildingHeight, 42, buildingHeight);
+              context.fillStyle = "rgba(238,231,191,.52)";
+              context.fillRect(x + 8, height * 0.8 - buildingHeight, 4, 5);
+              context.fillStyle = "rgba(12,15,29,.46)";
+            }
+          }
+          context.fillStyle = "rgba(8,10,18,.2)";
+          context.fillRect(0, height * 0.84, width, height * 0.16);
+          context.fillStyle = "rgba(255,255,255,.82)";
+          context.font = "600 14px system-ui, sans-serif";
+          context.fillText(scene.replace("-", " ").toUpperCase(), 16, height - 15);
+        };
+        const play = () => {
+          if (playing || reducedMotion) return;
+          playing = true;
+          const animate = (time) => {
+            paint(time);
+            if (playing) frame = requestAnimationFrame(animate);
+          };
+          frame = requestAnimationFrame(animate);
+        };
+        const pause = () => {
+          playing = false;
+          cancelAnimationFrame(frame);
+          paint();
+        };
+        paint();
+        art.addEventListener("pointerenter", play);
+        art.addEventListener("pointerleave", pause);
+        art.parentElement.addEventListener("focusin", play);
+        art.parentElement.addEventListener("focusout", (event) => {
+          if (!art.parentElement.contains(event.relatedTarget)) pause();
+        });
+      });
+    }
+
+    async function loadProjectZipLibrary() {
+      if (window.JSZip) return window.JSZip;
+      await new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js";
+        script.onload = resolve;
+        script.onerror = () => reject(new Error("Could not load JSZip to open this project bundle."));
+        document.head.append(script);
+      });
+      if (!window.JSZip) throw new Error("JSZip loaded without exposing its API.");
+      return window.JSZip;
+    }
+
+    async function importRecentProject(file) {
+      let parsed;
+      const blobs = {};
+      const customFonts = [];
+      if (/\.zip$/i.test(file.name)) {
+        const JSZip = await loadProjectZipLibrary();
+        const zip = await JSZip.loadAsync(file);
+        const projectEntry = zip.file("project.json");
+        if (!projectEntry) throw new Error("This ZIP does not contain project.json.");
+        parsed = JSON.parse(await projectEntry.async("string"));
+        if (Array.isArray(parsed.assets)) {
+          for (const asset of parsed.assets) {
+            if (!asset || typeof asset.path !== "string" || !Number.isInteger(Number(asset.clipId))) {
+              throw new Error("A project ZIP contains an invalid media entry.");
+            }
+            const entry = zip.file(asset.path);
+            if (!entry) throw new Error(`Missing project media file: ${asset.path}`);
+            blobs[Number(asset.clipId)] = new Blob([await entry.async("uint8array")], {
+              type: asset.type || "application/octet-stream"
+            });
+          }
+        }
+        for (const font of parsed.customFonts || []) {
+          if (!font || typeof font.family !== "string" || !font.family || typeof font.path !== "string" ||
+              !font.path.startsWith("fonts/") || font.path.split("/").includes("..")) {
+            throw new Error("A project ZIP contains an invalid custom font entry.");
+          }
+          const entry = zip.file(font.path);
+          if (!entry) throw new Error(`Missing project font file: ${font.path}`);
+          const blob = new Blob([await entry.async("uint8array")], { type: font.type || "font/ttf" });
+          blobs[`font:${font.family}`] = new File([blob], font.fileName || `${font.family}.ttf`, { type: blob.type });
+          customFonts.push({ family: font.family, fileName: font.fileName || `${font.family}.ttf`, type: blob.type });
+        }
+      } else {
+        parsed = JSON.parse(await file.text());
+      }
+      if (!parsed || parsed.format !== "clipcraft-project" || ![1, 2].includes(parsed.version) ||
+          !parsed.project || !Array.isArray(parsed.project.tracks) || !Array.isArray(parsed.assets)) {
+        throw new Error("Choose a valid Saffron project (.zip or .clipcraft) file.");
+      }
+      const id = `project-import-${globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`}`;
+      const name = String(parsed.project.name || file.name.replace(/\.(zip|clipcraft|json)$/i, "") || "Imported project").slice(0, 64);
+      for (const asset of parsed.assets) {
+        if (blobs[Number(asset.clipId)]) continue;
+        if (!asset || !Number.isInteger(Number(asset.clipId)) || typeof asset.dataUrl !== "string") {
+          throw new Error("A project media asset is invalid.");
+        }
+        const match = /^data:([^;,]+)?;base64,([A-Za-z0-9+/=]+)$/.exec(asset.dataUrl);
+        if (!match) throw new Error(`The embedded media for ${asset.name || "a clip"} is invalid.`);
+        const binary = atob(match[2]);
+        const bytes = new Uint8Array(binary.length);
+        for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+        blobs[Number(asset.clipId)] = new Blob([bytes], { type: match[1] || asset.type || "application/octet-stream" });
+      }
+      if (!customFonts.length) {
+        for (const font of parsed.customFonts || []) {
+          if (!font || typeof font.family !== "string" || !font.family || typeof font.dataUrl !== "string") {
+            throw new Error("A project custom font asset is invalid.");
+          }
+          const match = /^data:([^;,]+)?;base64,([A-Za-z0-9+/=]+)$/.exec(font.dataUrl);
+          if (!match) throw new Error(`The embedded ${font.family} font is invalid.`);
+          const binary = atob(match[2]);
+          const bytes = new Uint8Array(binary.length);
+          for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+          const type = match[1] || font.type || "font/ttf";
+          const fileName = font.fileName || `${font.family}.ttf`;
+          blobs[`font:${font.family}`] = new File([bytes], fileName, { type });
+          customFonts.push({ family: font.family, fileName, type });
+        }
+      }
+      const snapshot = { ...parsed.project, id, name, customFonts: parsed.project.customFonts || customFonts };
+      const savedAt = Date.now();
+      const thumbnail = await createDashboardProjectThumbnail(snapshot, blobs);
+      await window.ClipCraftStorage.writeRecord("projects", { id, name, savedAt, snapshot, blobs, thumbnail });
+      window.ClipCraftStorage.saveRecentProject(snapshot, savedAt, id, name);
+    }
+
+    async function getFFmpeg() {
+      if (ffmpeg) return ffmpeg;
+      if (!ffmpegLoadPromise) {
+        ffmpegLoadPromise = (async () => {
+          if (globalThis.crossOriginIsolated !== true) {
+            throw new Error("This site needs Cross-Origin Isolation. Deploy with the headers in netlify.toml and reload the page.");
+          }
+          const [{ FFmpeg }, { toBlobURL }] = await Promise.all([
+            import("https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js"),
+            import("https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js")
+          ]);
+          const instance = new FFmpeg();
+          const ffmpegBase = "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10";
+          ffmpegWorkerUrl = URL.createObjectURL(new Blob(
+            [`import "${ffmpegBase}/dist/esm/worker.js";`],
+            { type: "text/javascript" }
+          ));
+          instance.on("progress", ({ progress }) => updateProgress(Math.max(0, Math.min(100, Math.round(progress * 100)))));
+          instance.on("log", ({ message }) => {
+            if (message) {
+              ffmpegMessages.push(message);
+              if (ffmpegMessages.length > 40) ffmpegMessages.shift();
+              $("status").textContent = message.slice(-100);
+            }
+          });
+          $("statusMessage").textContent = "Loading the video engine. This may take a moment…";
+          const coreBase = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm";
+          try {
+            await instance.load({
+              classWorkerURL: ffmpegWorkerUrl,
+              coreURL: await toBlobURL(`${coreBase}/ffmpeg-core.js`, "text/javascript"),
+              wasmURL: await toBlobURL(`${coreBase}/ffmpeg-core.wasm`, "application/wasm")
+            });
+          } catch (error) {
+            instance.terminate();
+            URL.revokeObjectURL(ffmpegWorkerUrl);
+            ffmpegWorkerUrl = null;
+            throw error;
+          }
+          ffmpeg = instance;
+          return instance;
+        })().catch((error) => {
+          ffmpegLoadPromise = null;
+          throw error;
+        });
+      }
+      return ffmpegLoadPromise;
+    }
+
+    async function processVideo(action) {
+      if (!selectedFile || activeOperation) return;
+      if (location.protocol === "file:" || globalThis.crossOriginIsolated !== true) {
+        $("statusMessage").textContent = "This video utility needs a secure, cross-origin-isolated page. Use a host with COOP/COEP headers or export from Pro Editor as WebM.";
+        $("progressWrap").style.display = "none";
+        return;
+      }
+      if (action === "music" && !musicFile.files.length) {
+        $("statusMessage").textContent = "Choose an audio track before adding background music.";
+        return;
+      }
+      if (action === "music" && (!Number.isFinite(preview.duration) || preview.duration <= 0)) {
+        $("statusMessage").textContent = "Wait for the video preview to finish loading, then try again.";
+        return;
+      }
+      const start = Number(startTime.value || 0);
+      const end = endTime.value === "" ? preview.duration : Number(endTime.value);
+      if ((action === "trim" || action === "edit") && (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end <= start || end > preview.duration)) {
+        $("statusMessage").textContent = `Enter a valid range between 0 and ${preview.duration.toFixed(1)} seconds.`;
+        return;
+      }
+      activeOperation = true;
+      buttons.forEach((button) => { button.disabled = true; });
+      clearOutput();
+      $("progressWrap").style.display = "block";
+      $("processingSpinner").hidden = false;
+      $("progressWrap").setAttribute("aria-busy", "true");
+      updateProgress(0);
+      $("status").textContent = "Preparing video…";
+      $("statusMessage").textContent = "Preparing video in your browser…";
+      try {
+        const engine = await getFFmpeg();
+        const { fetchFile } = await import("https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js");
+        const inputExtension = /\.webm$/i.test(selectedFile.name) ? "webm" : "mp4";
+        const inputFile = `source.${inputExtension}`;
+        const outputFile = action === "audio" ? "clipcraft-audio.mp3" : `clipcraft-${action}.mp4`;
+        await engine.writeFile(inputFile, await fetchFile(selectedFile));
+        if (action === "audio") {
+          const audioProbeExitCode = await engine.exec(["-i", inputFile, "-map", "0:a:0", "-frames:a", "1", "-f", "null", "-"]);
+          if (audioProbeExitCode !== 0) {
+            throw new Error("No readable audio track was found. MP3 extraction needs a video that contains audio.");
+          }
+        }
+        let args;
+        if (action === "trim") {
+          args = ["-y", "-ss", String(start), "-i", inputFile, "-t", String(end - start), "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23", "-c:a", "aac", "-movflags", "+faststart", outputFile];
+        } else if (action === "edit") {
+          const filters = [];
+          const colorFilter = {
+            vibrant: "eq=contrast=1.12:saturation=1.35:brightness=0.02",
+            moody: "eq=brightness=-0.06:contrast=1.2:saturation=0.8,colorbalance=rs=-0.04:bs=0.08",
+            grayscale: "hue=s=0,eq=contrast=1.1",
+            sunset: "colorbalance=rs=0.12:gs=0.03:bs=-0.08,eq=saturation=1.2",
+            teal: "colorbalance=rs=-0.05:gs=0.02:bs=0.12,eq=saturation=1.1",
+            sepia: "colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131",
+          }[$("videoFilter").value];
+          const rotationFilter = {
+            "90": "transpose=1",
+            "180": "hflip,vflip",
+            "270": "transpose=2",
+            hflip: "hflip",
+            vflip: "vflip"
+          }[$("videoRotation").value];
+          if (colorFilter) filters.push(colorFilter);
+          if (rotationFilter) filters.push(rotationFilter);
+          args = ["-y", "-ss", String(start), "-i", inputFile, "-t", String(end - start)];
+          if (filters.length) args.push("-vf", filters.join(","));
+          args.push("-c:v", "libx264", "-preset", "fast", "-crf", "23");
+          if ($("muteVideo").checked) {
+            args.push("-an");
+          } else {
+            args.push("-c:a", "aac", "-b:a", "192k");
+          }
+          args.push("-movflags", "+faststart", outputFile);
+        } else if (action === "blur") {
+          const [width, height] = $("aspectRatio").value.split(":");
+          const blur = $("blurStrength").value;
+          const filter = `[0:v]split[bgsrc][fgsrc];[bgsrc]scale=${width}:${height}:force_original_aspect_ratio=increase,crop=${width}:${height},boxblur=${blur}:5[bg];[fgsrc]scale=${width}:${height}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,format=yuv420p[outv]`;
+          args = ["-y", "-i", inputFile, "-filter_complex", filter, "-map", "[outv]", "-map", "0:a?", "-c:v", "libx264", "-preset", "fast", "-crf", "23", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", outputFile];
+        } else if (action === "music") {
+          const musicName = musicFile.files[0].name;
+          const musicExtension = musicName.match(/\.([a-z0-9]{1,5})$/i)?.[1]?.toLowerCase() || "audio";
+          const musicInputFile = `background-track.${musicExtension}`;
+          await engine.writeFile(musicInputFile, await fetchFile(musicFile.files[0]));
+          const videoArgs = ["-y", "-i", inputFile, "-stream_loop", "-1", "-i", musicInputFile];
+          const fadeFilters = buildAudioFadeFilters(preview.duration);
+          if ($("audioMixMode").value === "mix") {
+            const originalVolume = $("originalVolume").value;
+            const musicVolume = $("musicVolume").value;
+            const mixFilter = `[0:a]volume=${originalVolume}[original];[1:a]volume=${musicVolume}[music];[original][music]amix=inputs=2:duration=longest:dropout_transition=2[mixed]`;
+            const audioFilter = fadeFilters.length
+              ? `${mixFilter};[mixed]${fadeFilters.join(",")}[aout]`
+              : `${mixFilter.replace("[mixed]", "[aout]")}`;
+            args = [...videoArgs, "-filter_complex", audioFilter, "-map", "0:v:0", "-map", "[aout]"];
+          } else {
+            args = [...videoArgs, "-map", "0:v:0", "-map", "1:a:0"];
+            const musicFilters = [`volume=${Number($("musicVolume").value)}`, ...fadeFilters];
+            args.push("-af", musicFilters.join(","));
+          }
+          args.push("-t", String(preview.duration), "-c:v", "libx264", "-preset", "fast", "-crf", "23", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", outputFile);
+        } else if (action === "compress") {
+          args = ["-y", "-i", inputFile, "-vf", "scale='min(1280,iw)':-2", "-c:v", "libx264", "-preset", "fast", "-crf", $("compressQuality").value, "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", outputFile];
+        } else {
+          if (action === "audio") {
+            args = ["-y", "-i", inputFile, "-vn", "-c:a", "libmp3lame", "-q:a", "2", outputFile];
+          } else {
+            const speed = Number($("videoSpeed").value);
+            args = ["-y", "-i", inputFile, "-filter:v", `setpts=${(1 / speed).toFixed(2)}*PTS`, "-an", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23", outputFile];
+          }
+        }
+        $("statusMessage").textContent = "Processing locally in your browser…";
+        ffmpegMessages.length = 0;
+        const exitCode = await engine.exec(args);
+        if (exitCode !== 0) {
+          const logText = ffmpegMessages.join("\n");
+          if (action === "audio" && /does not contain any stream|matches no streams/i.test(logText)) {
+            throw new Error("No audio track was found in this video, so there is no audio to extract.");
+          }
+          const detail = [...ffmpegMessages].reverse().find((message) => /error|failed|does not contain|unknown encoder|matches no streams|no such|invalid/i.test(message));
+          throw new Error(detail
+            ? `FFmpeg could not process the selected tracks: ${detail.slice(-220)}`
+            : `FFmpeg could not process the selected tracks (exit code ${exitCode}).`);
+        }
+        const data = await engine.readFile(outputFile);
+        if (!data.length) throw new Error("The video engine created an empty output. Try a shorter clip or a different source format.");
+        clearOutput();
+        outputBlob = new Blob([data], { type: action === "audio" ? "audio/mpeg" : "video/mp4" });
+        outputUrl = URL.createObjectURL(outputBlob);
+        const download = $("downloadLink");
+        download.href = outputUrl;
+        download.download = outputFile;
+        download.style.display = "inline-flex";
+        $("shareOutputButton").hidden = false;
+        $("statusMessage").textContent = "Done. Your processed file is ready to download.";
+        updateProgress(100);
+      } catch (error) {
+        console.error("Video processing failed:", error);
+        $("statusMessage").textContent = `Could not process this file: ${error.message || String(error)}`;
+      } finally {
+        activeOperation = false;
+        $("processingSpinner").hidden = true;
+        $("progressWrap").setAttribute("aria-busy", "false");
+        buttons.forEach((button) => {
+          button.disabled = !selectedFile || (button === $("musicButton") && !musicFile.files.length);
+        });
+      }
+    }
+
+    function updateProgress(value) {
+      $("progress").value = value;
+      $("progressText").textContent = `${value}%`;
+    }
+    function updatePreviewEffects() {
+      const previewFilters = {
+        none: "none",
+        vibrant: "contrast(1.12) saturate(1.35)",
+        moody: "brightness(.94) contrast(1.2) saturate(.8) sepia(.08)",
+        grayscale: "grayscale(1)",
+        sunset: "sepia(.25) saturate(1.2)",
+        teal: "saturate(1.1) hue-rotate(15deg)",
+        sepia: "sepia(1)",
+      };
+      const transforms = {
+        "0": "none",
+        "90": "rotate(90deg)",
+        "180": "rotate(180deg)",
+        "270": "rotate(270deg)",
+        hflip: "scaleX(-1)",
+        vflip: "scaleY(-1)"
+      };
+      preview.style.filter = previewFilters[$("videoFilter").value] || "none";
+      preview.style.transform = transforms[$("videoRotation").value] || "none";
+      preview.muted = $("muteVideo").checked;
+      updateComparisonPreview();
+    }
+    function updateComparisonPreview() {
+      const enabled = $("compareEffect").checked && Boolean(inputUrl);
+      $("comparisonLayer").hidden = !enabled;
+      $("comparisonControl").style.display = enabled ? "block" : "none";
+      const split = Number($("comparisonSplit").value);
+      $("comparisonSplitValue").textContent = `${split}%`;
+      $("comparisonLayer").style.clipPath = `inset(0 ${100 - split}% 0 0)`;
+      if (enabled) syncComparisonTime();
+      else comparisonVideo.pause();
+    }
+    function syncComparisonTime() {
+      if (!inputUrl || comparisonVideo.readyState < 1 || !Number.isFinite(preview.currentTime)) return;
+      if (Math.abs(comparisonVideo.currentTime - preview.currentTime) > 0.08) {
+        comparisonVideo.currentTime = preview.currentTime;
+      }
+    }
+    async function syncComparisonPlayback() {
+      if (!$("compareEffect").checked) return;
+      syncComparisonTime();
+      try {
+        await comparisonVideo.play();
+      } catch (error) {
+        $("statusMessage").textContent = `Before/after preview could not play: ${error.message || String(error)}`;
+      }
+    }
+    function updateVolumeLabels() {
+      $("originalVolumeValue").textContent = `${Math.round(Number($("originalVolume").value) * 100)}%`;
+      $("musicVolumeValue").textContent = `${Math.round(Number($("musicVolume").value) * 100)}%`;
+    }
+    function updateAudioMixControls() {
+      $("originalVolume").disabled = $("audioMixMode").value !== "mix";
+    }
+    function buildAudioFadeFilters(duration) {
+      const fadeIn = Math.min(duration, Math.max(0, Number($("musicFadeIn").value) || 0));
+      const fadeOut = Math.min(Math.max(0, duration - fadeIn), Math.max(0, Number($("musicFadeOut").value) || 0));
+      const filters = [];
+      if (fadeIn > 0) filters.push(`afade=t=in:st=0:d=${fadeIn}`);
+      if (fadeOut > 0) filters.push(`afade=t=out:st=${duration - fadeOut}:d=${fadeOut}`);
+      return filters;
+    }
+    async function renderMusicWaveform() {
+      const canvas = $("musicWaveform");
+      const file = musicFile.files[0];
+      const request = ++waveformRequest;
+      if (!file) {
+        canvas.hidden = true;
+        $("waveformStatus").textContent = "Choose music to preview its waveform.";
+        return;
+      }
+      if (file.size > 30 * 1024 * 1024) {
+        canvas.hidden = true;
+        $("waveformStatus").textContent = "Waveform preview supports audio files up to 30 MB to protect device memory.";
+        return;
+      }
+      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextConstructor) {
+        $("waveformStatus").textContent = "This browser does not support a local waveform preview.";
+        return;
+      }
+      let context;
+      try {
+        $("waveformStatus").textContent = "Reading audio locally for the waveform…";
+        context = new AudioContextConstructor();
+        const audio = await context.decodeAudioData(await file.arrayBuffer());
+        if (request !== waveformRequest) return;
+        const drawing = canvas.getContext("2d");
+        const samples = audio.getChannelData(0);
+        const middle = canvas.height / 2;
+        drawing.clearRect(0, 0, canvas.width, canvas.height);
+        drawing.fillStyle = "#5b5ce2";
+        for (let x = 0; x < canvas.width; x++) {
+          const first = Math.floor(x * samples.length / canvas.width);
+          const last = Math.max(first + 1, Math.floor((x + 1) * samples.length / canvas.width));
+          let peak = 0;
+          for (let i = first; i < Math.min(last, samples.length); i++) peak = Math.max(peak, Math.abs(samples[i]));
+          const height = Math.max(1, peak * middle * 0.9);
+          drawing.fillRect(x, middle - height, 1, height * 2);
+        }
+        canvas.hidden = false;
+        $("waveformStatus").textContent = "Waveform guide only; it does not automatically detect beats.";
+      } catch (error) {
+        if (request === waveformRequest) {
+          canvas.hidden = true;
+          $("waveformStatus").textContent = `Could not read the audio waveform: ${error.message || String(error)}`;
+        }
+      } finally {
+        if (context && context.state !== "closed") await context.close();
+      }
+    }
+    function saveCanvasPreset() {
+      const preset = {
+        overlayText: $("overlayText").value,
+        textColor: $("textColor").value,
+        textSize: $("textSize").value,
+        textX: $("textX").value,
+        textY: $("textY").value,
+        stickerSelect: $("stickerSelect").value,
+        logoSize: $("logoSize").value,
+        showSafeZones: $("showSafeZones").checked
+      };
+      try {
+        localStorage.setItem("clipcraft.canvasPreset", JSON.stringify(preset));
+        $("canvasStatus").textContent = "Overlay style saved on this device. Choose the logo image again next time.";
+      } catch (error) {
+        $("canvasStatus").textContent = `Could not save this preset: ${error.message || String(error)}`;
+      }
+    }
+    function loadCanvasPreset() {
+      try {
+        const saved = localStorage.getItem("clipcraft.canvasPreset");
+        if (!saved) {
+          $("canvasStatus").textContent = "No saved Canvas Studio preset was found on this device.";
+          return;
+        }
+        const preset = JSON.parse(saved);
+        ["overlayText", "textColor", "textSize", "textX", "textY", "stickerSelect", "logoSize"].forEach((id) => {
+          if (preset[id] !== undefined) $(id).value = String(preset[id]);
+        });
+        if (typeof preset.showSafeZones === "boolean") $("showSafeZones").checked = preset.showSafeZones;
+        updateCanvasTimeline();
+        refreshCanvasFrame();
+        $("canvasStatus").textContent = "Saved overlay style loaded. Re-select the watermark image if needed.";
+      } catch (error) {
+        $("canvasStatus").textContent = `Could not load this preset: ${error.message || String(error)}`;
+      }
+    }
+    function initializeCanvasStudio() {
+      if (!overlayContext || !canvasSource.videoWidth || !canvasSource.videoHeight) {
+        $("canvasStatus").textContent = "This browser could not prepare a canvas preview for the selected video.";
+        return;
+      }
+      const scale = Math.min(1, 1920 / canvasSource.videoWidth, 1920 / canvasSource.videoHeight);
+      overlayCanvas.width = Math.max(2, Math.floor(canvasSource.videoWidth * scale / 2) * 2);
+      overlayCanvas.height = Math.max(2, Math.floor(canvasSource.videoHeight * scale / 2) * 2);
+      canvasSeek.max = String(Number.isFinite(canvasSource.duration) ? canvasSource.duration : 0);
+      $("canvas-tool").hidden = false;
+      $("canvasStatus").textContent = "Canvas Studio is ready. Play or scrub the video, then add your overlays.";
+      updateCanvasTimeline();
+      refreshCanvasFrame();
+    }
+    function drawCanvasFrame() {
+      if (!overlayContext || canvasSource.readyState < 2 || !overlayCanvas.width) return;
+      overlayContext.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
+      overlayContext.drawImage(canvasSource, 0, 0, overlayCanvas.width, overlayCanvas.height);
+      const width = overlayCanvas.width;
+      const height = overlayCanvas.height;
+      const margin = Math.round(width * 0.025);
+      const logoSize = Number($("logoSize").value) / 100;
+      if (logoImage) {
+        const scale = Math.min(width * logoSize / logoImage.width, height * 0.22 / logoImage.height);
+        const logoWidth = logoImage.width * scale;
+        const logoHeight = logoImage.height * scale;
+        overlayContext.drawImage(logoImage, width - logoWidth - margin, margin, logoWidth, logoHeight);
+      }
+      const text = $("overlayText").value.trim();
+      if (text) {
+        const size = Number($("textSize").value);
+        overlayContext.font = `700 ${size}px system-ui, sans-serif`;
+        overlayContext.textAlign = "center";
+        overlayContext.textBaseline = "middle";
+        overlayContext.lineJoin = "round";
+        overlayContext.strokeStyle = "rgba(0,0,0,.8)";
+        overlayContext.fillStyle = $("textColor").value;
+        overlayContext.lineWidth = Math.max(3, size / 10);
+        overlayContext.shadowColor = "rgba(0,0,0,.45)";
+        overlayContext.shadowBlur = size / 8;
+        let visibleText = text;
+        const maxTextWidth = width * 0.9;
+        while (visibleText.length > 1 && overlayContext.measureText(visibleText).width > maxTextWidth) {
+          visibleText = visibleText.slice(0, -1);
+        }
+        if (visibleText.length < text.length) visibleText += "…";
+        const x = width * Number($("textX").value) / 100;
+        const y = height * Number($("textY").value) / 100;
+        overlayContext.strokeText(visibleText, x, y, maxTextWidth);
+        overlayContext.fillText(visibleText, x, y, maxTextWidth);
+        overlayContext.shadowBlur = 0;
+      }
+      const sticker = $("stickerSelect").value;
+      if (sticker) {
+        const stickerSize = Math.max(32, Math.round(width * 0.08));
+        overlayContext.font = `${stickerSize}px system-ui, sans-serif`;
+        overlayContext.textAlign = "left";
+        overlayContext.textBaseline = "top";
+        overlayContext.fillText(sticker, margin, margin);
+      }
+      if (!canvasSource.paused && !canvasSource.ended) {
+        canvasAnimationId = requestAnimationFrame(drawCanvasFrame);
+      } else {
+        canvasAnimationId = null;
+      }
+    }
+    function refreshCanvasFrame() {
+      if (canvasAnimationId !== null) cancelAnimationFrame(canvasAnimationId);
+      canvasAnimationId = null;
+      drawCanvasFrame();
+    }
+    function updateCanvasTimeline() {
+      const duration = Number.isFinite(canvasSource.duration) ? canvasSource.duration : 0;
+      const currentTime = Number.isFinite(canvasSource.currentTime) ? canvasSource.currentTime : 0;
+      canvasSeek.max = String(duration);
+      canvasSeek.value = String(Math.min(currentTime, duration));
+      $("canvasTime").textContent = `${formatCanvasTime(currentTime)} / ${formatCanvasTime(duration)}`;
+      $("canvasPlayButton").textContent = canvasSource.paused || canvasSource.ended ? "▶ Play preview" : "⏸ Pause preview";
+      if (canvasRecording) $("canvasStatus").textContent = `Recording canvas video… ${formatCanvasTime(currentTime)} / ${formatCanvasTime(duration)}`;
+      $("textSizeValue").textContent = `${$("textSize").value} px`;
+      $("textXValue").textContent = `${$("textX").value}%`;
+      $("textYValue").textContent = `${$("textY").value}%`;
+      $("logoSizeValue").textContent = `${$("logoSize").value}%`;
+      $("canvasSafeOverlay").hidden = !$("showSafeZones").checked;
+    }
+    function formatCanvasTime(seconds) {
+      const total = Math.max(0, Math.floor(Number(seconds) || 0));
+      return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+    }
+    async function toggleCanvasPlayback() {
+      if (!canvasSource.videoWidth) return;
+      if (canvasSource.paused || canvasSource.ended) {
+        if (canvasSource.ended) canvasSource.currentTime = 0;
+        try {
+          await canvasSource.play();
+        } catch (error) {
+          $("canvasStatus").textContent = `Could not play this video: ${error.message || String(error)}`;
+        }
+      } else {
+        canvasSource.pause();
+      }
+    }
+    function loadCanvasLogo() {
+      if (logoUrl) URL.revokeObjectURL(logoUrl);
+      logoUrl = null;
+      logoImage = null;
+      const file = $("logoFile").files[0];
+      if (!file) {
+        refreshCanvasFrame();
+        return;
+      }
+      const nextLogoUrl = URL.createObjectURL(file);
+      logoUrl = nextLogoUrl;
+      const image = new Image();
+      image.onload = () => {
+        if (logoUrl !== nextLogoUrl) return;
+        logoImage = image;
+        refreshCanvasFrame();
+      };
+      image.onerror = () => {
+        if (logoUrl === nextLogoUrl) {
+          $("canvasStatus").textContent = "Could not load that watermark image. Choose a different image file.";
+        }
+      };
+      image.src = nextLogoUrl;
+    }
+    async function captureCanvasThumbnail() {
+      if (!canvasSource.videoWidth || canvasSource.readyState < 2) {
+        $("canvasStatus").textContent = "Wait for the canvas preview to load before saving a thumbnail.";
+        return;
+      }
+      try {
+        refreshCanvasFrame();
+        const blob = await new Promise((resolve) => overlayCanvas.toBlob(resolve, "image/jpeg", 0.92));
+        if (!blob) throw new Error("The browser could not create a JPG thumbnail.");
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "clipcraft-thumbnail.jpg";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        $("canvasStatus").textContent = "Thumbnail saved as a JPG with the current overlays.";
+      } catch (error) {
+        $("canvasStatus").textContent = `Could not save the thumbnail: ${error.message || String(error)}`;
+      }
+    }
+    function updateCanvasExportProgress() {
+      if (!canvasRecording || !Number.isFinite(canvasSource.duration) || canvasSource.duration <= 0) return;
+      const value = Math.min(100, Math.round((canvasSource.currentTime / canvasSource.duration) * 100));
+      $("canvasProgress").value = value;
+      $("canvasProgressText").textContent = `${value}%`;
+      $("canvasProgressStatus").textContent = "Recording the canvas locally in real time…";
+    }
+    async function exportCanvasVideo() {
+      if (!canvasSource.videoWidth || canvasSource.readyState < 2) {
+        $("canvasStatus").textContent = "Wait for the canvas preview to load before exporting.";
+        return;
+      }
+      let streams = [];
+      let recorderDone = null;
+      try {
+        $("canvasExportProgress").hidden = false;
+        $("canvasExportProgress").setAttribute("aria-busy", "true");
+        $("canvasProcessingSpinner").hidden = false;
+        $("canvasProgress").value = 0;
+        $("canvasProgressText").textContent = "0%";
+        $("canvasProgressStatus").textContent = "Preparing video…";
+        if (!overlayCanvas.captureStream || typeof MediaRecorder === "undefined") {
+          throw new Error("Canvas video recording is not supported in this browser.");
+        }
+        const mimeType = ["video/mp4", "video/mp4;codecs=avc1.42E01E", "video/webm;codecs=vp8", "video/webm;codecs=vp9", "video/webm"]
+          .find((type) => MediaRecorder.isTypeSupported(type));
+        if (!mimeType) throw new Error("This browser does not support a compatible video recording format.");
+        if (canvasSource.currentTime > 0) {
+          await new Promise((resolve, reject) => {
+            const timeout = setTimeout(() => reject(new Error("Could not seek to the beginning of the video.")), 5000);
+            canvasSource.addEventListener("seeked", () => {
+              clearTimeout(timeout);
+              resolve();
+            }, { once: true });
+            canvasSource.currentTime = 0;
+          });
+        }
+        refreshCanvasFrame();
+        const canvasStream = overlayCanvas.captureStream(30);
+        streams.push(canvasStream);
+        let sourceStream = null;
+        const captureSource = canvasSource.captureStream || canvasSource.mozCaptureStream;
+        if (captureSource) {
+          try {
+            sourceStream = captureSource.call(canvasSource);
+            streams.push(sourceStream);
+          } catch (error) {
+            console.warn("Could not capture original audio for the canvas export:", error);
+          }
+        }
+        const audioTracks = sourceStream ? sourceStream.getAudioTracks() : [];
+        const recordingStream = audioTracks.length
+          ? new MediaStream([...canvasStream.getVideoTracks(), ...audioTracks])
+          : canvasStream;
+        const extension = mimeType.startsWith("video/mp4") ? "mp4" : "webm";
+        const recorder = new MediaRecorder(recordingStream, { mimeType });
+        canvasRecorder = recorder;
+        const chunks = [];
+        recorderDone = new Promise((resolve, reject) => {
+          recorder.addEventListener("dataavailable", (event) => {
+            if (event.data.size) chunks.push(event.data);
+          });
+          recorder.addEventListener("stop", resolve, { once: true });
+          recorder.addEventListener("error", (event) => {
+            reject(event.error || new Error("The browser could not record the canvas video."));
+          }, { once: true });
+          canvasSource.addEventListener("ended", () => {
+            if (recorder.state !== "inactive") recorder.stop();
+          }, { once: true });
+        });
+        canvasRecording = true;
+        fileInput.disabled = true;
+        $("chooseFile").disabled = true;
+        clearCanvasOutput();
+        $("canvasStatus").textContent = "Recording in real time. Keep this tab open until the video finishes.";
+        recorder.start();
+        await canvasSource.play();
+        await recorderDone;
+        const blob = new Blob(chunks, { type: mimeType });
+        if (!blob.size) throw new Error("The browser produced an empty canvas video.");
+        clearCanvasOutput();
+        canvasOutputBlob = blob;
+        canvasVideoUrl = URL.createObjectURL(canvasOutputBlob);
+        canvasDownloadLink.href = canvasVideoUrl;
+        canvasDownloadLink.download = `clipcraft-canvas.${extension}`;
+        canvasDownloadLink.style.display = "inline-flex";
+        $("shareCanvasButton").hidden = false;
+        $("canvasStatus").textContent = audioTracks.length
+          ? "Canvas video exported with the original audio track."
+          : "Canvas video exported. The browser did not provide an original audio track.";
+        $("canvasProgress").value = 100;
+        $("canvasProgressText").textContent = "100%";
+        $("canvasProgressStatus").textContent = "Canvas video export complete.";
+      } catch (error) {
+        if (canvasRecorder && canvasRecorder.state !== "inactive") canvasRecorder.stop();
+        if (recorderDone) await recorderDone.catch(() => undefined);
+        $("canvasStatus").textContent = `Could not export the canvas video: ${error.message || String(error)}`;
+        $("canvasProgressStatus").textContent = `Export failed: ${error.message || String(error)}`;
+      } finally {
+        $("canvasProcessingSpinner").hidden = true;
+        $("canvasExportProgress").setAttribute("aria-busy", "false");
+        canvasRecording = false;
+        canvasRecorder = null;
+        fileInput.disabled = false;
+        $("chooseFile").disabled = false;
+        streams.forEach((stream) => stream.getTracks().forEach((track) => track.stop()));
+        canvasSource.pause();
+        updateCanvasTimeline();
+        refreshCanvasFrame();
+      }
+    }
+    function clearCanvasOutput() {
+      if (canvasVideoUrl) URL.revokeObjectURL(canvasVideoUrl);
+      canvasVideoUrl = null;
+      canvasOutputBlob = null;
+      canvasDownloadLink.removeAttribute("href");
+      canvasDownloadLink.style.display = "none";
+      $("shareCanvasButton").hidden = true;
+    }
+    function clearOutput() {
+      if (outputUrl) URL.revokeObjectURL(outputUrl);
+      outputUrl = null;
+      outputBlob = null;
+      $("downloadLink").removeAttribute("href");
+      $("downloadLink").style.display = "none";
+      $("shareOutputButton").hidden = true;
+    }
+    async function shareBlob(blob, fileName, statusElement) {
+      if (!blob) {
+        statusElement.textContent = "Create an export before sharing it.";
+        return;
+      }
+      if (typeof navigator.share !== "function") {
+        statusElement.textContent = "File sharing is not available in this browser. Download the file and share it from your device.";
+        return;
+      }
+      const file = new File([blob], fileName, { type: blob.type });
+      try {
+        if (typeof navigator.canShare === "function" && !navigator.canShare({ files: [file] })) {
+          statusElement.textContent = "This browser cannot share files. Download the file and share it from your device.";
+          return;
+        }
+        await navigator.share({ files: [file], title: fileName });
+        statusElement.textContent = "File shared.";
+      } catch (error) {
+        if (error.name === "AbortError") {
+          statusElement.textContent = "Sharing cancelled.";
+          return;
+        }
+        console.error("Could not share the exported file:", error);
+        statusElement.textContent = `Could not share the file: ${error.message || String(error)}. You can still download it.`;
+      }
+    }
+    window.addEventListener("beforeunload", () => {
+      if (inputUrl) URL.revokeObjectURL(inputUrl);
+      if (outputUrl) URL.revokeObjectURL(outputUrl);
+      if (logoUrl) URL.revokeObjectURL(logoUrl);
+      if (canvasVideoUrl) URL.revokeObjectURL(canvasVideoUrl);
+      if (ffmpegWorkerUrl) URL.revokeObjectURL(ffmpegWorkerUrl);
+      if (canvasAnimationId !== null) cancelAnimationFrame(canvasAnimationId);
+      if (canvasRecorder && canvasRecorder.state !== "inactive") canvasRecorder.stop();
+    });
+  </script>
+</body>
+</html>
